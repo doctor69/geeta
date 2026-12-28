@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import Scene from '../../../components/Scene.astro';
 import T from '../../../components/T.astro';
 import { chapters, verses, base, isSpeaker, type Verse } from '../../../lib/gita';
 import { syllables, metreName } from '../../../lib/metre';
@@ -32,7 +33,9 @@ const metres = {
   image={`og/verse/${v.chapter}/${v.verse}.jpg`}
   imageAlt={`गीता ${ne}: ${v.ne}`}
 >
-  <article class="verse">
+  <article>
+  <Scene chapter={v.chapter} verse={v.verse} class="verse-scene">
+  <div class="scene-text">
     <header class="verse-top">
       <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T ne={`अध्याय ${neNum(v.chapter)}, ${chapter.name}`} en={`Chapter ${v.chapter}, ${chapter.nameEn}`} /></a></p>
       <h1><T ne={`श्लोक ${ne}`} en={`Verse ${v.id}`} /></h1>
@@ -55,6 +58,10 @@ const metres = {
       </p>
     </div>
 
+  </div>
+  </Scene>
+
+  <div class="verse">
     <div class="readings">
       <section class="plain">
         <h2><T ne="सरल अर्थ" en="Plain Nepali" /></h2>
@@ -93,6 +100,7 @@ const metres = {
       {prev && <a class="turn-prev" rel="prev" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T ne="अघिल्लो" en="Previous" /><strong><T ne={neNum(prev.id)} en={prev.id} /></strong></a>}
       {next && <a class="turn-next" rel="next" href={`${base}verse/${next.chapter}/${next.verse}`}><T ne="अर्को" en="Next" /><strong><T ne={neNum(next.id)} en={next.id} /></strong></a>}
     </nav>
+  </div>
   </article>
 </Layout>
 
@@ -118,10 +126,12 @@ const metres = {
       at += beat * 2; // breath at the end of a line
       return timed;
     });
-    for (const { s, at, length } of all) {
-      timers.push(setTimeout(() => { s.style.setProperty('--held', `${length}ms`); s.classList.add('now'); }, at));
+    all.forEach(({ s, at, length }, n) => {
+      timers.push(setTimeout(() => {
+        document.dispatchEvent(new CustomEvent('geeta:syllable', { detail: { share: (n + 0.5) / all.length, long: s.classList.contains('guru') } }));
+        s.style.setProperty('--held', `${length}ms`); s.classList.add('now'); }, at));
       timers.push(setTimeout(() => { s.classList.remove('now'); s.classList.add('sung'); }, at + length));
-    }
+    });
     timers.push(setTimeout(() => lines.flat().forEach(s => s.classList.remove('sung')), at + 900));
   }
 

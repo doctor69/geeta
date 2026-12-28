@@ -1,0 +1,46 @@
+---
+import T from './T.astro';
+/** The riverbank at Kurukshetra as it is in one chapter. Whatever is passed in stands in the sky. */
+interface Props { chapter: number; verse?: number; focus?: 'middle' | 'side'; class?: string }
+const { chapter, verse, focus = 'side', class: className } = Astro.props;
+---
+<div class:list={['scene', className]} data-scene data-chapter={chapter} data-verse={verse} data-focus={focus}>
+  <canvas aria-hidden="true"></canvas>
+  <slot />
+  <button type="button" class="scene-pause" aria-pressed="false">
+    <span class="when-moving"><T ne="रोक्नुहोस्" en="Pause" /></span>
+    <span class="when-paused"><T ne="चलाउनुहोस्" en="Play" /></span>
+  </button>
+</div>
+
+<script>
+  import { Scene } from '../scripts/scene';
+  const wide = matchMedia('(min-width: 821px)');
+  document.querySelectorAll<HTMLElement>('[data-scene]').forEach(el => {
+    const scene = new Scene(el.querySelector('canvas')!, {
+      chapter: Number(el.dataset.chapter),
+      verse: el.dataset.verse ? Number(el.dataset.verse) : null,
+      focus: () => (!wide.matches ? 0.44 : el.dataset.focus === 'middle' ? 0.48 : 0.66),
+      clear: () => {
+        const text = el.querySelector('.scene-text');
+        return text ? text.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 : 0;
+      },
+    });
+    const button = el.querySelector<HTMLButtonElement>('.scene-pause')!;
+    const set = (on: boolean) => { button.setAttribute('aria-pressed', String(on)); scene.pause(on); };
+    try { if (localStorage.getItem('geeta-still') === '1') set(true); } catch { /* private mode */ }
+    button.addEventListener('click', () => {
+      const on = !scene.paused;
+      set(on);
+      try { localStorage.setItem('geeta-still', on ? '1' : '0'); } catch { /* private mode */ }
+    });
+    // the text changes height with the language and when its fonts arrive
+    const text = el.querySelector('.scene-text');
+    if (text) new ResizeObserver(() => scene.resize()).observe(text);
+    el.addEventListener('scene:show', e => scene.show((e as CustomEvent<number>).detail));
+    document.addEventListener('geeta:syllable', e => {
+      const { share, long } = (e as CustomEvent<{ share: number; long: boolean }>).detail;
+      if (!scene.paused) scene.ripple(share, long);
+    });
+  });
+</script>

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import T from '../components/T.astro';
+import Scene from '../components/Scene.astro';
+import scenes from '../data/scenes.json';
 import Search from '../components/Search.tsx';
 import { chapters, base } from '../lib/gita';
 import { neNum } from '../lib/numerals';
@@ -48,6 +50,26 @@ const sources = rivers(counts);
           en="You remember the meaning but not the verse. Write what you remember."
         /></p>
         <Search client:load base={base} />
+      </div>
+      <Scene chapter={1} focus="middle" class="home-scene" />
+    </section>
+
+    <section class="under">
+      <div class="sea-inner">
+        <h2><T ne="कुरुक्षेत्रको त्यो बिहान" en="That morning at Kurukshetra" /></h2>
+        <div class="moments" id="moments">
+          {chapters.map(c => (
+            <button type="button" aria-pressed={c.chapter === 1 ? 'true' : 'false'} data-chapter={c.chapter} aria-label={`अध्याय ${neNum(c.chapter)} / Chapter ${c.chapter}`}>
+              <T ne={neNum(c.chapter)} en={String(c.chapter)} />
+            </button>
+          ))}
+        </div>
+        {chapters.map(c => (
+          <p class="moment" data-chapter={c.chapter} hidden={c.chapter !== 1}>
+            <a href={`${base}chapter/${c.chapter}`}><T ne={c.name} en={c.nameEn} /></a>
+            <span><T {...(scenes as Record<string, { ne: string; en: string }>)[c.chapter]} /></span>
+          </p>
+        ))}
         <figure class="sea-verse">
           <blockquote lang="sa">आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्</blockquote>
           <figcaption>
@@ -66,4 +88,22 @@ const sources = rivers(counts);
 <script>
   import { start } from '../scripts/rivers';
   start(document.getElementById('stage')!);
+
+  // The morning passes by itself until someone chooses a chapter.
+  const scene = document.querySelector<HTMLElement>('.home-scene')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#moments button')];
+  const texts = [...document.querySelectorAll<HTMLElement>('.moment')];
+  let now = 1, seen = false, chosen = false;
+  function show(chapter: number) {
+    now = chapter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.chapter) === chapter)));
+    texts.forEach(p => { p.hidden = Number(p.dataset.chapter) !== chapter; });
+    scene.dispatchEvent(new CustomEvent('scene:show', { detail: chapter }));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => { chosen = true; show(Number(b.dataset.chapter)); }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(scene);
+  setInterval(() => {
+    const paused = scene.querySelector('.scene-pause')!.getAttribute('aria-pressed') === 'true';
+    if (seen && !chosen && !paused && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) show((now % 18) + 1);
+  }, 13000);
 </script>

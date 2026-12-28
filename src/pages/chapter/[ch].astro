@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Scene from '../../components/Scene.astro';
+import scenes from '../../data/scenes.json';
 import T from '../../components/T.astro';
 import { chapters, verses, base, type Chapter } from '../../lib/gita';
 import { neNum } from '../../lib/numerals';
@@ -9,6 +11,7 @@ export function getStaticPaths() {
 }
 
 const { chapter: c } = Astro.props as { chapter: Chapter };
+const scene = (scenes as Record<string, { ne: string; en: string }>)[c.chapter];
 const list = verses.filter(v => v.chapter === c.chapter);
 const prev = chapters[c.chapter - 2];
 const next = chapters[c.chapter];
@@ -19,12 +22,16 @@ const next = chapters[c.chapter];
   image={`og/chapter/${c.chapter}.jpg`}
   imageAlt={`अध्याय ${neNum(c.chapter)}, ${c.name}`}
 >
-  <div class="page">
-    <header class="page-head">
+  <Scene chapter={c.chapter} class="chapter-scene">
+    <header class="scene-text">
       <p class="crumb"><a href={`${base}chapters`}><T ne="अठार अध्याय" en="Eighteen chapters" /></a></p>
       <h1><T ne={`${neNum(c.chapter)}. ${c.name}`} en={`${c.chapter}. ${c.nameEn}`} /></h1>
       <p class="lead"><T ne={`${c.meaningNe}, ${neNum(c.count)} श्लोक`} en={`${c.meaningEn}, ${c.count} verses`} /></p>
+      <p class="scene-caption"><T {...scene} /></p>
     </header>
+  </Scene>
+
+  <div class="page">
 
     <div class="stream" id="stream">
       <svg aria-hidden="true"><path class="stream-bed" /><path class="stream-flow" pathLength="1" /></svg>

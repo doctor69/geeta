@@ -43,8 +43,8 @@ export function rivers(counts: number[]): River[] {
   });
 }
 
-/** Points of one strand from its source (top) to the shoreline (bottom). */
-export function strand(river: River, r: number, k: number, width: number, height: number, steps = 34): Point[] {
+/** Points of one strand from its source (top) to the shoreline (bottom). `time` sends its bends downstream. */
+export function strand(river: River, r: number, k: number, width: number, height: number, steps = 34, time = 0): Point[] {
   const side = river.strands > 1 ? (k / (river.strands - 1)) * 2 - 1 : 0;
   const swing = Math.min(width * 0.03, 40);
   const bend = 0.8 + rand(r + 3) * 0.9;
@@ -55,10 +55,10 @@ export function strand(river: River, r: number, k: number, width: number, height
     const t = s / steps;
     const run = smooth(t);
     const centre = (river.source + (river.mouth - river.source) * run) * width;
-    const meander = Math.sin(phase + t * TAU * bend) * swing * Math.sin(Math.PI * Math.min(1, t * 1.15));
+    const meander = Math.sin(phase + t * TAU * bend - time * 0.75) * swing * Math.sin(Math.PI * Math.min(1, t * 1.15));
     // a thin spring, a narrow valley, then a wide delta
     const spread = 0.05 + 0.2 * Math.sin(Math.PI * t) ** 2 + 0.75 * Math.pow(t, 3.2);
-    const braid = Math.sin(t * TAU * (1 + own) + own * TAU) * 3.2 * Math.sin(Math.PI * t);
+    const braid = Math.sin(t * TAU * (1 + own) + own * TAU - time * 1.3) * 3.2 * Math.sin(Math.PI * t);
     pts.push([
       centre + meander + side * spread * river.delta * 0.5 * width + braid,
       t * height,
