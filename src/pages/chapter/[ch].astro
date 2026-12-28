@@ -22,68 +22,31 @@ const next = chapters[c.chapter];
   image={`og/chapter/${c.chapter}.jpg`}
   imageAlt={`अध्याय ${neNum(c.chapter)}, ${c.name}`}
 >
-  <Scene chapter={c.chapter} class="chapter-scene">
-    <header class="scene-text">
+  <Scene chapter={c.chapter}>
+    <header class="card">
       <p class="crumb"><a href={`${base}chapters`}><T ne="अठार अध्याय" en="Eighteen chapters" /></a></p>
       <h1><T ne={`${neNum(c.chapter)}. ${c.name}`} en={`${c.chapter}. ${c.nameEn}`} /></h1>
       <p class="lead"><T ne={`${c.meaningNe}, ${neNum(c.count)} श्लोक`} en={`${c.meaningEn}, ${c.count} verses`} /></p>
       <p class="scene-caption"><T {...scene} /></p>
     </header>
-  </Scene>
 
-  <div class="page">
+    <Fragment slot="after">
+    <ol class="verse-list">
+      {list.map(v => (
+        <li>
+          <a class="card" href={`${base}verse/${v.chapter}/${v.verse}`}>
+            <span class="verse-num"><T ne={neNum(v.verse)} en={String(v.verse)} /></span>
+            <span class="verse-sanskrit" lang="sa">{v.lines.map(l => <span>{l}</span>)}</span>
+            <span class="verse-meaning"><T ne={v.ne} en={v.en} /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
 
-    <div class="stream" id="stream">
-      <svg aria-hidden="true"><path class="stream-bed" /><path class="stream-flow" pathLength="1" /></svg>
-      <ol class="verse-list">
-        {list.map(v => (
-          <li>
-            <a href={`${base}verse/${v.chapter}/${v.verse}`}>
-              <span class="verse-num"><T ne={neNum(v.verse)} en={String(v.verse)} /></span>
-              <span class="verse-sanskrit" lang="sa">{v.lines.map(l => <span>{l}</span>)}</span>
-              <span class="verse-meaning"><T ne={v.ne} en={v.en} /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-
-    <nav class="turn" aria-label="अध्याय / Chapters">
+    <nav class="card turn" aria-label="अध्याय / Chapters">
       {prev && <a class="turn-prev" rel="prev" href={`${base}chapter/${prev.chapter}`}><T ne="अघिल्लो अध्याय" en="Previous chapter" /><strong><T ne={prev.name} en={prev.nameEn} /></strong></a>}
       {next && <a class="turn-next" rel="next" href={`${base}chapter/${next.chapter}`}><T ne="अर्को अध्याय" en="Next chapter" /><strong><T ne={next.name} en={next.nameEn} /></strong></a>}
     </nav>
-  </div>
+    </Fragment>
+  </Scene>
 </Layout>
-
-<script>
-  // A stream winds past the verse numbers and fills as you read down the chapter.
-  const stream = document.getElementById('stream')!;
-  const svg = stream.querySelector('svg')!;
-  const [bed, flow] = svg.querySelectorAll('path');
-  const items = [...stream.querySelectorAll<HTMLElement>('.verse-list li')];
-
-  function lay() {
-    const top = stream.getBoundingClientRect().top;
-    const width = svg.clientWidth;
-    let d = `M${width / 2} 0`, y = 0, x = width / 2;
-    items.forEach((li, i) => {
-      const ny = li.getBoundingClientRect().top - top + 34;
-      const nx = width / 2 + (i % 2 ? 1 : -1) * width * 0.2;
-      const mid = (y + ny) / 2;
-      d += `C${x} ${mid} ${nx} ${mid} ${nx} ${ny}`;
-      x = nx; y = ny;
-    });
-    d += `L${x} ${stream.clientHeight}`;
-    bed.setAttribute('d', d); flow.setAttribute('d', d);
-    fill();
-  }
-  let queued = false;
-  function fill() {
-    queued = false;
-    const box = stream.getBoundingClientRect();
-    const read = Math.min(1, Math.max(0, (innerHeight * 0.6 - box.top) / box.height));
-    flow.style.strokeDashoffset = String(1 - read);
-  }
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(fill); } }, { passive: true });
-  new ResizeObserver(lay).observe(stream);
-</script>

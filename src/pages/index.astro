@@ -12,7 +12,34 @@ const counts = chapters.map(c => c.count);
 const sources = rivers(counts);
 ---
 <Layout title="गीतामा खोज्नुहोस्">
-  <div class="home">
+  <Scene chapter={1}>
+    <Search client:load base={base}>
+      <h1><T ne="गीतालाई सोध्नुहोस्" en="Ask the Gita" /></h1>
+      <p class="lead"><T
+        ne="अर्थ सम्झनुहुन्छ तर श्लोक बिर्सनुभयो? जे सम्झनुहुन्छ त्यही लेख्नुहोस्।"
+        en="You remember the meaning but not the verse. Write what you remember."
+      /></p>
+    </Search>
+
+    <Fragment slot="after">
+      <section class="card">
+        <h2><T ne="कुरुक्षेत्रको त्यो बिहान" en="That morning at Kurukshetra" /></h2>
+        <div class="moments" id="moments">
+          {chapters.map(c => (
+            <button type="button" aria-pressed={c.chapter === 1 ? 'true' : 'false'} data-chapter={c.chapter} aria-label={`अध्याय ${neNum(c.chapter)} / Chapter ${c.chapter}`}>
+              <T ne={neNum(c.chapter)} en={String(c.chapter)} />
+            </button>
+          ))}
+        </div>
+        <div class="moment-box">{chapters.map(c => (
+          <p class="moment" data-chapter={c.chapter} hidden={c.chapter !== 1}>
+            <a href={`${base}chapter/${c.chapter}`}><T ne={c.name} en={c.nameEn} /></a>
+            <span><T {...(scenes as Record<string, { ne: string; en: string }>)[c.chapter]} /></span>
+          </p>
+        ))}</div>
+      </section>
+
+      <section class="card rivers">
     <div class="stage" id="stage" data-counts={JSON.stringify(counts)} data-base={base}>
       <canvas aria-hidden="true"></canvas>
       <nav class="river-labels" aria-label="अध्याय / Chapters">
@@ -41,69 +68,46 @@ const sources = rivers(counts);
         </a>
       ))}
     </div>
-
-    <section class="sea">
-      <div class="sea-inner">
-        <h1><T ne="गीतालाई सोध्नुहोस्" en="Ask the Gita" /></h1>
-        <p class="lead"><T
-          ne="अर्थ सम्झनुहुन्छ तर श्लोक बिर्सनुभयो? जे सम्झनुहुन्छ त्यही लेख्नुहोस्।"
-          en="You remember the meaning but not the verse. Write what you remember."
-        /></p>
-        <Search client:load base={base} />
-      </div>
-      <Scene chapter={1} focus="middle" class="home-scene" />
-    </section>
-
-    <section class="under">
-      <div class="sea-inner">
-        <h2><T ne="कुरुक्षेत्रको त्यो बिहान" en="That morning at Kurukshetra" /></h2>
-        <div class="moments" id="moments">
-          {chapters.map(c => (
-            <button type="button" aria-pressed={c.chapter === 1 ? 'true' : 'false'} data-chapter={c.chapter} aria-label={`अध्याय ${neNum(c.chapter)} / Chapter ${c.chapter}`}>
-              <T ne={neNum(c.chapter)} en={String(c.chapter)} />
-            </button>
-          ))}
-        </div>
-        {chapters.map(c => (
-          <p class="moment" data-chapter={c.chapter} hidden={c.chapter !== 1}>
-            <a href={`${base}chapter/${c.chapter}`}><T ne={c.name} en={c.nameEn} /></a>
-            <span><T {...(scenes as Record<string, { ne: string; en: string }>)[c.chapter]} /></span>
-          </p>
-        ))}
         <figure class="sea-verse">
           <blockquote lang="sa">आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्</blockquote>
           <figcaption>
             <T
-              ne="चारैतिरबाट नदीहरू पस्छन्, तैपनि समुद्र अचल रहन्छ। माथिका अठार नदी गीताका अठार अध्याय हुन्, र तिनका ७०१ धारा यसका श्लोक।"
-              en="Rivers flow in from every side, yet the sea stays unmoved. The eighteen rivers above are the Gita’s chapters, and their 701 strands are its verses."
+              ne="चारैतिरबाट नदीहरू पस्छन्, तैपनि समुद्र अचल रहन्छ। यी अठार नदी गीताका अठार अध्याय हुन्, र तिनका ७०१ धारा यसका श्लोक।"
+              en="Rivers flow in from every side, yet the sea stays unmoved. The eighteen rivers are the Gita’s chapters, and their 701 strands are its verses."
             />
             <a href={`${base}verse/2/70`}><T ne="श्लोक २.७० पढ्नुहोस्" en="Read verse 2.70" /></a>
           </figcaption>
         </figure>
-      </div>
-    </section>
-  </div>
+      </section>
+    </Fragment>
+  </Scene>
 </Layout>
 
 <script>
   import { start } from '../scripts/rivers';
-  start(document.getElementById('stage')!);
+  import { onPage } from '../scripts/page';
 
-  // The morning passes by itself until someone chooses a chapter.
-  const scene = document.querySelector<HTMLElement>('.home-scene')!;
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#moments button')];
-  const texts = [...document.querySelectorAll<HTMLElement>('.moment')];
-  let now = 1, seen = false, chosen = false;
-  function show(chapter: number) {
-    now = chapter;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.chapter) === chapter)));
-    texts.forEach(p => { p.hidden = Number(p.dataset.chapter) !== chapter; });
-    scene.dispatchEvent(new CustomEvent('scene:show', { detail: chapter }));
-  }
-  buttons.forEach(b => b.addEventListener('click', () => { chosen = true; show(Number(b.dataset.chapter)); }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(scene);
-  setInterval(() => {
-    const paused = scene.querySelector('.scene-pause')!.getAttribute('aria-pressed') === 'true';
-    if (seen && !chosen && !paused && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) show((now % 18) + 1);
-  }, 13000);
+  onPage(() => {
+    const stage = document.getElementById('stage');
+    if (!stage) return;
+    const end = start(stage);
+
+    // The morning passes by itself until someone chooses a chapter.
+    const page = document.querySelector<HTMLElement>('.over')!;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('#moments button')];
+    const texts = [...document.querySelectorAll<HTMLElement>('.moment')];
+    let now = 1, chosen = false;
+    function show(chapter: number) {
+      now = chapter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.chapter) === chapter)));
+      texts.forEach(p => { p.hidden = Number(p.dataset.chapter) !== chapter; });
+      page.dispatchEvent(new CustomEvent('scene:show', { detail: chapter }));
+    }
+    buttons.forEach(b => b.addEventListener('click', () => { chosen = true; show(Number(b.dataset.chapter)); }));
+    const timer = setInterval(() => {
+      const paused = document.querySelector('.scene-pause')!.getAttribute('aria-pressed') === 'true';
+      if (!chosen && !paused && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) show((now % 18) + 1);
+    }, 13000);
+    return () => { end(); clearInterval(timer); };
+  });
 </script>

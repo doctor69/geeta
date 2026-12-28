@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createSearch, mark, type Entry, type Hit } from '../lib/search';
 import { neNum } from '../lib/numerals';
 
@@ -36,7 +36,8 @@ function Marked({ text, query }: { text: string; query: string }) {
   return <>{mark(text, query).map((p, i) => (p.hit ? <mark key={i}>{p.text}</mark> : p.text))}</>;
 }
 
-export default function Search({ base }: { base: string }) {
+/** The first card with the question, then one card for each answer. `children` is the heading. */
+export default function Search({ base, children }: { base: string; children?: ReactNode }) {
   const [lang, setLang] = useState<Lang>('ne');
   const [query, setQuery] = useState('');
   const [asked, setAsked] = useState('');
@@ -88,7 +89,9 @@ export default function Search({ base }: { base: string }) {
   }, [hits, asked]);
 
   return (
-    <div className="search">
+    <>
+    <div className="card search">
+      {children}
       <form
         role="search"
         onSubmit={e => { e.preventDefault(); setAsked(query.trim()); if (query.trim()) load(); input.current?.blur(); }}
@@ -117,12 +120,13 @@ export default function Search({ base }: { base: string }) {
       <div aria-live="polite" className="search-status">
         {asked && (failed ? t.failed : !search ? t.loading : hits.length ? t.count(hits.length) : t.none)}
       </div>
+    </div>
 
       {hits.length > 0 && (
         <ol className="hits">
           {hits.map(({ entry }) => (
             <li key={entry.id}>
-              <a href={`${base}verse/${entry.id.replace('.', '/')}`}>
+              <a className="card" href={`${base}verse/${entry.id.replace('.', '/')}`}>
                 <span className="hit-ref">{lang === 'ne' ? neNum(entry.id) : entry.id}</span>
                 <span className="hit-body">
                   <span className="hit-meaning"><Marked text={lang === 'ne' ? entry.ne : entry.en} query={asked} /></span>
@@ -133,6 +137,6 @@ export default function Search({ base }: { base: string }) {
           ))}
         </ol>
       )}
-    </div>
+    </>
   );
 }

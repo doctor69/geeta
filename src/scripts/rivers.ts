@@ -7,7 +7,9 @@ import { rivers, strand, type Point } from '../lib/rivers';
  */
 const SEA = 70; // the canvas reaches this far below the shoreline
 
+/** Returns what ends it when the reader leaves the page. */
 export function start(stage: HTMLElement) {
+  const life = new AbortController(), { signal } = life;
   const canvas = stage.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const counts: number[] = JSON.parse(stage.dataset.counts!);
@@ -16,7 +18,6 @@ export function start(stage: HTMLElement) {
   const labels = [...stage.querySelectorAll<HTMLElement>('.river-label')];
   const blooms = [...stage.querySelectorAll<HTMLAnchorElement>('.bloom')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const dark = matchMedia('(prefers-color-scheme: dark)');
 
   let W = 0, H = 0, dpr = 1;
   let lines: Point[][][] = [];
@@ -179,7 +180,7 @@ export function start(stage: HTMLElement) {
     else if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
   };
 
-  document.addEventListener('geeta:calm', e => { wantCalm = (e as CustomEvent<boolean>).detail ? 1 : 0; });
+  document.addEventListener('geeta:calm', e => { wantCalm = (e as CustomEvent<boolean>).detail ? 1 : 0; }, { signal });
   document.addEventListener('geeta:hits', e => {
     hits = (e as CustomEvent<string[]>).detail.map(id => {
       const [c, v] = id.split('.').map(Number);
@@ -187,16 +188,16 @@ export function start(stage: HTMLElement) {
     });
     hitsAt = performance.now();
     wake();
-  });
+  }, { signal });
   labels.forEach((l, r) => {
     const on = () => { hover = r; wake(); };
     const off = () => { hover = -1; wake(); };
     l.addEventListener('pointerenter', on); l.addEventListener('pointerleave', off);
     l.addEventListener('focus', on); l.addEventListener('blur', off);
   });
-  document.addEventListener('visibilitychange', wake);
-  dark.addEventListener('change', layout);
-  still.addEventListener('change', wake);
+  document.addEventListener('visibilitychange', wake, { signal });
+  still.addEventListener('change', wake, { signal });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(stage);
   new ResizeObserver(() => { layout(); wake(); }).observe(stage);
+  return () => { life.abort(); cancelAnimationFrame(raf); raf = -1; };
 }

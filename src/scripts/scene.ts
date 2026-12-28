@@ -9,12 +9,12 @@ import { TAU, at, dot, line, glow, noise } from './cast';
  */
 interface Sky { top: string; mid: string; low: string; far: string; ground: string; water: [string, string]; foam: string; light: string }
 const SKIES: Record<string, Sky> = {
-  night: { top: '#08262f', mid: '#164b57', low: '#c98a55', far: '#1d4a52', ground: '#123038', water: ['40, 96, 104', '7, 40, 48'], foam: '222, 240, 236', light: '255, 196, 120' },
-  dawn: { top: '#0c3540', mid: '#2a6a72', low: '#f0a860', far: '#2c5b5f', ground: '#1c4244', water: ['60, 122, 124', '9, 52, 61'], foam: '236, 246, 240', light: '255, 205, 130' },
-  morning: { top: '#11505b', mid: '#3f8f91', low: '#f8cf8a', far: '#4a7d78', ground: '#2b5a52', water: ['82, 150, 148', '12, 70, 80'], foam: '246, 252, 248', light: '255, 226, 160' },
-  day: { top: '#12606b', mid: '#4ea3a2', low: '#fbe3ab', far: '#5f938a', ground: '#38695a', water: ['96, 170, 166', '13, 84, 94'], foam: '250, 255, 252', light: '255, 236, 180' },
-  blaze: { top: '#3a120f', mid: '#a83a18', low: '#ffbf4d', far: '#6b2415', ground: '#43170f', water: ['168, 72, 28', '58, 18, 14'], foam: '255, 224, 160', light: '255, 205, 100' },
-  storm: { top: '#0d2f3a', mid: '#2f6a72', low: '#e9b36e', far: '#2a5055', ground: '#1b3b3e', water: ['58, 112, 116', '8, 44, 53'], foam: '232, 244, 240', light: '255, 210, 140' },
+  night: { top: '#c5d5ea', mid: '#e8dfe6', low: '#ffcfa3', far: '#b3bfc2', ground: '#8fac8c', water: ['178, 206, 218', '104, 170, 190'], foam: '255, 255, 255', light: '255, 206, 140' },
+  dawn: { top: '#c4dff0', mid: '#eaeae6', low: '#ffd6a2', far: '#afc3bf', ground: '#8fb18b', water: ['176, 212, 220', '98, 174, 192'], foam: '255, 255, 255', light: '255, 216, 150' },
+  morning: { top: '#b7def0', mid: '#def0ef', low: '#fff0c8', far: '#a8c8bd', ground: '#8dba86', water: ['170, 218, 224', '88, 178, 194'], foam: '255, 255, 255', light: '255, 230, 160' },
+  day: { top: '#a6d8f1', mid: '#d6eff5', low: '#fff6d6', far: '#a4cdb9', ground: '#8cc083', water: ['164, 220, 230', '80, 178, 200'], foam: '255, 255, 255', light: '255, 236, 170' },
+  blaze: { top: '#ffd99a', mid: '#ffc781', low: '#fff1c4', far: '#dba274', ground: '#c98f5b', water: ['252, 214, 154', '232, 150, 90'], foam: '255, 252, 236', light: '255, 244, 190' },
+  storm: { top: '#bccad6', mid: '#dde4e4', low: '#ffdba8', far: '#a9babb', ground: '#8aa88a', water: ['170, 198, 208', '96, 156, 176'], foam: '255, 255, 255', light: '255, 220, 150' },
 };
 const SKY_OF: (keyof typeof SKIES)[] = ['night', 'night', 'dawn', 'dawn', 'dawn', 'dawn', 'dawn', 'night', 'morning', 'morning', 'blaze', 'morning', 'day', 'morning', 'morning', 'storm', 'morning', 'day'];
 /** height of the sun above the horizon, chapter by chapter */
@@ -140,7 +140,7 @@ function stars(v: View, a: number, turn = 0) {
   }
   v.c.globalAlpha = 1;
 }
-function gusts(v: View, strength: number, y0: number, y1: number, colour = '255, 255, 255') {
+function gusts(v: View, strength: number, y0: number, y1: number, colour = '84, 128, 150') {
   const { c, t } = v;
   for (let i = 0; i < 13; i++) {
     const w = 190 + noise(i) * 160, x = v.right + 100 - loop(noise(i + 4) * 1400 + t * (90 + 170 * strength), v.right - v.left + w + 200), y = y0 + (y1 - y0) * noise(i + 20);
@@ -150,7 +150,7 @@ function gusts(v: View, strength: number, y0: number, y1: number, colour = '255,
   }
 }
 function rain(v: View, x0: number, x1: number, y0: number, a: number) {
-  v.c.strokeStyle = `rgba(214, 240, 242, ${0.6 * a})`; v.c.lineWidth = 1.7; v.c.beginPath();
+  v.c.strokeStyle = `rgba(70, 120, 150, ${0.6 * a})`; v.c.lineWidth = 1.7; v.c.beginPath();
   for (let i = 0; i < 110; i++) { const x = x0 + noise(i) * (x1 - x0), y = y0 + loop(noise(i + 3) * -y0 + v.t * 330, -y0); v.c.moveTo(x, y); v.c.lineTo(x - 3, y + 17); }
   v.c.stroke();
 }
@@ -192,18 +192,17 @@ function world(v: View, chapter: number) {
     if (up < 0.25) moon(c, Math.cos(day) * 330, up * 270, 26);
     c.restore();
   } else if (chapter !== 11) {
-    if (chapter < 4) stars(v, 0.75 - chapter * 0.2);
     if (chapter === 7) { sun(v, 250, 190, 36); moon(c, -250, -210, 30); }
     else if (chapter === 10) { sun(v, sunX, sunH, 30); moon(c, -120, -236, 28); }
     else sun(v, chapter === 16 ? -230 : sunX, sunH, chapter === 13 ? 42 : 34);
   }
-  const cloudy = chapter === 11 ? 'rgba(255, 190, 90, .28)' : 'rgba(255, 255, 255, .2)';
+  const cloudy = chapter === 11 ? 'rgba(255, 246, 214, .6)' : 'rgba(255, 255, 255, .8)';
   for (let i = 0; i < 5; i++) cloud(c, v.left - 200 + loop(noise(i * 7) * 1800 + t * (9 + i * 3), v.right - v.left + 400), -190 - noise(i + 3) * 190, 190 + noise(i) * 120, t, cloudy, i);
 
   if (chapter === 11) universal(v);
   if (chapter === 15) hangingTree(v);
   if (chapter === 16) {
-    for (let i = 0; i < 6; i++) cloud(c, 130 + i * 90 + Math.sin(t * 0.4 + i) * 16, -330 + noise(i) * 70, 260, t * 2, 'rgba(12, 28, 36, .62)', i + 20, 11);
+    for (let i = 0; i < 6; i++) cloud(c, 130 + i * 90 + Math.sin(t * 0.4 + i) * 16, -330 + noise(i) * 70, 260, t * 2, 'rgba(104, 124, 142, .6)', i + 20, 11);
     const strike = loop(t, 3.4);
     if (strike < 0.28) {
       const n = Math.floor(t / 3.4); let x = 190 + noise(n) * 240, y = -300; const pts = [x, y];
@@ -292,7 +291,7 @@ function moment(v: View, chapter: number, verse: number | null): { x: number; ri
     // verses 1-20: the conches; 21-27: the chariot drives out; then grief
     const from = verse === null ? age : verse < 21 ? 2 : verse < 28 ? 3 + loop(age, 14) : 9 + age;
     const drive = span(from, 3, 7);
-    x = -190 * (1 - drive); ride.pace = Math.sin(clamp((from - 3) / 4) * Math.PI); ride.roll = x / 27; ride.lookBack = from > 8;
+    x = -84 * (1 - drive); ride.pace = Math.sin(clamp((from - 3) / 4) * Math.PI); ride.roll = x / 27; ride.lookBack = from > 8;
     ride.arjuna = 'archer'; ride.to = 'slump'; ride.k = span(from, 9, 11); ride.bowHeld = 1 - span(from, 9, 9.4);
     if (from < 3 || (verse !== null && verse < 21)) { ride.arjuna = 'conch'; ride.to = 'archer'; ride.k = 0; ride.bowHeld = 0; ride.krishna = 'conch'; ride.lookBack = false; }
   } else if (chapter === 2 && verse !== null && verse < 10) {
@@ -318,7 +317,7 @@ function foreground(v: View, chapter: number, verse: number | null, m: { x: numb
       const blowers: [number, number][] = [[m.x + 8, -134], [m.x + 66, -124], ...HEROES.map(h => [h.x + h.side * 30, -78] as [number, number])];
       blowers.forEach(([bx, by], i) => { for (let r = 0; r < 4; r++) {
         const u = loop(t * 0.55 + r / 4 + i * 0.13, 1), dir = i > 4 ? Math.PI : 0;
-        c.strokeStyle = `rgba(255, 226, 160, ${(1 - u) * 0.75 * a})`; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, 12 + u * 110, dir - 0.62, dir + 0.62); c.stroke();
+        c.strokeStyle = `rgba(206, 116, 24, ${(1 - u) * 0.75 * a})`; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, 12 + u * 110, dir - 0.62, dir + 0.62); c.stroke();
       } });
     }
     // the bow slips and falls
@@ -345,7 +344,7 @@ function foreground(v: View, chapter: number, verse: number | null, m: { x: numb
     const fx = -200, sky = -300;
     for (let i = 0; i < 26; i++) { const u = loop(noise(i) + t * 0.14, 1); c.globalAlpha = (1 - u) * 0.34; dot(c, fx + Math.sin(u * 5 + i) * 18 * u + u * 60, -36 + u * (sky + 36), 7 + u * 22, '#e9efe9'); }
     c.globalAlpha = 1;
-    for (let i = 0; i < 4; i++) cloud(c, fx - 30 + i * 74, sky - 6 + (i % 2) * 24, 240, t, 'rgba(218, 236, 236, .55)', i + 60, 10);
+    for (let i = 0; i < 4; i++) cloud(c, fx - 30 + i * 74, sky - 6 + (i % 2) * 24, 240, t, 'rgba(130, 156, 176, .55)', i + 60, 10);
     rain(v, fx - 130, fx + 290, sky + 16, wet);
     grain(v, fx + 40, 330, 0.12 + grow * 0.88, 8, 44);
     k.shape(c, `M${fx - 34} 0L${fx + 34} 0L${fx + 26} -18L${fx - 26} -18Z`, '#8c4a20'); at(c, fx, -16, 1, () => fire(c, t, 1));
@@ -428,7 +427,14 @@ function afloat(c: Ctx, chapter: number, t: number, w: number, u: number, cx: nu
   }
 }
 
-export interface SceneOptions { chapter: number; verse?: number | null; focus: () => number; /** lower edge of the text standing in the sky, in pixels */ clear?: () => number; waterShare?: number }
+/** Which part of a chapter's story a verse belongs to, for the chapters whose story moves on. */
+function part(chapter: number, verse: number | null) {
+  const turns: Record<number, number[]> = { 1: [21, 28], 2: [10], 18: [73] };
+  if (!turns[chapter]) return 0;
+  return verse === null ? -1 : turns[chapter].filter(n => verse >= n).length;
+}
+
+export interface SceneOptions { chapter: number; verse?: number | null; focus: () => number; /** lower edge of the card standing in the sky, in pixels */ clear?: () => number; waterShare?: number }
 
 /** Runs one canvas. The scene stands at its bottom and the sky fills whatever is above. */
 export class Scene {
@@ -470,25 +476,29 @@ export class Scene {
     this.still.addEventListener('change', () => this.wake());
   }
 
-  show(chapter: number) {
-    if (chapter === this.chapter) return;
+  /** Goes to a chapter, or to a verse of it. Within a chapter the scene simply carries on. */
+  show(chapter: number, verse: number | null = null) {
+    const same = chapter === this.chapter;
+    if (same && part(chapter, verse) === part(chapter, this.verse)) { this.verse = verse; return; }
     this.old = document.createElement('canvas');
     this.old.width = this.canvas.width; this.old.height = this.canvas.height;
     if (this.canvas.width) this.old.getContext('2d')!.drawImage(this.canvas, 0, 0);
-    this.fade = this.still.matches ? 0 : 1; this.chapter = chapter; this.age = this.still.matches ? 30 : 0;
+    this.fade = this.running() ? 1 : 0; this.chapter = chapter; this.verse = verse;
+    if (!same) this.age = this.still.matches ? 30 : 0;
     this.wake();
   }
-  resize() { this.size(); this.wake(); }
   pause(on: boolean) { this.paused = on; this.wake(); }
   /** A sung syllable touches the water: a wide ring for a long one, a small ring for a short one. */
   ripple(share: number, long: boolean) {
-    this.water.rings.push({ x: this.w * share, y: this.g + (this.h - this.g) * (0.34 + Math.random() * 0.3), age: 0, size: (long ? 130 : 58) * Math.max(0.6, this.u), colour: '255, 214, 130' });
+    this.water.rings.push({ x: this.w * share, y: this.g + (this.h - this.g) * (0.34 + Math.random() * 0.3), age: 0, size: (long ? 130 : 58) * Math.max(0.6, this.u), colour: '206, 112, 16' });
   }
 
   private size() {
     const box = this.canvas.getBoundingClientRect();
     if (!box.width) return;
-    this.w = box.width; this.h = box.height; this.dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    if (box.width === this.w && box.height === this.h && dpr === this.dpr) return;
+    this.w = box.width; this.h = box.height; this.dpr = dpr;
     for (const cv of [this.canvas, this.world]) { cv.width = Math.round(this.w * this.dpr); cv.height = Math.round(this.h * this.dpr); }
     const water = Math.min(this.h * (this.o.waterShare ?? 0.27), 230);
     this.g = Math.round(this.h - water);
@@ -503,9 +513,9 @@ export class Scene {
     const tall = this.chapter === 11 ? 480 : this.chapter === 15 ? 375 : this.chapter === 10 || this.chapter === 8 ? 330 : 275;
     // narrow screens stay close and look slowly from one army to the other
     this.pan = this.w < 700 ? 150 : 22;
-    this.u = Math.max(0.5, Math.min(1.6, Math.max(this.w / 820, Math.min(0.9, this.w / 500)), this.g / tall));
-    // banners stay below the text; on a narrow screen the whole chariot does
-    if (this.clear) this.u = Math.max(0.58, Math.min(this.u, (this.g - this.clear) / (this.w < 700 ? 232 : 140)));
+    this.u = Math.max(0.5, Math.min(2, Math.max(this.w / 820, Math.min(0.9, this.w / 500)), this.g / tall));
+    // the whole chariot stays below the first card
+    if (this.clear) this.u = Math.max(0.58, Math.min(this.u, (this.g - this.clear) / 232));
   }
 
   private muster(sky: Sky) {
@@ -536,7 +546,7 @@ export class Scene {
     const c = this.world.getContext('2d')!;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalAlpha = 1;
     let mid = sky.mid, low = sky.low, top = sky.top;
-    if (chapter === 8) { const up = clamp(Math.sin((t * TAU) / 16) * 1.6 + 0.5); mid = mix('#103a47', '#4b9a9b', up); low = mix('#1f5560', '#f8cf8a', up); top = mix('#06202a', '#11505b', up); }
+    if (chapter === 8) { const up = clamp(Math.sin((t * TAU) / 16) * 1.6 + 0.5); mid = mix('#c3c5e6', '#def0ef', up); low = mix('#ead6e6', '#fff0c8', up); top = mix('#98a5d8', '#b7def0', up); }
     const wash = c.createLinearGradient(0, 0, 0, g);
     wash.addColorStop(0, top); wash.addColorStop(0.58, mid); wash.addColorStop(1, low);
     c.fillStyle = wash; c.fillRect(0, 0, w, h);
@@ -583,8 +593,6 @@ export class Scene {
     at(c, m.x, 4, 1, () => k.chariot(c, t, m.ride));
     if (chapter !== 3) foreground(v, chapter, this.verse, m);
 
-    if (this.clear) this.quiet(c, sky.top);
-
     // flowers and egrets on the near bank
     for (let x = v.left + 10, i = 0; x < v.right; x += 34, i++) {
       const px = x + noise(i) * 26, tall = 10 + noise(i + 7) * 12, lean = Math.sin(t * 1.6 + px * 0.03) * 3 * (0.4 + wind);
@@ -611,22 +619,10 @@ export class Scene {
     o.globalAlpha = 1;
     this.water.draw(o, w, edge, h, t, dt, { far: sky.water[0], near: sky.water[1], foam: sky.foam, rough: chapter === 6 ? 0.05 + calm * 1.1 : chapter === 16 ? 0.85 : 0.5, cover: 0.62 });
     if (chapter === 14) currents(o, t, w, edge, wh);
-    if (chapter === 17) words(o, t, w, edge, wh, cx, u, sky);
+    if (chapter === 17) words(o, t, w, edge, wh, cx, u);
     afloat(o, chapter, t, w, u, cx, (x, d) => edge + wh * (0.03 + 0.97 * d ** 1.5) + Math.sin(x * 0.03 - t * 2) * 3);
 
     if (this.fade > 0 && this.old) { this.fade -= dt / 1.1; o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = clamp(this.fade); o.drawImage(this.old, 0, 0, this.canvas.width, this.canvas.height); o.globalAlpha = 1; }
-  }
-
-  /** Dims the sky behind the text, so birds and petals never make it hard to read. */
-  private quiet(c: Ctx, colour: string) {
-    const { w, clear, dpr } = this, soft = 46;
-    c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const narrow = w < 700, side = c.createLinearGradient(0, 0, w, 0);
-    const [a, b] = [`${colour}${narrow ? '90' : 'c8'}`, `${colour}${narrow ? '90' : '00'}`];
-    side.addColorStop(0, a); side.addColorStop(narrow ? 1 : 0.36, a); side.addColorStop(narrow ? 1 : 0.6, b);
-    c.fillStyle = side; c.fillRect(0, 0, w, clear - soft);
-    for (let y = 0; y < soft * 1.5; y += 3) { c.globalAlpha = 1 - y / (soft * 1.5); c.fillRect(0, clear - soft + y, w, 3); }
-    c.restore();
   }
 
   private loop = (now: number) => { this.raf = 0; this.frame(now); if (this.running()) this.raf = requestAnimationFrame(this.loop); };
@@ -660,15 +656,15 @@ function currents(c: Ctx, t: number, w: number, top: number, h: number) {
 }
 
 /** Om, Tat, Sat: each falls into the river and spreads. */
-function words(c: Ctx, t: number, w: number, top: number, h: number, cx: number, u: number, sky: Sky) {
+function words(c: Ctx, t: number, w: number, top: number, h: number, cx: number, u: number) {
   ['ॐ', 'तत्', 'सत्'].forEach((word, i) => {
     const x = clamp((cx + (i - 1) * 250 * u) / w, 0.14 + i * 0.12, 0.62 + i * 0.13) * w, y = top + h * (0.5 + (i % 2) * 0.12), q = loop(t - i * 1.5, 6);
     for (let r = 0; r < 5; r++) {
       const v = (q - r * 0.5) / 4.4; if (v <= 0 || v >= 1) continue;
-      c.strokeStyle = `rgba(${sky.light}, ${(1 - v) * 0.95})`; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, 20 + v * 230 * u, (20 + v * 230 * u) * 0.22, 0, 0, TAU); c.stroke();
+      c.strokeStyle = `rgba(190, 96, 20, ${(1 - v) * 0.8})`; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, 20 + v * 230 * u, (20 + v * 230 * u) * 0.22, 0, 0, TAU); c.stroke();
     }
     c.globalAlpha = clamp(q * 2) * (1 - span(q, 4.6, 6));
-    c.fillStyle = '#fff6da'; c.textAlign = 'center'; c.font = `${Math.round(64 * Math.max(0.7, u))}px "Tiro Devanagari Sanskrit", serif`;
+    c.fillStyle = '#8f2f14'; c.textAlign = 'center'; c.font = `${Math.round(64 * Math.max(0.7, u))}px "Tiro Devanagari Sanskrit", serif`;
     c.fillText(word, x, y - 8 - (1 - ease(clamp(q * 1.4))) * 60 + Math.sin(t * 2 + i) * 3); c.globalAlpha = 1;
   });
 }
