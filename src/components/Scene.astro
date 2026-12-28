@@ -1,46 +1,63 @@
 ---
 import T from './T.astro';
-/** The riverbank at Kurukshetra as it is in one chapter. Whatever is passed in stands in the sky. */
-interface Props { chapter: number; verse?: number; focus?: 'middle' | 'side'; class?: string }
-const { chapter, verse, focus = 'side', class: className } = Astro.props;
+/**
+ * The riverbank at Kurukshetra as it is in one chapter. It fills the window behind the page and
+ * stays there while the cards move over it. It also stays when the reader goes to another page with a
+ * scene: only the cards change, and the river keeps flowing. The first card is passed in, and `after` holds the rest.
+ */
+interface Props { chapter: number; verse?: number }
+const { chapter, verse } = Astro.props;
 ---
-<div class:list={['scene', className]} data-scene data-chapter={chapter} data-verse={verse} data-focus={focus}>
-  <canvas aria-hidden="true"></canvas>
-  <slot />
-  <button type="button" class="scene-pause" aria-pressed="false">
-    <span class="when-moving"><T ne="रोक्नुहोस्" en="Pause" /></span>
-    <span class="when-paused"><T ne="चलाउनुहोस्" en="Play" /></span>
-  </button>
+<div class="scene" transition:persist="scene"><canvas aria-hidden="true"></canvas></div>
+<div class="over" data-chapter={chapter} data-verse={verse}>
+  <div class="opening">
+    <slot />
+    <button type="button" class="scene-pause" aria-pressed="false">
+      <span class="when-moving"><T ne="रोक्नुहोस्" en="Pause" /></span>
+      <span class="when-paused"><T ne="चलाउनुहोस्" en="Play" /></span>
+    </button>
+  </div>
+  <slot name="after" />
 </div>
 
 <script>
   import { Scene } from '../scripts/scene';
+  import { onPage } from '../scripts/page';
+
+  // the cards keep to the left of a wide window, so the chariot stands on the right
   const wide = matchMedia('(min-width: 821px)');
-  document.querySelectorAll<HTMLElement>('[data-scene]').forEach(el => {
-    const scene = new Scene(el.querySelector('canvas')!, {
-      chapter: Number(el.dataset.chapter),
-      verse: el.dataset.verse ? Number(el.dataset.verse) : null,
-      focus: () => (!wide.matches ? 0.44 : el.dataset.focus === 'middle' ? 0.48 : 0.66),
-      clear: () => {
-        const text = el.querySelector('.scene-text');
-        return text ? text.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 : 0;
-      },
-    });
-    const button = el.querySelector<HTMLButtonElement>('.scene-pause')!;
-    const set = (on: boolean) => { button.setAttribute('aria-pressed', String(on)); scene.pause(on); };
-    try { if (localStorage.getItem('geeta-still') === '1') set(true); } catch { /* private mode */ }
+  let scene: Scene | null = null, holder: HTMLElement | null = null;
+
+  onPage(() => {
+    const el = document.querySelector<HTMLElement>('.scene');
+    if (!el) return;
+    const page = document.querySelector<HTMLElement>('.over')!;
+    const chapter = Number(page.dataset.chapter);
+    const verse = page.dataset.verse ? Number(page.dataset.verse) : null;
+    if (scene && el === holder) scene.show(chapter, verse);
+    else {
+      holder = el;
+      scene = new Scene(el.querySelector('canvas')!, {
+        chapter, verse,
+        focus: () => (wide.matches ? 0.74 : 0.44),
+        clear: () => (wide.matches ? 0 : el.clientHeight * 0.48),
+      });
+    }
+
+    const now = scene, button = document.querySelector<HTMLButtonElement>('.scene-pause')!;
+    const set = (on: boolean) => { button.setAttribute('aria-pressed', String(on)); if (on !== now.paused) now.pause(on); };
+    let still = now.paused;
+    try { still = localStorage.getItem('geeta-still') === '1'; } catch { /* private mode */ }
+    set(still);
     button.addEventListener('click', () => {
-      const on = !scene.paused;
-      set(on);
-      try { localStorage.setItem('geeta-still', on ? '1' : '0'); } catch { /* private mode */ }
+      set(!now.paused);
+      try { localStorage.setItem('geeta-still', now.paused ? '1' : '0'); } catch { /* private mode */ }
     });
-    // the text changes height with the language and when its fonts arrive
-    const text = el.querySelector('.scene-text');
-    if (text) new ResizeObserver(() => scene.resize()).observe(text);
-    el.addEventListener('scene:show', e => scene.show((e as CustomEvent<number>).detail));
-    document.addEventListener('geeta:syllable', e => {
-      const { share, long } = (e as CustomEvent<{ share: number; long: boolean }>).detail;
-      if (!scene.paused) scene.ripple(share, long);
-    });
+    page.addEventListener('scene:show', e => now.show((e as CustomEvent<number>).detail));
+  });
+
+  document.addEventListener('geeta:syllable', e => {
+    const { share, long } = (e as CustomEvent<{ share: number; long: boolean }>).detail;
+    if (scene && !scene.paused) scene.ripple(share, long);
   });
 </script>

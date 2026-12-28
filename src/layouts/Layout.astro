@@ -4,6 +4,7 @@ import '@fontsource/tiro-devanagari-sanskrit/devanagari.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin-ext.css';
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import T from '../components/T.astro';
 import { base } from '../lib/gita';
 
@@ -33,13 +34,13 @@ const links = [
 const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <!DOCTYPE html>
-<html lang="ne" data-lang="ne">
+<html lang="ne" data-lang="ne" transition:animate="none">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#e3eeec" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b272c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#e3eeec" />
+  <meta name="color-scheme" content="only light" />
   <title>{fullTitle}</title>
   <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   <link rel="canonical" href={url} />
@@ -68,6 +69,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
       }
     } catch (e) {}
   </script>
+  <ClientRouter />
 </head>
 <body>
   <a class="skip" href="#main"><T ne="मुख्य सामग्रीमा जानुहोस्" en="Skip to content" /></a>
@@ -102,13 +104,19 @@ const here = Astro.url.pathname.replace(/\/$/, '');
   </footer>
 
   <script>
+    import { onPage } from '../scripts/page';
     const root = document.documentElement;
-    document.getElementById('lang')!.addEventListener('click', () => {
+    // the next page arrives in the language being read
+    document.addEventListener('astro:before-swap', e => {
+      const next = e.newDocument.documentElement;
+      next.dataset.lang = next.lang = root.dataset.lang!;
+    });
+    onPage(() => document.getElementById('lang')!.addEventListener('click', () => {
       const lang = root.dataset.lang === 'en' ? 'ne' : 'en';
       root.dataset.lang = root.lang = lang;
       try { localStorage.setItem('geeta-lang', lang); } catch { /* private mode */ }
       document.dispatchEvent(new CustomEvent('geeta:lang', { detail: lang }));
-    });
+    }));
   </script>
 </body>
 </html>
