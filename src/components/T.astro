@@ -1,0 +1,6 @@
+---
+/** The same words in both languages; the language switch decides which one shows. */
+interface Props { ne: string; en: string }
+const { ne, en } = Astro.props;
+---
+<span class="ne" lang="ne">{ne}</span><span class="en" lang="en">{en}</span>

@@ -1,36 +1,69 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Search from '../components/Search';
-import gitaData from '../data/gita.json';
+import T from '../components/T.astro';
+import Search from '../components/Search.tsx';
+import { chapters, base } from '../lib/gita';
+import { neNum } from '../lib/numerals';
+import { rivers } from '../lib/rivers';
 
-const { verses, chapters } = gitaData;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const counts = chapters.map(c => c.count);
+const sources = rivers(counts);
 ---
-<Layout title="Search">
-  <section class="hero">
-    <div class="hero-om">ॐ</div>
-    <h1>
-      <span class="devanagari">श्रीमद्भगवद्गीता</span>
-      Bhagavad Gita
-    </h1>
-    <p>Remember the wisdom, find the verse. Search by meaning, concept or story.</p>
-  </section>
+<Layout title="गीतामा खोज्नुहोस्">
+  <div class="home">
+    <div class="stage" id="stage" data-counts={JSON.stringify(counts)} data-base={base}>
+      <canvas aria-hidden="true"></canvas>
+      <nav class="river-labels" aria-label="अध्याय / Chapters">
+        {chapters.map((c, i) => (
+          <a
+            class:list={['river-label', i < 5 && 'from-left', i > 12 && 'from-right']}
+            href={`${base}chapter/${c.chapter}`}
+            style={`left:${(sources[i].source * 100).toFixed(2)}%`}
+          >
+            <span class="ne">{neNum(c.chapter)}</span><span class="en">{c.chapter}</span>
+            <span class="river-name"><T ne={`${c.name}, ${neNum(c.count)} श्लोक`} en={`${c.nameEn}, ${c.count} verses`} /></span>
+          </a>
+        ))}
+      </nav>
+      {[0, 1, 2].map(() => (
+        <a class="bloom" href={`${base}verse/2/47`} aria-label="कुनै एक श्लोक / Any verse">
+          <svg viewBox="-20 -20 40 40" aria-hidden="true">
+            {[[17, 14], [12.5, 11], [8, 8], [3.6, 5]].map(([r, n], ring) => (
+              <g class={`ring-${ring}`}>
+                {Array.from({ length: n }, (_, k) => (
+                  <ellipse cx={r * 0.72} cy="0" rx={r * 0.32 + 1.5} ry={r * 0.17 + 1.6} transform={`rotate(${(360 / n) * k + ring * 13})`} />
+                ))}
+              </g>
+            ))}
+          </svg>
+        </a>
+      ))}
+    </div>
 
-  <div class="container" style="padding-top:2rem;padding-bottom:3rem;">
-    <Search
-      client:load
-      verses={verses}
-      chapters={chapters}
-      base={base}
-    />
+    <section class="sea">
+      <div class="sea-inner">
+        <h1><T ne="गीतालाई सोध्नुहोस्" en="Ask the Gita" /></h1>
+        <p class="lead"><T
+          ne="अर्थ सम्झनुहुन्छ तर श्लोक बिर्सनुभयो? जे सम्झनुहुन्छ त्यही लेख्नुहोस्।"
+          en="You remember the meaning but not the verse. Write what you remember."
+        /></p>
+        <Search client:load base={base} />
+        <figure class="sea-verse">
+          <blockquote lang="sa">आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्</blockquote>
+          <figcaption>
+            <T
+              ne="चारैतिरबाट नदीहरू पस्छन्, तैपनि समुद्र अचल रहन्छ। माथिका अठार नदी गीताका अठार अध्याय हुन्, र तिनका ७०१ धारा यसका श्लोक।"
+              en="Rivers flow in from every side, yet the sea stays unmoved. The eighteen rivers above are the Gita’s chapters, and their 701 strands are its verses."
+            />
+            <a href={`${base}verse/2/70`}><T ne="श्लोक २.७० पढ्नुहोस्" en="Read verse 2.70" /></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </div>
 </Layout>
 
-<style is:global>
-mark {
-  background: rgba(200, 151, 58, 0.25);
-  color: var(--gold-light);
-  border-radius: 2px;
-  padding: 0 2px;
-}
-</style>
+<script>
+  import { start } from '../scripts/rivers';
+  start(document.getElementById('stage')!);
+</script>
