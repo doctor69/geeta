@@ -1,185 +1,137 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import Fuse from 'fuse.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createSearch, mark, type Entry, type Hit } from '../lib/search';
+import { neNum } from '../lib/numerals';
 
-interface Verse {
-  id: string;
-  chapter: number;
-  verse: number;
-  sanskrit: string;
-  transliteration: string;
-  en: string;
-  hi: string;
-  en_all: string;
-}
+type Lang = 'ne' | 'en';
 
-interface Chapter {
-  chapter: number;
-  en: string;
-  hi: string;
-  meaning: string;
-  verseCount: number;
-}
-
-interface Props {
-  verses: Verse[];
-  chapters: Chapter[];
-  base: string;
-}
-
-const FUSE_OPTIONS = {
-  keys: [
-    { name: 'en_all', weight: 0.6 },
-    { name: 'en', weight: 0.3 },
-    { name: 'transliteration', weight: 0.1 },
-  ],
-  threshold: 0.4,
-  includeScore: true,
-  minMatchCharLength: 3,
-  ignoreLocation: true,
-  useExtendedSearch: false,
+const EXAMPLES: Record<Lang, string[]> = {
+  ne: ['मन अशान्त छ', 'पुरानो लुगा फेरेझैँ', 'फलको आशा', 'रिसले के गर्छ', 'नदी र समुद्र'],
+  en: ['my mind is restless', 'changing old clothes', 'work without reward', 'what anger does', 'rivers and the sea'],
 };
 
-function highlight(text: string, query: string): string {
-  if (!query || !text) return text;
-  const words = query.trim().split(/\s+/).filter(w => w.length > 2);
-  if (!words.length) return text;
-  const pattern = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  return text.replace(new RegExp(`(${pattern})`, 'gi'), '<mark>$1</mark>');
+const TEXT = {
+  ne: {
+    label: 'अर्थ, कथा वा श्लोकको शब्द लेख्नुहोस्',
+    placeholder: 'जस्तै: मन अशान्त छ',
+    button: 'खोज्नुहोस्',
+    loading: 'श्लोकहरू आउँदै छन्…',
+    failed: 'श्लोकहरू ल्याउन सकिएन। इन्टरनेट जाँचेर फेरि खोज्नुहोस्।',
+    none: 'मिल्ने श्लोक भेटिएन। अर्कै शब्दमा लेख्नुहोस्, वा २.४७ जस्तो अङ्क लेख्नुहोस्।',
+    count: (n: number) => `${neNum(n)} श्लोक भेटिए`,
+  },
+  en: {
+    label: 'Type a meaning, a story or a word from the verse',
+    placeholder: 'For example: my mind is restless',
+    button: 'Search',
+    loading: 'Fetching the verses…',
+    failed: 'The verses did not load. Check your connection and search again.',
+    none: 'No verse matches. Try other words, or a number such as 2.47.',
+    count: (n: number) => `${n} ${n === 1 ? 'verse' : 'verses'} found`,
+  },
+};
+
+const tell = (name: string, detail?: unknown) => document.dispatchEvent(new CustomEvent(name, { detail }));
+
+function Marked({ text, query }: { text: string; query: string }) {
+  return <>{mark(text, query).map((p, i) => (p.hit ? <mark key={i}>{p.text}</mark> : p.text))}</>;
 }
 
-function VerseCard({ verse, query, chapterName, base }: {
-  verse: Verse; query: string; chapterName: string; base: string;
-}) {
-  const url = `${base}verse/${verse.chapter}/${verse.verse}`;
-  const enSnippet = verse.en.length > 240 ? verse.en.slice(0, 240) + '…' : verse.en;
-
-  return (
-    <a href={url} style={{ textDecoration: 'none', display: 'block' }}>
-      <div className="verse-card">
-        <div className="verse-meta">
-          <span className="verse-ref">{verse.chapter}.{verse.verse}</span>
-          <span className="chapter-name">{chapterName}</span>
-        </div>
-        <div className="sanskrit-text">{verse.sanskrit}</div>
-        <div className="transliteration">{verse.transliteration}</div>
-        <div
-          className="translation-en"
-          dangerouslySetInnerHTML={{ __html: highlight(enSnippet, query) }}
-        />
-      </div>
-    </a>
-  );
-}
-
-export default function Search({ verses, chapters, base }: Props) {
+export default function Search({ base }: { base: string }) {
+  const [lang, setLang] = useState<Lang>('ne');
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<Verse[]>([]);
-  const [searched, setSearched] = useState(false);
-  const fuseRef = useRef<Fuse<Verse> | null>(null);
+  const [asked, setAsked] = useState('');
+  const [search, setSearch] = useState<((q: string) => Hit[]) | null>(null);
+  const [failed, setFailed] = useState(false);
+  const loading = useRef(false);
+  const input = useRef<HTMLInputElement>(null);
+  const t = TEXT[lang];
+
+  const load = async () => {
+    if (loading.current) return;
+    loading.current = true;
+    setFailed(false);
+    try {
+      const res = await fetch(`${base}search-index.json`);
+      if (!res.ok) throw new Error(String(res.status));
+      const find = createSearch((await res.json()) as Entry[]);
+      setSearch(() => find);
+    } catch {
+      loading.current = false;
+      setFailed(true);
+    }
+  };
 
   useEffect(() => {
-    fuseRef.current = new Fuse(verses, FUSE_OPTIONS);
-  }, [verses]);
-
-  const chapterMap = Object.fromEntries(chapters.map(c => [c.chapter, c]));
-
-  const handleSearch = useCallback((q: string) => {
-    setQuery(q);
-    if (!q.trim() || q.trim().length < 3) {
-      setResults([]);
-      setSearched(false);
-      return;
-    }
-    if (!fuseRef.current) return;
-    const raw = fuseRef.current.search(q.trim());
-    setResults(raw.slice(0, 20).map(r => r.item));
-    setSearched(true);
+    const read = () => setLang(document.documentElement.dataset.lang === 'en' ? 'en' : 'ne');
+    read();
+    document.addEventListener('geeta:lang', read);
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { setQuery(q); setAsked(q); load(); }
+    return () => document.removeEventListener('geeta:lang', read);
   }, []);
 
-  const EXAMPLES = [
-    'do your duty without attachment to results',
-    'the soul is never born nor dies',
-    'never was there a time when I did not exist',
-    'when you abandon all desires of the mind',
-    'those who worship me with devotion',
-    'the wise grieve neither for the living nor the dead',
-    'surrendering all your works to me',
-    'better to perform one\'s own duty',
-  ];
+  // search shortly after typing stops
+  useEffect(() => {
+    const id = setTimeout(() => setAsked(query.trim()), 220);
+    if (query.trim()) load();
+    return () => clearTimeout(id);
+  }, [query]);
+
+  const hits = useMemo(() => (search && asked ? search(asked) : []), [search, asked]);
+
+  useEffect(() => {
+    tell('geeta:hits', hits.map(h => h.entry.id));
+    if (!search && !asked) return;
+    const url = new URL(location.href);
+    if (asked) url.searchParams.set('q', asked); else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }, [hits, asked]);
 
   return (
-    <div>
-      <div className="search-box">
-        <div className="search-input-wrap">
-          <span className="search-icon">🔍</span>
+    <div className="search">
+      <form
+        role="search"
+        onSubmit={e => { e.preventDefault(); setAsked(query.trim()); if (query.trim()) load(); input.current?.blur(); }}
+      >
+        <label htmlFor="q">{t.label}</label>
+        <div className="search-field">
           <input
-            className="search-input"
-            type="text"
-            placeholder="Search by meaning, story or concept…"
-            value={query}
-            onChange={e => handleSearch(e.target.value)}
-            autoFocus
-            spellCheck={false}
+            id="q" ref={input} type="search" enterKeyHint="search" autoComplete="off" value={query}
+            placeholder={t.placeholder}
+            onChange={e => setQuery(e.target.value)}
+            onFocus={() => { load(); tell('geeta:calm', true); }}
+            onBlur={() => tell('geeta:calm', false)}
           />
+          <button type="submit">{t.button}</button>
         </div>
-        <p className="search-hint">
-          e.g. "the soul is never born" · "duty without attachment" · "battlefield of life"
-        </p>
-      </div>
+      </form>
 
-      {searched && (
-        <p className="results-count">
-          {results.length === 0
-            ? 'No verses found. Try different words.'
-            : `${results.length} verse${results.length === 1 ? '' : 's'} found`}
-        </p>
+      {!asked && (
+        <ul className="examples">
+          {EXAMPLES[lang].map(x => (
+            <li key={x}><button type="button" onClick={() => { setQuery(x); setAsked(x); load(); }}>{x}</button></li>
+          ))}
+        </ul>
       )}
 
-      {results.length > 0 && results.map(v => (
-        <VerseCard
-          key={v.id}
-          verse={v}
-          query={query}
-          chapterName={chapterMap[v.chapter]?.en || ''}
-          base={base}
-        />
-      ))}
+      <div aria-live="polite" className="search-status">
+        {asked && (failed ? t.failed : !search ? t.loading : hits.length ? t.count(hits.length) : t.none)}
+      </div>
 
-      {!searched && (
-        <div style={{ marginTop: '3rem' }}>
-          <p style={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-            Try searching for
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            {EXAMPLES.map(ex => (
-              <button
-                key={ex}
-                onClick={() => handleSearch(ex)}
-                style={{
-                  background: 'var(--bg2)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '20px',
-                  padding: '0.35rem 0.85rem',
-                  fontSize: '0.82rem',
-                  color: 'var(--text-dim)',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  transition: 'all 0.2s',
-                }}
-                onMouseOver={e => {
-                  (e.target as HTMLElement).style.borderColor = 'var(--gold-dim)';
-                  (e.target as HTMLElement).style.color = 'var(--gold)';
-                }}
-                onMouseOut={e => {
-                  (e.target as HTMLElement).style.borderColor = 'var(--border)';
-                  (e.target as HTMLElement).style.color = 'var(--text-dim)';
-                }}
-              >
-                {ex}
-              </button>
-            ))}
-          </div>
-        </div>
+      {hits.length > 0 && (
+        <ol className="hits">
+          {hits.map(({ entry }) => (
+            <li key={entry.id}>
+              <a href={`${base}verse/${entry.id.replace('.', '/')}`}>
+                <span className="hit-ref">{lang === 'ne' ? neNum(entry.id) : entry.id}</span>
+                <span className="hit-body">
+                  <span className="hit-meaning"><Marked text={lang === 'ne' ? entry.ne : entry.en} query={asked} /></span>
+                  <span className="hit-sanskrit" lang="sa"><Marked text={entry.sa.replace(/\n/g, ' । ')} query={asked} /></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
       )}
     </div>
   );

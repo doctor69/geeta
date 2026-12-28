@@ -1,0 +1,214 @@
+export interface Entry {
+  id: string;
+  /** Sanskrit */ sa: string;
+  /** transliteration */ tr: string;
+  /** plain Nepali */ ne: string;
+  /** Nepali poem */ po: string;
+  /** English */ en: string;
+  /** every other English translation */ more: string;
+}
+
+export interface Hit { entry: Entry; score: number }
+
+const FIELDS: [keyof Entry, number][] = [
+  ['ne', 1.2], ['en', 1], ['po', 0.8], ['sa', 0.7], ['tr', 0.7], ['more', 0.35],
+];
+
+const NE_STOP = 'म मेरो तिमी तिम्रो तपाईं हो हुन् छ छन् छु छौ को का की के कि र वा पनि यो त्यो यी ती यस त्यस जो जुन जस कुन गर्नु गर्न गर्ने गरेको गरे गर्छ भने भनेको भन्छन् भन्नु नै त न मा ले लाई सबै अनि तर अथवा हुन्छ हुने हुँदा भएको भए किन कसरी कहाँ कहिले कस्तो बारे बारेमा लागि श्लोक गीता गीतामा';
+const EN_STOP = 'a an and are as at be by do does for from has have he how i in is it its me my not of on one or our shall should she so that the their them they this those to us was we what when where who why will with you your verse gita geeta';
+
+/** Spelling varies a lot in Nepali and Sanskrit, so look-alike letters are folded together. */
+export function fold(word: string): string {
+  if (/[\u0900-\u097f]/.test(word)) {
+    return word
+      .replace(/[\u200c\u200d\u093c\u0901\u093d]/g, '')
+      .replace(/[ङञणनम]्(?=[क-ह])/g, 'ं')
+      .replace(/ी/g, 'ि').replace(/ू/g, 'ु')
+      .replace(/ई/g, 'इ').replace(/ऊ/g, 'उ')
+      .replace(/[शष]/g, 'स').replace(/व/g, 'ब').replace(/ण/g, 'न')
+      .replace(/([क-ह])्\1/g, '$1')
+      .replace(/्य$/, '्य').replace(/[्ः]$/, '');
+  }
+  return word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/sh/g, 's').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/v/g, 'w');
+}
+
+const NE_ENDINGS = ['हरुलाइ', 'हरुको', 'हरुले', 'हरुमा', 'हरु', 'द्बारा', 'सित', 'संग', 'सग', 'बाट', 'लाइ', 'भंदा', 'सम', 'देखि', 'तिर', 'को', 'का', 'कि', 'ले', 'मा', 'नु', 'ने', 'दै', 'एको', 'एका', 'छ', 'छु', 'छन'].sort((a, b) => b.length - a.length);
+const EN_ENDINGS = ['ingly', 'edly', 'ing', 'ies', 'ed', 'es', 'ly', 's'];
+
+/** Folded word without its ending: मनलाई and मनको both become मन. */
+export function stem(word: string): string {
+  let w = fold(word);
+  const endings = /[\u0900-\u097f]/.test(w) ? NE_ENDINGS : EN_ENDINGS;
+  for (let pass = 0; pass < 2; pass++) {
+    const end = endings.find(e => w.endsWith(e) && w.length - e.length >= (endings === EN_ENDINGS ? 3 : 2));
+    if (!end) break;
+    w = w.slice(0, -end.length);
+    if (endings === EN_ENDINGS) { w = w.replace(/([^aeiou])\1$/, '$1'); break; }
+  }
+  return endings === EN_ENDINGS ? w.replace(/[ey]$/, '') : w.replace(/्$/, '');
+}
+
+export const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{M}\u200c\u200d]+/gu) ?? [];
+const stop = new Set([...NE_STOP.split(' '), ...EN_STOP.split(' ')].map(fold));
+
+/** How people usually describe the best-known verses, so those come up first. */
+const KNOWN: Record<string, string> = {
+  '1.47': 'अर्जुन शोक धनुष छोड्नु sorrow drops bow',
+  '2.9': 'अर्जुन युद्ध लड्दिन refuses fight',
+  '2.13': 'शरीर बाल युवा वृद्ध body childhood youth old age',
+  '2.20': 'आत्मा मर्दैन जन्मिन्छ अमर नित्य soul never born destroyed eternal',
+  '2.22': 'पुरानो लुगा फेर्नु कपडा old worn clothes',
+  '2.23': 'आत्मा शस्त्र आगो पानी हावा काट्न soul weapon fire water wind destroyed',
+  '2.27': 'जन्म मृत्यु निश्चित certain born dies',
+  '2.47': 'कर्म फल आशा अधिकार duty action results fruits detachment expecting',
+  '2.48': 'समत्व योग समान सफलता असफलता equanimity success failure',
+  '2.62': 'विषय चिन्तन आसक्ति काम क्रोध रिस attachment desire anger',
+  '2.63': 'रिस क्रोध मोह स्मृति बुद्धि नाश anger delusion memory ruin',
+  '2.70': 'नदी समुद्र सागर शान्ति इच्छा rivers ocean sea peace',
+  '3.21': 'ठूला मानिस उदाहरण पछ्याउनु leader example follow',
+  '3.35': 'स्वधर्म परधर्म own duty another dharma',
+  '4.7': 'धर्म नाश अधर्म अवतार जन्म decline righteousness incarnation',
+  '4.8': 'साधु रक्षा दुष्ट विनाश युग protect good destroy wicked age',
+  '6.5': 'आफ्नो उद्धार आफैँ मित्र शत्रु lift yourself own friend enemy',
+  '6.34': 'मन चञ्चल अशान्त हावा mind restless wind',
+  '6.35': 'मन अभ्यास वैराग्य वश mind control practice detachment',
+  '7.7': 'मोती धागो माला pearls thread string',
+  '9.22': 'योगक्षेम अनन्य भक्त रक्षा care devotees preserve',
+  '9.26': 'पात फूल फल पानी leaf flower fruit water offering',
+  '9.27': 'जे गर्छौ अर्पण whatever you do offer',
+  '11.32': 'काल समय म हुँ time death destroyer worlds',
+  '11.12': 'हजार सूर्य प्रकाश thousand suns',
+  '12.13': 'द्वेष नगर्ने मित्र दयालु प्रिय भक्त compassion friend dear',
+  '14.5': 'तीन गुण सत्त्व रज तम three gunas qualities',
+  '15.1': 'उल्टो रूख अश्वत्थ पिपल upside down tree',
+  '16.21': 'नरक तीन ढोका काम क्रोध लोभ three gates hell',
+  '18.66': 'सबै धर्म छोडी शरण पाप मुक्ति surrender refuge',
+  '18.78': 'जहाँ कृष्ण अर्जुन विजय where krishna arjuna victory',
+};
+
+/** Words people use for the same idea. A search for one also finds the others. */
+const IDEAS = [
+  'डर भय त्रास भयभीत fear afraid fearful',
+  'रिस रीस क्रोध क्रोधी anger angry wrath',
+  'मृत्यु मरण मर्नु मर्छ मरे मर्ने देहान्त death die dying dead',
+  'आत्मा जीवात्मा soul self atman',
+  'काम कर्म कर्तव्य कार्य action work duty deed',
+  'फल नतिजा परिणाम result results fruit fruits outcome',
+  'दुःख दुख शोक पीडा कष्ट sorrow grief suffering pain sad',
+  'चिन्ता फिक्री शोक worry anxiety grieve',
+  'सुख खुसी आनन्द हर्ष प्रसन्न happiness joy bliss happy',
+  'इच्छा चाहना कामना तृष्णा वासना desire desires longing craving lust',
+  'लोभ लालच greed greedy covetousness',
+  'मोह माया भ्रम आसक्ति delusion attachment illusion attached',
+  'ध्यान समाधि एकाग्र meditation meditate concentration',
+  'भक्ति भक्त प्रेम माया devotion devotee love',
+  'ज्ञान विद्या बुद्धि विवेक knowledge wisdom wise intellect',
+  'शान्ति शान्त peace calm tranquil',
+  'अशान्त चञ्चल अस्थिर restless unsteady turbulent',
+  'मन चित्त mind',
+  'साथी मित्र सखा friend friends',
+  'भगवान ईश्वर परमात्मा प्रभु परमेश्वर god lord supreme',
+  'खाना भोजन आहार अन्न food eat eating',
+  'दान चन्दा charity gift giving',
+  'श्रद्धा विश्वास आस्था faith trust',
+  'शंका सन्देह संशय doubt doubts doubting',
+  'अवतार जन्मन्छु जन्मिन्छु incarnation manifest',
+  'लुगा कपडा वस्त्र clothes garments garment',
+  'स्वर्ग heaven', 'नरक नर्क hell',
+  'युद्ध लडाइँ लड्नु war battle fight',
+  'मुक्ति मोक्ष liberation freedom salvation moksha',
+  'घमण्ड अहंकार अभिमान ego pride egoism arrogance',
+  'शत्रु वैरी दुश्मन enemy enemies foe',
+  'समान बराबर सम equal same alike',
+  'अल्छी आलस्य प्रमाद laziness lazy sloth indolence',
+  'पाप अधर्म sin evil', 'धर्म dharma righteousness',
+].map(line => [...new Set(line.split(' ').map(stem))]);
+
+const ideaOf = new Map<string, string[]>();
+for (const group of IDEAS) for (const w of group) ideaOf.set(w, [...(ideaOf.get(w) ?? []), ...group]);
+
+function within1(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const [ra, rb] = [a.slice(i), b.slice(i)];
+  return ra.slice(1) === rb.slice(1) || ra === rb.slice(1) || ra.slice(1) === rb
+    || (ra[0] === rb[1] && ra[1] === rb[0] && ra.slice(2) === rb.slice(2));
+}
+
+const latinDigits = (s: string) => s.replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
+
+export function createSearch(entries: Entry[]) {
+  /** stem → verse → weight of its best field */
+  const index = new Map<string, Map<number, number>>();
+  entries.forEach((e, n) => {
+    for (const [field, weight] of FIELDS) {
+      for (const w of new Set(words(e[field]).map(stem))) {
+        if (w.length < 2) continue;
+        let posting = index.get(w);
+        if (!posting) index.set(w, (posting = new Map()));
+        posting.set(n, Math.max(posting.get(n) ?? 0, weight));
+      }
+    }
+  });
+  entries.forEach((e, n) => {
+    for (const w of new Set(words(KNOWN[e.id] ?? '').map(stem))) {
+      if (!index.has(w)) index.set(w, new Map());
+      index.get(w)!.set(n, 2.6);
+    }
+  });
+  const vocabulary = [...index.keys()];
+
+  /** verse → weight for one searched word, through its spellings and its meaning */
+  function lookup(word: string) {
+    const found = new Map<number, number>();
+    const add = (term: string, factor: number) => {
+      const posting = index.get(term);
+      if (!posting) return;
+      const rarity = Math.log(1 + entries.length / posting.size);
+      for (const [n, w] of posting) found.set(n, Math.max(found.get(n) ?? 0, w * factor * rarity));
+    };
+    add(word, 1);
+    if (word.length >= 3) for (const v of vocabulary) if (v !== word && v.startsWith(word)) add(v, 0.75);
+    for (const other of ideaOf.get(word) ?? []) if (other !== word) add(other, 0.6);
+    if (!found.size && word.length >= 4) for (const v of vocabulary) if (within1(word, v)) add(v, 0.5);
+    return found;
+  }
+
+  return function search(query: string, limit = 20): Hit[] {
+    const ref = latinDigits(query).trim().match(/^(?:bg\s*)?(\d{1,2})(?:\s*[.:\-–,\s]\s*(\d{1,2}))?$/i);
+    if (ref) {
+      return entries
+        .filter(e => (ref[2] ? e.id === `${+ref[1]}.${+ref[2]}` : e.id.startsWith(`${+ref[1]}.`)))
+        .slice(0, limit).map(entry => ({ entry, score: 1 }));
+    }
+    let terms = [...new Set(words(query).filter(w => !stop.has(fold(w))).map(stem))].filter(w => w.length > 1);
+    if (!terms.length) terms = [...new Set(words(query).map(stem))].filter(w => w.length > 1);
+    if (!terms.length) return [];
+
+    const scores = new Map<number, { sum: number; matched: number }>();
+    for (const t of terms) {
+      for (const [n, w] of lookup(t)) {
+        const s = scores.get(n) ?? { sum: 0, matched: 0 };
+        s.sum += w; s.matched++;
+        scores.set(n, s);
+      }
+    }
+    return [...scores]
+      .map(([n, s]) => ({ entry: entries[n], score: s.sum * (s.matched / terms.length) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+  };
+}
+
+/** Splits text into runs, marking the words that a query matched. */
+export function mark(text: string, query: string): { text: string; hit: boolean }[] {
+  const wanted = words(query).filter(w => !stop.has(fold(w))).map(stem).filter(w => w.length > 1);
+  if (!wanted.length) return [{ text, hit: false }];
+  const all = new Set(wanted.flatMap(w => [w, ...(ideaOf.get(w) ?? [])]));
+  return text.split(/([\p{L}\p{M}\u200c\u200d]+)/u).filter(Boolean).map(part => {
+    const s = /\p{L}/u.test(part) ? stem(part.toLowerCase()) : '';
+    return { text: part, hit: s.length > 1 && (all.has(s) || wanted.some(w => w.length >= 3 && s.startsWith(w))) };
+  });
+}

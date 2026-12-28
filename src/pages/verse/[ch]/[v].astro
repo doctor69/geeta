@@ -1,83 +1,147 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import gitaData from '../../../data/gita.json';
+import T from '../../../components/T.astro';
+import { chapters, verses, base, isSpeaker, type Verse } from '../../../lib/gita';
+import { syllables, metreName } from '../../../lib/metre';
+import { neNum } from '../../../lib/numerals';
 
 export function getStaticPaths() {
-  return gitaData.verses.map(v => ({
-    params: { ch: String(v.chapter), v: String(v.verse) },
-    props: { verse: v },
+  return verses.map((verse, index) => ({
+    params: { ch: String(verse.chapter), v: String(verse.verse) },
+    props: { verse, index },
   }));
 }
 
-const { ch, v } = Astro.params;
-const { verse } = Astro.props;
-const chNum = parseInt(ch);
-const vNum = parseInt(v);
-const chapterMeta = gitaData.chapters.find(c => c.chapter === chNum)!;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { verse: v, index } = Astro.props as { verse: Verse; index: number };
+const chapter = chapters[v.chapter - 1];
+const prev = verses[index - 1];
+const next = verses[index + 1];
+const ne = neNum(v.id);
 
-const allVerses = gitaData.verses;
-const idx = allVerses.findIndex(x => x.chapter === chNum && x.verse === vNum);
-const prevVerse = idx > 0 ? allVerses[idx - 1] : null;
-const nextVerse = idx < allVerses.length - 1 ? allVerses[idx + 1] : null;
+const lines = v.lines.map(text => ({ text, speaker: isSpeaker(text), parts: syllables(text) }));
+const sung = lines.filter(l => !l.speaker);
+const metre = metreName(sung.map(l => l.parts));
+const metres = {
+  anushtubh: { ne: 'अनुष्टुप् छन्द, चार पाउमा आठ-आठ अक्षर।', en: 'Anushtubh metre, four quarters of eight syllables.' },
+  trishtubh: { ne: 'त्रिष्टुप् छन्द, चार पाउमा एघार-एघार अक्षर।', en: 'Trishtubh metre, four quarters of eleven syllables.' },
+};
 ---
 <Layout
-  title={`BG ${ch}.${v}`}
-  description={verse.en.slice(0, 150)}
+  title={`गीता ${ne}`}
+  description={`${v.ne} ${v.en}`.slice(0, 300)}
+  image={`og/verse/${v.chapter}/${v.verse}.jpg`}
+  imageAlt={`गीता ${ne}: ${v.ne}`}
 >
-  <div class="container">
-    <div class="breadcrumb">
-      <a href={`${base}chapters`}>Chapters</a>
-      <span class="sep">›</span>
-      <a href={`${base}chapter/${ch}`}>Chapter {ch}</a>
-      <span class="sep">›</span>
-      <span>Verse {v}</span>
+  <article class="verse">
+    <header class="verse-top">
+      <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T ne={`अध्याय ${neNum(v.chapter)}, ${chapter.name}`} en={`Chapter ${v.chapter}, ${chapter.nameEn}`} /></a></p>
+      <h1><T ne={`श्लोक ${ne}`} en={`Verse ${v.id}`} /></h1>
+    </header>
+
+    <div class="shloka" id="shloka" lang="sa">
+      {lines.map((l, i) => l.speaker
+        ? <p class="speaker">{l.text}</p>
+        : <p class="shloka-line">
+            <Fragment set:html={l.parts.map(s => `<span class="${s.heavy ? 'guru' : 'laghu'}">${s.text}</span>${s.gap ? ' ' : ''}`).join('')} />
+            <span class="danda">{i === lines.length - 1 ? '॥' : '।'}</span>
+          </p>)}
+    </div>
+    <div class="metre">
+      <button type="button" id="chant"><T ne="लय हेर्नुहोस्" en="Show the rhythm" /></button>
+      <p>
+        {metre && <T {...metres[metre]} />}
+        <span class="key"><i class="key-laghu"></i><T ne="छोटो" en="short" /></span>
+        <span class="key"><i class="key-guru"></i><T ne="लामो" en="long" /></span>
+      </p>
     </div>
 
-    <div class="verse-full">
-      <div class="verse-full-header">
-        <div class="ref-badge">BG {ch}.{v}</div>
-        <div class="chapter-yoga">{chapterMeta.hi} · {chapterMeta.en}</div>
-      </div>
+    <div class="readings">
+      <section class="plain">
+        <h2><T ne="सरल अर्थ" en="Plain Nepali" /></h2>
+        <p lang="ne">{v.ne}</p>
+      </section>
 
-      <div class="sanskrit-block">
-        <div class="sanskrit-text">{verse.sanskrit}</div>
-        {verse.transliteration && (
-          <div class="transliteration">{verse.transliteration}</div>
-        )}
-      </div>
+      <section class="poem">
+        <h2><T ne="नेपाली कविता" en="Nepali poem" /></h2>
+        {v.poem.length
+          ? v.poem.map(c => <p lang="ne">{c.map(l => <span>{l}</span>)}</p>)
+          : <p class="none"><T ne="छापिएको पुस्तकमा यस श्लोकको कविता छैन।" en="The printed book has no stanza for this verse." /></p>}
+        <p class="credit">
+          <T ne="सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी, २०६५" en="Sabitri Jangam Thapa, Shreemad Bhagavad Geeta Triveni, 2065 BS" />
+        </p>
+      </section>
 
-      <div class="translations-section">
-        <h3>नेपाली · Nepali</h3>
-        <div class="translation-item nepali-placeholder">
-          <p style="color:var(--text-muted);font-style:italic;font-size:0.88rem;">
-            नेपाली अनुवाद छिट्टै आउँदैछ। — Nepali translation coming soon.
-          </p>
-        </div>
-      </div>
+      <section class="english" lang="en">
+        <h2><T ne="अंग्रेजी" en="English" /></h2>
+        <p>{v.en}</p>
+      </section>
 
-      {verse.en && (
-        <div class="translations-section">
-          <h3>English</h3>
-          <div class="translation-item">
-            <p>{verse.en}</p>
-          </div>
-        </div>
-      )}
+      <section class="roman">
+        <h2><T ne="रोमन लिपि" en="Transliteration" /></h2>
+        <p lang="sa-Latn">{v.transliteration.map(l => <span>{l}</span>)}</p>
+      </section>
     </div>
 
-    <div class="verse-nav">
-      {prevVerse ? (
-        <a href={`${base}verse/${prevVerse.chapter}/${prevVerse.verse}`}>
-          ← {prevVerse.chapter}.{prevVerse.verse}
-        </a>
-      ) : <span />}
-      <a href={`${base}chapter/${ch}`}>Chapter {ch}</a>
-      {nextVerse ? (
-        <a href={`${base}verse/${nextVerse.chapter}/${nextVerse.verse}`}>
-          {nextVerse.chapter}.{nextVerse.verse} →
-        </a>
-      ) : <span />}
+    <div class="share">
+      <button type="button" id="share" data-text={`${v.lines.join('\n')}\n\n${v.ne}\n(गीता ${ne})`}>
+        <span class="share-idle"><T ne="श्लोक पठाउनुहोस्" en="Share this verse" /></span>
+        <span class="share-done"><T ne="लिङ्क कपी भयो" en="Link copied" /></span>
+      </button>
     </div>
-  </div>
+
+    <nav class="turn" aria-label="श्लोक / Verses">
+      {prev && <a class="turn-prev" rel="prev" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T ne="अघिल्लो" en="Previous" /><strong><T ne={neNum(prev.id)} en={prev.id} /></strong></a>}
+      {next && <a class="turn-next" rel="next" href={`${base}verse/${next.chapter}/${next.verse}`}><T ne="अर्को" en="Next" /><strong><T ne={neNum(next.id)} en={next.id} /></strong></a>}
+    </nav>
+  </article>
 </Layout>
+
+<script>
+  // The light rests one beat on a short syllable and two on a long one, as in chanting.
+  const BEAT = 190;
+  const shloka = document.getElementById('shloka')!;
+  const lines = [...shloka.querySelectorAll('.shloka-line')].map(l => [...l.querySelectorAll<HTMLElement>('.guru, .laghu')]);
+  let timers: ReturnType<typeof setTimeout>[] = [];
+
+  function chant(beat = BEAT) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    lines.flat().forEach(s => s.classList.remove('now', 'sung'));
+    let at = 120;
+    const all = lines.flatMap(line => {
+      const timed = line.map(s => {
+        const length = beat * (s.classList.contains('guru') ? 2 : 1);
+        const item = { s, at, length };
+        at += length;
+        return item;
+      });
+      at += beat * 2; // breath at the end of a line
+      return timed;
+    });
+    for (const { s, at, length } of all) {
+      timers.push(setTimeout(() => { s.style.setProperty('--held', `${length}ms`); s.classList.add('now'); }, at));
+      timers.push(setTimeout(() => { s.classList.remove('now'); s.classList.add('sung'); }, at + length));
+    }
+    timers.push(setTimeout(() => lines.flat().forEach(s => s.classList.remove('sung')), at + 900));
+  }
+
+  document.getElementById('chant')!.addEventListener('click', () => chant());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) chant(95);
+
+  const share = document.getElementById('share') as HTMLButtonElement;
+  share.addEventListener('click', async () => {
+    const url = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href;
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, text: share.dataset.text, url });
+      await navigator.clipboard.writeText(`${share.dataset.text}\n${url}`);
+      share.classList.add('done');
+      setTimeout(() => share.classList.remove('done'), 2200);
+    } catch { /* the person closed the share sheet */ }
+  });
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const rel = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
+    if (rel) document.querySelector<HTMLAnchorElement>(`.turn a[rel=${rel}]`)?.click();
+  });
+</script>

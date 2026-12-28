@@ -1,95 +1,114 @@
 ---
+import '@fontsource-variable/anek-devanagari/wdth.css';
+import '@fontsource/tiro-devanagari-sanskrit/devanagari.css';
+import '@fontsource/tiro-devanagari-sanskrit/latin.css';
+import '@fontsource/tiro-devanagari-sanskrit/latin-ext.css';
 import '../styles/global.css';
+import T from '../components/T.astro';
+import { base } from '../lib/gita';
 
 export interface Props {
   title: string;
   description?: string;
+  /** picture for shared links, relative to the site root */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description = 'Search the Bhagavad Gita by meaning — find the exact Sanskrit verse for what you remember.' } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const {
+  title,
+  description = 'गीताको अर्थ, कथा वा शब्द लेख्नुहोस्, मिल्ने श्लोक भेट्नुहोस्। Search the Bhagavad Gita by meaning, in Nepali or English.',
+  image = 'og/home.jpg',
+  imageAlt = 'अठार नदी शान्त सागरमा मिलेको चित्र',
+} = Astro.props;
+
+const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const imageUrl = new URL(`${base}${image}`, Astro.site);
+const fullTitle = `${title} | श्रीमद्भगवद्गीता`;
+const links = [
+  { href: base, ne: 'खोज', en: 'Search' },
+  { href: `${base}chapters`, ne: 'अध्याय', en: 'Chapters' },
+  { href: `${base}about`, ne: 'परिचय', en: 'About' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne" data-lang="ne">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <title>{title} | Bhagavad Gita</title>
+  <meta name="theme-color" content="#e3eeec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b272c" media="(prefers-color-scheme: dark)" />
+  <title>{fullTitle}</title>
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="canonical" href={url} />
 
-  <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Bhagavad Gita" />
-  <meta property="og:title" content={`${title} | Bhagavad Gita`} />
+  <meta property="og:site_name" content="श्रीमद्भगवद्गीता" />
+  <meta property="og:locale" content="ne_NP" />
+  <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="https://doctor69.github.io/geeta/og-image.png" />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content={`https://doctor69.github.io/geeta/`} />
-
-  <!-- Twitter / X card -->
+  <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={`${title} | Bhagavad Gita`} />
+  <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content="https://doctor69.github.io/geeta/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="twitter:image" content={imageUrl} />
+
+  <script is:inline>
+    // before first paint, so the page never flashes the other language
+    try {
+      if (localStorage.getItem('geeta-lang') === 'en') {
+        document.documentElement.dataset.lang = document.documentElement.lang = 'en';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main"><T ne="मुख्य सामग्रीमा जानुहोस्" en="Skip to content" /></a>
   <header class="site-header">
-    <div class="container inner">
-      <a href={base} class="logo">
-        <span class="om">ॐ</span>
-        <span>Bhagavad Gita</span>
-      </a>
-      <img src={`${base}nepal-flag.gif`} alt="Nepal" class="nepal-flag-center" />
-      <nav class="main-nav" id="main-nav">
-        <a href={base}>Search</a>
-        <a href={`${base}chapters`}>Chapters</a>
-        <a href={`${base}about`}>About</a>
-      </nav>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a href={base} class="wordmark" aria-label="गीता, Geeta">
+      <span class="ne">गीता</span><span class="en">Geeta</span>
+      <img src={`${base}nepal-flag.gif`} alt="Nepal" class="flag" />
+    </a>
+    <nav aria-label="Main">
+      {links.map(l => (
+        <a href={l.href} aria-current={here === l.href.replace(/\/$/, '') ? 'page' : undefined}><T ne={l.ne} en={l.en} /></a>
+      ))}
+    </nav>
+    <button type="button" class="lang" id="lang">
+      <span class="ne" lang="en">English</span><span class="en" lang="ne">नेपाली</span>
+    </button>
   </header>
 
-  <!-- Mobile nav drawer -->
-  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-    <a href={base}>Search</a>
-    <a href={`${base}chapters`}>Chapters</a>
-    <a href={`${base}about`}>About</a>
-  </div>
-
-  <main>
+  <main id="main">
     <slot />
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span class="footer-om">ॐ</span>
-      <img src={`${base}nepal-flag.gif`} alt="Nepal" class="footer-flag" />
-      <p>श्रीमद्भगवद्गीता — Bhagavad Gita</p>
-      <p style="margin-top:0.3rem;font-size:0.78rem;">Data from <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> · MIT License</p>
-    </div>
+    <p><T
+      ne="नेपाली काव्यानुवाद: सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी (२०६५)।"
+      en="Nepali poem by Sabitri Jangam Thapa, from Shreemad Bhagavad Geeta Triveni (2065 BS)."
+    /></p>
+    <p>
+      <T ne="संस्कृत र अंग्रेजी पाठ:" en="Sanskrit and English texts:" />
+      <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>
+    </p>
   </footer>
 
   <script>
-    const btn = document.getElementById('hamburger')!;
-    const nav = document.getElementById('mobile-nav')!;
-    btn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      btn.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
-      nav.setAttribute('aria-hidden', String(!open));
+    const root = document.documentElement;
+    document.getElementById('lang')!.addEventListener('click', () => {
+      const lang = root.dataset.lang === 'en' ? 'ne' : 'en';
+      root.dataset.lang = root.lang = lang;
+      try { localStorage.setItem('geeta-lang', lang); } catch { /* private mode */ }
+      document.dispatchEvent(new CustomEvent('geeta:lang', { detail: lang }));
     });
-    // close when a link is tapped
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      btn.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      nav.setAttribute('aria-hidden', 'true');
-    }));
   </script>
 </body>
 </html>
