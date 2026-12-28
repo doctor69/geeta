@@ -20,7 +20,7 @@ export function start(stage: HTMLElement) {
 
   let W = 0, H = 0, dpr = 1;
   let lines: Point[][][] = [];
-  let bed: HTMLCanvasElement | null = null;
+  let flow = 0;
   let colours = { water: ['#000'], light: '#fff', lit: '#f90', ring: '#fff' };
   let hits: [number, number][] = [];
   let hitsAt = 0;
@@ -74,12 +74,6 @@ export function start(stage: HTMLElement) {
       water: [read('--water-1'), read('--water-2'), read('--water-3')],
       light: read('--glint'), lit: read('--marigold'), ring: read('--ring'),
     };
-    lines = all.map((river, r) => Array.from({ length: counts[r] }, (_, k) => strand(river, r, k, W, H)));
-    bed = document.createElement('canvas');
-    bed.width = canvas.width; bed.height = canvas.height;
-    const b = bed.getContext('2d')!;
-    b.scale(dpr, dpr);
-    drawBed(b, () => 1);
     glints = Array.from({ length: Math.round(Math.min(260, W / 5)) }, glint);
     frame(performance.now());
   }
@@ -100,6 +94,9 @@ export function start(stage: HTMLElement) {
     calm += (wantCalm - calm) * Math.min(1, dt * 1.6);
     const speed = 1 - calm * 0.88;
 
+    flow += dt * speed;
+    lines = all.map((river, r) => Array.from({ length: counts[r] }, (_, k) => strand(river, r, k, W, H, 20, flow)));
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H + SEA);
     ctx.lineCap = 'round';
@@ -108,9 +105,7 @@ export function start(stage: HTMLElement) {
     if (age < INTRO) {
       const ease = (t: number) => 1 - (1 - t) ** 2;
       drawBed(ctx, r => ease(Math.min(1, Math.max(0, (age - ((r * 7) % 18) * 45) / (INTRO - 800)))));
-    } else if (bed) {
-      ctx.drawImage(bed, 0, 0, W, H + SEA);
-    }
+    } else drawBed(ctx, () => 1);
 
     if (hover >= 0) {
       ctx.globalAlpha = 1;
