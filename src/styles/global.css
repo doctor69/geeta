@@ -13,7 +13,7 @@
   --water-3: rgba(104, 146, 139, 0.7);
   --glint: #ffffff;
   --ring: #d9ecea;
-  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Anek Gujarati Variable', 'Anek Malayalam Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --verse: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', Georgia, serif;
   --card: rgba(252, 254, 252, 0.94);
   --edge: clamp(1.1rem, 5vw, 4.5rem);
@@ -37,10 +37,13 @@ main { flex: 1; }
 /* every page holds all languages and shows only the chosen one */
 html[data-lang='ne'] .w:not(:lang(ne)),
 html[data-lang='hi'] .w:not(:lang(hi)),
+html[data-lang='gu'] .w:not(:lang(gu)),
 html[data-lang='ta'] .w:not(:lang(ta)),
 html[data-lang='te'] .w:not(:lang(te)),
+html[data-lang='ml'] .w:not(:lang(ml)),
 html[data-lang='en'] .w:not(:lang(en)),
 html[data-lang='fr'] .w:not(:lang(fr)),
+html[data-lang='it'] .w:not(:lang(it)),
 html[data-lang='de'] .w:not(:lang(de)) { display: none; }
 /* the search box is built in Nepali and turns to the reader's language when its script starts */
 html:not([data-lang='ne']) astro-island[ssr] :is(form, .examples) { visibility: hidden; }
@@ -412,7 +415,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .none { color: var(--ink-soft); }
 .roman { margin-top: 0.4rem; color: var(--ink-soft); font: 0.95rem/1.6 var(--verse); }
 .roman span { display: block; }
-.text :is(:lang(de), :lang(fr), :lang(ta)) { white-space: pre-line; }
+.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it)) { white-space: pre-line; }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
 .step { display: flex; gap: 0.6rem; }
@@ -471,8 +474,8 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   .lang { max-width: 5.6rem; padding-inline: 0.5rem 1.2rem; background-position: right 0.45rem center; }
   .flag-link { padding-inline: 0.4rem; }
   /* longer words, set in the narrow width of the same typeface */
-  html:is([data-lang='ta'], [data-lang='te'], [data-lang='en'], [data-lang='fr']) :is(.site-header nav a, .lang) { font-stretch: 80%; }
-  html[data-lang='ta'] :is(.site-header nav a, .lang) { font-size: 0.8rem; font-stretch: 75%; }
+  html:is([data-lang='ta'], [data-lang='te'], [data-lang='en'], [data-lang='fr'], [data-lang='ml']) :is(.site-header nav a, .lang) { font-stretch: 80%; }
+  html:is([data-lang='ta'], [data-lang='ml']) :is(.site-header nav a, .lang) { font-size: 0.8rem; font-stretch: 75%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

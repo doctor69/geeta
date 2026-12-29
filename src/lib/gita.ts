@@ -2,9 +2,12 @@ import gita from '../data/gita.json';
 import nepali from '../data/nepali.json';
 import poem from '../data/nepali-poem.json';
 import hindi from '../data/translations/hi.json';
+import gujarati from '../data/translations/gu.json';
 import tamil from '../data/translations/ta.json';
 import french from '../data/translations/fr.json';
 import telugu from '../data/translations/te.json';
+import malayalam from '../data/translations/ml.json';
+import italian from '../data/translations/it.json';
 import german from '../data/translations/de.json';
 import chapterWords from '../data/chapters.json';
 import englishFixes from '../data/english-fixes.json';
@@ -58,16 +61,19 @@ export const verses: Verse[] = gita.verses.map(v => ({
   text: {
     ne: byId<string>(nepali)[v.id],
     hi: byId<string>(hindi)[v.id],
+    gu: byId<string>(gujarati)[v.id],
     ta: byId<string>(tamil)[v.id],
     te: byId<string>(telugu)[v.id],
+    ml: byId<string>(malayalam)[v.id],
     en: byId<string>(englishFixes)[v.id] ?? stripRef(v.en),
     fr: byId<string>(french)[v.id],
+    it: byId<string>(italian)[v.id],
     de: byId<string>(german)[v.id],
   },
   own: [
     ...(v.id in englishFixes ? ['en'] : []),
     ...(['1.13', '2.23', '16.2'].includes(v.id) ? ['te'] : []),
-    ...(v.id === '13.1' ? ['fr', 'de'] : []),
+    ...(v.id === '13.1' ? ['gu', 'fr', 'de'] : []),
   ] as Lang[],
   poem: byId<string[][]>(poem)[v.id] ?? [],
   enAll: v.en_all,

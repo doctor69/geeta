@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', en: 'About this site', fr: 'À propos de ce site', de: 'Über diese Seite' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -46,6 +46,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>नदियाँ और सागर</h2>
       <p>पहले पन्ने की अठारह नदियाँ अठारह अध्याय हैं, और हर धारा एक श्लोक। यह चित्र <a href={`${base}verse/2/70`}>श्लोक २.७०</a> से आया है। खोजने पर मिले हुए श्लोकों की धाराएँ चमक उठती हैं।</p>
       <p>पीछे कुरुक्षेत्र की सुबह है। हर अध्याय में रथ, दोनों सेनाएँ और आकाश उस अध्याय की बात के अनुसार बदलते हैं। ये चित्र कल्पना हैं, श्लोक का अर्थ नहीं।</p>
+    </div>
+
+    <div class="w" lang="gu">
+      <p>ભગવદ્ ગીતામાં 18 અધ્યાય અને 701 શ્લોક છે: કુરુક્ષેત્રની યુદ્ધભૂમિમાં અર્જુનના પ્રશ્નો અને શ્રીકૃષ્ણના ઉત્તર. આ સાઇટ તેમના માટે છે જેમને અર્થ યાદ છે પણ શ્લોક નહીં.</p>
+      <h2>કેવી રીતે શોધવું</h2>
+      <ul>
+        <li>અર્થ લખો: <a href={`${base}?q=કર્મનું ફળ`}>કર્મનું ફળ</a></li>
+        <li>મનની વાત લખો: <a href={`${base}?q=મન ચંચળ છે`}>મન ચંચળ છે</a></li>
+        <li>કથા કે ઉપમા લખો: <a href={`${base}?q=જૂનાં વસ્ત્રો`}>જૂનાં વસ્ત્રો</a></li>
+        <li>શ્લોકનો અંક કે સંસ્કૃત શબ્દ લખો: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>ગુજરાતી અનુવાદ</h2>
+      <p>આ મોહનદાસ કરમચંદ ગાંધી (1869–1948)નો અનુવાદ છે, તેમના પુસ્તક “અનાસક્તિયોગ”માંથી. પાઠ <a href="https://gu.wikisource.org" target="_blank" rel="noopener">ગુજરાતી વિકિસ્રોત</a> પરથી લીધો છે, અને તેની ટાઇપની ભૂલો જૂના છાપેલા પુસ્તક સાથે સરખાવીને સુધારી છે. તે સાર્વજનિક ક્ષેત્રમાં છે. ગાંધીજીની ટિપ્પણીઓ અહીં મૂકી નથી. જ્યાં તેમણે ઘણા શ્લોકોનો અનુવાદ સાથે કર્યો છે, ત્યાં દરેક શ્લોક પર એ આખો અનુવાદ છે અને આગળ શ્લોકોના અંક લખ્યા છે. શ્લોક 13.1 તેમના પુસ્તકમાં નથી. તે શ્લોક અને શ્લોકોની આસપાસના શબ્દો આ સાઇટ માટે એઆઈ (Claude)ની મદદથી લખાયા છે. ભૂલ જણાય તો <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">અહીં જણાવો</a>.</p>
+      <h2>સંસ્કૃત પાઠ</h2>
+      <p>સંસ્કૃત પાઠ <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> પરથી લીધો છે.</p>
+      <h2>નદીઓ અને સમુદ્ર</h2>
+      <p>પહેલા પાનાની અઢાર નદીઓ અઢાર અધ્યાય છે, અને દરેક ધારા એક શ્લોક. આ ચિત્ર <a href={`${base}verse/2/70`}>શ્લોક 2.70</a> પરથી આવ્યું છે. શોધો ત્યારે મળેલા શ્લોકોની ધારાઓ ઝળકી ઊઠે છે.</p>
+      <p>પાછળ કુરુક્ષેત્રની સવાર છે. દરેક અધ્યાયમાં રથ, બંને સેનાઓ અને આકાશ તે અધ્યાયની વાત પ્રમાણે બદલાય છે. આ ચિત્રો કલ્પના છે, શ્લોકોનો અર્થ નથી.</p>
     </div>
 
     <div class="w" lang="ta">
@@ -102,6 +120,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>Derrière les cartes, c’est le matin à Kurukshetra. À chaque chapitre, le char, les deux armées et le ciel changent avec ce qui est dit. Ces images sont imaginées, elles n’interprètent pas les versets.</p>
     </div>
 
+    <div class="w" lang="it">
+      <p>La Bhagavadgita ha 18 capitoli e 701 versi: le domande di Arjuna sul campo di battaglia di Kurukshetra e le risposte di Krishna. Questo sito è per chi ricorda un senso, ma non il verso.</p>
+      <h2>Come cercare</h2>
+      <ul>
+        <li>Scrivi il senso: <a href={`${base}?q=il frutto dell’azione`}>il frutto dell’azione</a></li>
+        <li>Scrivi quello che senti: <a href={`${base}?q=la mente è irrequieta`}>la mente è irrequieta</a></li>
+        <li>Scrivi un’immagine: <a href={`${base}?q=cambiare gli abiti vecchi`}>cambiare gli abiti vecchi</a></li>
+        <li>Scrivi un numero o una parola sanscrita: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>La traduzione italiana</h2>
+      <p>La traduzione è di Angelo Maria Pizzagalli, pubblicata da Carabba nel 1922 e ripresa dalla scansione del libro su <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>. È nel pubblico dominio. Il testo è stato letto dalle pagine con un programma e poi corretto, quindi può restare qualche refuso. Dove il libro traduce due versi insieme, i loro numeri sono scritti all’inizio. Le note del libro non ci sono. Le parole intorno ai versi sono state scritte per questo sito con l’aiuto dell’IA (Claude). Se trovi un errore, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">segnalalo qui</a>.</p>
+      <h2>Il testo sanscrito</h2>
+      <p>Il testo sanscrito viene da <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>I fiumi e il mare</h2>
+      <p>I diciotto fiumi della prima pagina sono i diciotto capitoli, e ogni filo è un verso. L’immagine viene dal <a href={`${base}verse/2/70`}>verso 2.70</a>. Quando cerchi, i fili dei versi trovati si illuminano.</p>
+      <p>Dietro il testo c’è il mattino a Kurukshetra. In ogni capitolo il carro, i due eserciti e il cielo cambiano con ciò che viene detto. Queste immagini sono di fantasia, non spiegano i versi.</p>
+    </div>
+
     <div class="w" lang="de">
       <p>Die Bhagavadgita hat 18 Kapitel und 701 Verse: Arjunas Fragen auf dem Schlachtfeld von Kurukshetra und Krishnas Antworten. Diese Seite ist für alle, die sich an einen Sinn erinnern, aber nicht an den Vers.</p>
       <h2>So suchst du</h2>
@@ -118,6 +154,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>Die Flüsse und das Meer</h2>
       <p>Die achtzehn Flüsse auf der ersten Seite sind die achtzehn Kapitel, und jeder Strang ist ein Vers. Das Bild stammt aus <a href={`${base}verse/2/70`}>Vers 2.70</a>. Bei einer Suche leuchten die Stränge der gefundenen Verse auf.</p>
       <p>Hinter den Karten liegt der Morgen von Kurukshetra. In jedem Kapitel ändern sich der Wagen, die beiden Heere und der Himmel mit dem, was gesagt wird. Diese Bilder sind erdacht und keine Deutung der Verse.</p>
+    </div>
+
+    <div class="w" lang="ml">
+      <p>ഭഗവദ്ഗീതയിൽ 18 അധ്യായങ്ങളും 701 ശ്ലോകങ്ങളുമുണ്ട്: കുരുക്ഷേത്രയുദ്ധഭൂമിയിൽ അർജ്ജുനൻ ചോദിച്ച ചോദ്യങ്ങളും ശ്രീകൃഷ്ണൻ നല്കിയ ഉത്തരങ്ങളും. അർത്ഥം ഓർമ്മയുള്ള, എന്നാൽ ശ്ലോകം മറന്നുപോയവർക്കുള്ളതാണ് ഈ സൈറ്റ്.</p>
+      <h2>എങ്ങനെ തിരയാം</h2>
+      <ul>
+        <li>അർത്ഥം എഴുതുക: <a href={`${base}?q=കർമ്മഫലം`}>കർമ്മഫലം</a></li>
+        <li>മനസ്സിലുള്ളത് എഴുതുക: <a href={`${base}?q=മനസ്സ് ചഞ്ചലം`}>മനസ്സ് ചഞ്ചലം</a></li>
+        <li>കഥയോ ഉപമയോ എഴുതുക: <a href={`${base}?q=പഴയ വസ്ത്രങ്ങൾ`}>പഴയ വസ്ത്രങ്ങൾ</a></li>
+        <li>ശ്ലോകത്തിന്റെ സംഖ്യയോ സംസ്കൃതപദമോ എഴുതുക: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>മലയാളം പരിഭാഷ</h2>
+      <p>ഇതു കൊടുങ്ങല്ലൂർ കുഞ്ഞിക്കുട്ടൻ തമ്പുരാൻ (1864–1913) പദ്യത്തിൽ ചെയ്ത പരിഭാഷയാണ്, അദ്ദേഹത്തിന്റെ മഹാഭാരതവിവർത്തനത്തിൽനിന്ന്. കവിത പൊതുസഞ്ചയത്തിലാണ്. പാഠം <a href="https://malayalamebooks.org" target="_blank" rel="noopener">മലയാളം ഇ-ബുക്സ്</a> തയ്യാറാക്കിയ പതിപ്പിൽനിന്ന് എടുത്തു, ടൈപ്പിങ്ങിലെ ചില പിഴവുകൾ തിരുത്തി. ശ്ലോകങ്ങൾക്കു ചുറ്റുമുള്ള വാക്കുകൾ ഈ സൈറ്റിനുവേണ്ടി എഐ (Claude) സഹായത്തോടെ എഴുതിയതാണ്. തെറ്റു കണ്ടാൽ <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">ഇവിടെ അറിയിക്കുക</a>.</p>
+      <h2>സംസ്കൃത പാഠം</h2>
+      <p>സംസ്കൃത പാഠം <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> സൈറ്റിൽനിന്ന് എടുത്തതാണ്.</p>
+      <h2>നദികളും കടലും</h2>
+      <p>ആദ്യ പേജിലെ പതിനെട്ട് നദികൾ പതിനെട്ട് അധ്യായങ്ങളാണ്, ഓരോ ഇഴയും ഒരു ശ്ലോകവും. ഈ ചിത്രം <a href={`${base}verse/2/70`}>ശ്ലോകം 2.70</a>-ൽനിന്നു വന്നതാണ്. തിരയുമ്പോൾ കിട്ടിയ ശ്ലോകങ്ങളുടെ ഇഴകൾ തിളങ്ങും.</p>
+      <p>പിന്നിൽ കുരുക്ഷേത്രത്തിലെ പ്രഭാതമാണ്. ഓരോ അധ്യായത്തിലും തേരും ഇരുസേനകളും ആകാശവും അതിൽ പറയുന്നതനുസരിച്ച് മാറുന്നു. ഈ ചിത്രങ്ങൾ ഭാവനയാണ്, ശ്ലോകങ്ങളുടെ അർത്ഥമല്ല.</p>
     </div>
 
     <div class="w" lang="en">
