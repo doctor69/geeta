@@ -14,6 +14,8 @@ export const LANGS = [
   { code: 'it', name: 'Italiano', digits: 0 },
   { code: 'de', name: 'Deutsch', digits: 0 },
   { code: 'nl', name: 'Nederlands', digits: 0 },
+  { code: 'sv', name: 'Svenska', digits: 0 },
+  { code: 'fi', name: 'Suomi', digits: 0 },
   { code: 'ru', name: 'Русский', digits: 0 },
   { code: 'zh', name: '中文', digits: 0 },
 ] as const;

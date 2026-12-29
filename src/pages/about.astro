@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', ru: 'Об этом сайте', zh: '关于本站' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', sv: 'Om webbplatsen', fi: 'Tietoa sivustosta', ru: 'Об этом сайте', zh: '关于本站' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -226,6 +226,42 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>De rivieren en de zee</h2>
       <p>De achttien rivieren op de eerste pagina zijn de achttien hoofdstukken, en elke draad is een vers. Het beeld komt uit <a href={`${base}verse/2/70`}>vers 2.70</a>. Als je zoekt, lichten de draden van de gevonden verzen op.</p>
       <p>Achter de tekst is het ochtend in Kurukshetra. In elk hoofdstuk veranderen de wagen, de twee legers en de lucht met wat er wordt gezegd. Deze beelden zijn verzonnen, ze leggen de verzen niet uit.</p>
+    </div>
+
+    <div class="w" lang="sv">
+      <p>Bhagavad Gita har 18 kapitel och 701 verser: Arjunas frågor på slagfältet Kurukshetra och Krishnas svar. Den här webbplatsen är för den som minns innebörden men inte versen.</p>
+      <h2>Så söker du</h2>
+      <ul>
+        <li>Skriv innebörden: <a href={`${base}?q=handlingens frukter`}>handlingens frukter</a></li>
+        <li>Skriv det du känner: <a href={`${base}?q=sinnet är rastlöst`}>sinnet är rastlöst</a></li>
+        <li>Skriv en bild: <a href={`${base}?q=lägga av gamla kläder`}>lägga av gamla kläder</a></li>
+        <li>Skriv ett nummer eller ett ord på sanskrit: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Den svenska översättningen</h2>
+      <p>Översättningen är Nino Runebergs verstolkning från 1910, som inte längre skyddas av upphovsrätt. Texten kommer från <a href="https://www.gutenberg.org/ebooks/48854" target="_blank" rel="noopener">Project Gutenberg</a>. I boken löper verserna ihop, så ibland börjar en mening i en vers och slutar i nästa. Några få ord har flyttats till den vers de hör till, och fotnoterna är inte med. Vers 13.1 saknas i boken och är översatt med hjälp av AI. Orden runt verserna är skrivna för den här webbplatsen med hjälp av AI (Claude). Hittar du ett fel, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">berätta det här</a>.</p>
+      <h2>Sanskrittexten</h2>
+      <p>Sanskrittexten kommer från <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Floderna och havet</h2>
+      <p>De arton floderna på första sidan är de arton kapitlen, och varje tråd är en vers. Bilden kommer från <a href={`${base}verse/2/70`}>vers 2.70</a>. När du söker lyser de funna versernas trådar upp.</p>
+      <p>Bakom texten är det morgon i Kurukshetra. I varje kapitel ändras vagnen, de två härarna och himlen efter det som sägs. Bilderna är påhittade och förklarar inte verserna.</p>
+    </div>
+
+    <div class="w" lang="fi">
+      <p>Bhagavad Gitassa on 18 lukua ja 701 säettä: Arjunan kysymykset Kurukshetran taistelukentällä ja Krishnan vastaukset. Tämä sivusto on niille, jotka muistavat ajatuksen mutta eivät säettä.</p>
+      <h2>Näin haet</h2>
+      <ul>
+        <li>Kirjoita ajatus: <a href={`${base}?q=työn hedelmät`}>työn hedelmät</a></li>
+        <li>Kirjoita, mitä tunnet: <a href={`${base}?q=levoton mieli`}>levoton mieli</a></li>
+        <li>Kirjoita kuva: <a href={`${base}?q=vanhat vaatteet`}>vanhat vaatteet</a></li>
+        <li>Kirjoita numero tai sanskritin sana: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Suomennos</h2>
+      <p>Suomennos on kirjasta Bhagavad Gitä, Herran laulu (Mystica, Rauma 1936), joka on käännetty Annie Besantin englanninkielisestä laitoksesta. Kirja ei mainitse suomentajaa. Teksti on luettu <a href="https://archive.org/details/maailman-pyhat-kirjat-v-bhagavad-gita-herran-laulu-1936" target="_blank" rel="noopener">skannatusta kirjasta</a>, ja lukuvirheet on korjattu. Kirja suomentaa monet nimet: Voitollinen on Sanjaya, Sokeavaltias Dhritarashtra ja Omatahto Bhima. Alaviitteet eivät ole mukana. Säkeitä ympäröivät sanat on kirjoitettu tätä sivustoa varten tekoälyn (Claude) avulla. Jos huomaat virheen, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">kerro siitä täällä</a>.</p>
+      <h2>Sanskritinkielinen teksti</h2>
+      <p>Sanskritinkielinen teksti on peräisin sivustolta <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Joet ja meri</h2>
+      <p>Etusivun kahdeksantoista jokea ovat kahdeksantoista lukua, ja jokainen säie on yksi säe. Kuva tulee <a href={`${base}verse/2/70`}>säkeestä 2.70</a>. Kun haet, löytyneiden säkeiden säikeet syttyvät.</p>
+      <p>Tekstin takana on aamu Kurukshetrassa. Joka luvussa vaunut, kaksi sotajoukkoa ja taivas muuttuvat sen mukaan, mitä sanotaan. Kuvat ovat keksittyjä, eivätkä ne selitä säkeitä.</p>
     </div>
 
     <div class="w" lang="ru">

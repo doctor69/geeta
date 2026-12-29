@@ -48,6 +48,8 @@ html[data-lang='bn'] .w:not(:lang(bn)),
 html[data-lang='es'] .w:not(:lang(es)),
 html[data-lang='pt'] .w:not(:lang(pt)),
 html[data-lang='nl'] .w:not(:lang(nl)),
+html[data-lang='sv'] .w:not(:lang(sv)),
+html[data-lang='fi'] .w:not(:lang(fi)),
 html[data-lang='ru'] .w:not(:lang(ru)),
 html[data-lang='zh'] .w:not(:lang(zh)),
 html[data-lang='de'] .w:not(:lang(de)) { display: none; }
@@ -421,7 +423,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .none { color: var(--ink-soft); }
 .roman { margin-top: 0.4rem; color: var(--ink-soft); font: 0.95rem/1.6 var(--verse); }
 .roman span { display: block; }
-.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(ru), :lang(zh)) { white-space: pre-line; }
+.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(sv), :lang(fi), :lang(ru), :lang(zh)) { white-space: pre-line; }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
 .step { display: flex; gap: 0.6rem; }
