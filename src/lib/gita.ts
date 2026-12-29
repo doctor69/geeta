@@ -17,6 +17,9 @@ import swedish from '../data/translations/sv.json';
 import finnish from '../data/translations/fi.json';
 import russian from '../data/translations/ru.json';
 import chinese from '../data/translations/zh.json';
+import arabic from '../data/translations/ar.json';
+import swahili from '../data/translations/sw.json';
+import indonesian from '../data/translations/id.json';
 import chapterWords from '../data/chapters.json';
 import englishFixes from '../data/english-fixes.json';
 import type { Lang, Words } from './languages';
@@ -43,6 +46,9 @@ export interface Chapter {
   meaning: Words;
   count: number;
 }
+
+/** languages with no book that may be published: every verse was written for this site */
+const MADE: Lang[] = ['ar', 'sw', 'id'];
 
 const byId = <T,>(data: unknown) => data as Record<string, T>;
 const stripRef = (s: string) => s.replace(/^\s*\d+\.\d+\.?\s*/, '').replace(/\s+/g, ' ').trim();
@@ -83,10 +89,14 @@ export const verses: Verse[] = gita.verses.map(v => ({
     nl: byId<string>(dutch)[v.id],
     sv: byId<string>(swedish)[v.id],
     fi: byId<string>(finnish)[v.id],
+    id: byId<string>(indonesian)[v.id],
+    sw: byId<string>(swahili)[v.id],
     ru: byId<string>(russian)[v.id],
+    ar: byId<string>(arabic)[v.id],
     zh: byId<string>(chinese)[v.id],
   },
   own: [
+    ...MADE,
     ...(v.id in englishFixes ? ['en'] : []),
     ...(['1.13', '2.23', '16.2'].includes(v.id) ? ['te'] : []),
     ...(v.id === '13.1' ? ['gu', 'bn', 'pt', 'fr', 'de', 'sv', 'ru', 'zh'] : []),
