@@ -7,8 +7,8 @@ export const GET: APIRoute = () =>
     id: v.id,
     sa: v.lines.join('\n'),
     tr: v.transliteration.join(' '),
-    ne: v.ne,
+    ne: v.text.ne,
     po: v.poem.map(c => c.join('\n')).join('\n'),
-    en: v.en,
+    en: v.text.en,
     more: v.enAll,
   }))), { headers: { 'Content-Type': 'application/json' } });

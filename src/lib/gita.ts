@@ -1,8 +1,12 @@
 import gita from '../data/gita.json';
 import nepali from '../data/nepali.json';
 import poem from '../data/nepali-poem.json';
-import meaningsNe from '../data/chapters-ne.json';
+import hindi from '../data/translations/hi.json';
+import telugu from '../data/translations/te.json';
+import german from '../data/translations/de.json';
+import chapterWords from '../data/chapters.json';
 import englishFixes from '../data/english-fixes.json';
+import type { Lang, Words } from './languages';
 
 export interface Verse {
   id: string;
@@ -11,20 +15,19 @@ export interface Verse {
   /** may include speaker lines, see isSpeaker */
   lines: string[];
   transliteration: string[];
-  /** plain Nepali translation */
-  ne: string;
+  /** the plain translation in each language */
+  text: Words;
+  /** languages whose text was written for this site, because the translation lacks this verse */
+  own: Lang[];
   /** couplets of Sabitri Jangam Thapa's Nepali poem */
   poem: string[][];
-  en: string;
   enAll: string;
 }
 
 export interface Chapter {
   chapter: number;
-  name: string;
-  nameEn: string;
-  meaningNe: string;
-  meaningEn: string;
+  name: Words;
+  meaning: Words;
   count: number;
 }
 
@@ -50,18 +53,25 @@ export const verses: Verse[] = gita.verses.map(v => ({
   verse: v.verse,
   lines: splitVerse(v.sanskrit),
   transliteration: splitVerse(v.transliteration).map(l => l.replace(/\./g, '’')),
-  ne: byId<string>(nepali)[v.id],
+  text: {
+    ne: byId<string>(nepali)[v.id],
+    hi: byId<string>(hindi)[v.id],
+    te: byId<string>(telugu)[v.id],
+    en: byId<string>(englishFixes)[v.id] ?? stripRef(v.en),
+    de: byId<string>(german)[v.id],
+  },
+  own: [
+    ...(v.id in englishFixes ? ['en'] : []),
+    ...(['1.13', '2.23', '16.2'].includes(v.id) ? ['te'] : []),
+    ...(v.id === '13.1' ? ['de'] : []),
+  ] as Lang[],
   poem: byId<string[][]>(poem)[v.id] ?? [],
-  en: byId<string>(englishFixes)[v.id] ?? stripRef(v.en),
   enAll: v.en_all,
 }));
 
 export const chapters: Chapter[] = gita.chapters.map(c => ({
   chapter: c.chapter,
-  name: c.hi,
-  nameEn: c.en,
-  meaningNe: byId<string>(meaningsNe)[c.chapter],
-  meaningEn: c.meaning,
+  ...byId<{ name: Words; meaning: Words }>(chapterWords)[c.chapter],
   count: c.verseCount,
 }));
 

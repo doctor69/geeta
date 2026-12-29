@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import T from '../components/T.astro';
 import { chapters, base } from '../lib/gita';
-import { neNum } from '../lib/numerals';
+import { W, verseCount } from '../lib/words';
+import { each, num } from '../lib/languages';
 
 /** One line for each verse, opening from the chapter's name towards the sea. */
 const fan = (n: number, seed: number) =>
@@ -14,22 +15,22 @@ const fan = (n: number, seed: number) =>
     return `M0 40C130 ${(40 + sway + side * 1.5).toFixed(1)} 210 ${(40 - sway + own + side * reach * 0.3).toFixed(1)} 400 ${(40 + own * 0.5 + side * reach).toFixed(1)}`;
   }).join('');
 ---
-<Layout title="अठार अध्याय" description="श्रीमद्भगवद्गीताका अठार अध्याय, नेपाली कविता र सरल अर्थसहित। The eighteen chapters of the Bhagavad Gita.">
+<Layout title={W.eighteen} description="श्रीमद्भगवद्गीताका अठार अध्याय, नेपाली कविता र सरल अर्थसहित।">
   <div class="page">
     <header class="page-head">
-      <h1><T ne="अठार अध्याय" en="Eighteen chapters" /></h1>
-      <p class="lead"><T ne="हरेक धारा एउटा श्लोक हो।" en="Every strand is one verse." /></p>
+      <h1><T {...W.eighteen} /></h1>
+      <p class="lead"><T {...W.everyStrand} /></p>
     </header>
     <ol class="chapter-list">
       {chapters.map(c => (
         <li>
           <a href={`${base}chapter/${c.chapter}`}>
-            <span class="chapter-num"><T ne={neNum(c.chapter)} en={String(c.chapter)} /></span>
+            <span class="chapter-num"><T {...each(l => num(l, c.chapter))} /></span>
             <span class="chapter-text">
-              <span class="chapter-name"><T ne={c.name} en={c.nameEn} /></span>
-              <span class="chapter-meaning"><T ne={c.meaningNe} en={c.meaningEn} /></span>
+              <span class="chapter-name"><T {...c.name} /></span>
+              <span class="chapter-meaning"><T {...c.meaning} /></span>
             </span>
-            <span class="chapter-count"><T ne={`${neNum(c.count)} श्लोक`} en={`${c.count} verses`} /></span>
+            <span class="chapter-count"><T {...each(l => verseCount(l, c.count))} /></span>
             <svg class="fan" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d={fan(c.count, c.chapter)} /></svg>
           </a>
         </li>

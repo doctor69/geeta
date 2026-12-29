@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/anek-devanagari/wdth.css';
+import '@fontsource-variable/anek-telugu/wdth.css';
 import '@fontsource/tiro-devanagari-sanskrit/devanagari.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin-ext.css';
@@ -7,9 +8,11 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import T from '../components/T.astro';
 import { base } from '../lib/gita';
+import { W } from '../lib/words';
+import { LANGS, codes, each, DEFAULT_LANG, type Words } from '../lib/languages';
 
 export interface Props {
-  title: string;
+  title: Words;
   description?: string;
   /** picture for shared links, relative to the site root */
   image?: string;
@@ -18,23 +21,25 @@ export interface Props {
 
 const {
   title,
-  description = 'गीताको अर्थ, कथा वा शब्द लेख्नुहोस्, मिल्ने श्लोक भेट्नुहोस्। Search the Bhagavad Gita by meaning, in Nepali or English.',
+  description = 'गीताको अर्थ, कथा वा शब्द लेख्नुहोस्, मिल्ने श्लोक भेट्नुहोस्।',
   image = 'og/home.jpg',
   imageAlt = 'अठार नदी शान्त सागरमा मिलेको चित्र',
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const imageUrl = new URL(`${base}${image}`, Astro.site);
-const fullTitle = `${title} | श्रीमद्भगवद्गीता`;
+const titles = each(l => `${title[l]} | ${W.siteName[l]}`);
+// shared links and search engines get the site's first language
+const fullTitle = titles[DEFAULT_LANG];
 const links = [
-  { href: base, ne: 'खोज', en: 'Search' },
-  { href: `${base}chapters`, ne: 'अध्याय', en: 'Chapters' },
-  { href: `${base}about`, ne: 'परिचय', en: 'About' },
+  { href: base, words: W.search },
+  { href: `${base}chapters`, words: W.chapters },
+  { href: `${base}about`, words: W.about },
 ];
 const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <!DOCTYPE html>
-<html lang="ne" data-lang="ne" transition:animate="none">
+<html lang={DEFAULT_LANG} data-lang={DEFAULT_LANG} data-titles={JSON.stringify(titles)} transition:animate="none">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,35 +66,35 @@ const here = Astro.url.pathname.replace(/\/$/, '');
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={imageUrl} />
 
-  <script is:inline>
-    // before first paint, so the page never flashes the other language
+  <script is:inline define:vars={{ codes }}>
+    // before first paint, so the page never flashes the other language.
+    // ?lang= comes from a link that someone shared while reading in that language
     try {
-      if (localStorage.getItem('geeta-lang') === 'en') {
-        document.documentElement.dataset.lang = document.documentElement.lang = 'en';
-      }
+      const asked = new URLSearchParams(location.search).get('lang');
+      if (codes.includes(asked)) localStorage.setItem('geeta-lang', asked);
+      const lang = codes.includes(asked) ? asked : localStorage.getItem('geeta-lang');
+      if (codes.includes(lang)) document.documentElement.dataset.lang = document.documentElement.lang = lang;
     } catch (e) {}
   </script>
   <ClientRouter />
 </head>
 <body>
-  <a class="skip" href="#main"><T ne="मुख्य सामग्रीमा जानुहोस्" en="Skip to content" /></a>
+  <a class="skip" href="#main"><T {...W.skip} /></a>
   <header class="site-header">
     <div class="brand">
-      <a href={base} class="wordmark" aria-label="गीता, Geeta">
-        <span class="ne">गीता</span><span class="en">Geeta</span>
-      </a>
-      <a href="https://leadtrade.app/doctor" class="flag-link" target="_blank" rel="noopener">
-        <img src={`${base}nepal-flag.gif`} alt="Nepal, leadtrade.app/doctor" class="flag" width="50" height="68" />
+      <a href={base} class="wordmark"><T {...W.gita} /></a>
+      <a href="https://leadtrade.app/doctor" class="flag-link" target="_blank" rel="noopener" data-label={JSON.stringify(W.flag)} aria-label={W.flag[DEFAULT_LANG]}>
+        <img src={`${base}nepal-flag.gif`} alt="" class="flag" width="50" height="68" />
       </a>
     </div>
-    <nav aria-label="Main">
+    <nav data-label={JSON.stringify(W.menu)} aria-label={W.menu[DEFAULT_LANG]}>
       {links.map(l => (
-        <a href={l.href} aria-current={here === l.href.replace(/\/$/, '') ? 'page' : undefined}><T ne={l.ne} en={l.en} /></a>
+        <a href={l.href} aria-current={here === l.href.replace(/\/$/, '') ? 'page' : undefined}><T {...l.words} /></a>
       ))}
     </nav>
-    <button type="button" class="lang" id="lang">
-      <span class="ne" lang="en">English</span><span class="en" lang="ne">नेपाली</span>
-    </button>
+    <select class="lang" id="lang" data-label={JSON.stringify(W.language)} aria-label={W.language[DEFAULT_LANG]}>
+      {LANGS.map(l => <option value={l.code} lang={l.code}>{l.name}</option>)}
+    </select>
   </header>
 
   <main id="main">
@@ -97,12 +102,11 @@ const here = Astro.url.pathname.replace(/\/$/, '');
   </main>
 
   <footer class="site-footer">
-    <p><T
-      ne="नेपाली काव्यानुवाद: सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी (२०६५)।"
-      en="Nepali poem by Sabitri Jangam Thapa, from Shreemad Bhagavad Geeta Triveni (2065 BS)."
-    /></p>
+    <p class="w" lang="ne">नेपाली काव्यानुवाद: सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी (२०६५)।</p>
+    <p class="w" lang="te">అనువాదం: <a href="https://te.wikisource.org/wiki/భగవద్గీత_-_తెలుగు_అనువాదము" target="_blank" rel="noopener">తెలుగు వికీసోర్స్</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.te" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
+    <p class="w" lang="de">Übersetzung: Leopold von Schroeder, Bhagavadgita: Des Erhabenen Sang (1912)</p>
     <p>
-      <T ne="संस्कृत र अंग्रेजी पाठ:" en="Sanskrit and English texts:" />
+      <T {...W.sanskritFrom} />
       <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>
     </p>
   </footer>
@@ -110,17 +114,36 @@ const here = Astro.url.pathname.replace(/\/$/, '');
   <script>
     import { onPage } from '../scripts/page';
     const root = document.documentElement;
+
+    /** What the style sheet cannot switch: the title, and the names that screen readers say. */
+    function name() {
+      const lang = root.dataset.lang!;
+      document.title = JSON.parse(root.dataset.titles!)[lang];
+      document.querySelectorAll<HTMLElement>('[data-label]').forEach(el =>
+        el.setAttribute('aria-label', JSON.parse(el.dataset.label!)[lang]));
+      (document.getElementById('lang') as HTMLSelectElement).value = lang;
+    }
+
     // the next page arrives in the language being read
     document.addEventListener('astro:before-swap', e => {
       const next = e.newDocument.documentElement;
       next.dataset.lang = next.lang = root.dataset.lang!;
     });
-    onPage(() => document.getElementById('lang')!.addEventListener('click', () => {
-      const lang = root.dataset.lang === 'en' ? 'ne' : 'en';
-      root.dataset.lang = root.lang = lang;
-      try { localStorage.setItem('geeta-lang', lang); } catch { /* private mode */ }
-      document.dispatchEvent(new CustomEvent('geeta:lang', { detail: lang }));
-    }));
+    onPage(() => {
+      name();
+      document.getElementById('lang')!.addEventListener('change', e => {
+        const lang = (e.target as HTMLSelectElement).value;
+        root.dataset.lang = root.lang = lang;
+        try { localStorage.setItem('geeta-lang', lang); } catch { /* private mode */ }
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+        }
+        name();
+        document.dispatchEvent(new CustomEvent('geeta:lang', { detail: lang }));
+      });
+    });
   </script>
 </body>
 </html>

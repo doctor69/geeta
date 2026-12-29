@@ -4,29 +4,31 @@ import Scene from '../../components/Scene.astro';
 import scenes from '../../data/scenes.json';
 import T from '../../components/T.astro';
 import { chapters, verses, base, type Chapter } from '../../lib/gita';
-import { neNum } from '../../lib/numerals';
+import { W, chapterNo, verseCount } from '../../lib/words';
+import { each, num, DEFAULT_LANG, type Words } from '../../lib/languages';
 
 export function getStaticPaths() {
   return chapters.map(chapter => ({ params: { ch: String(chapter.chapter) }, props: { chapter } }));
 }
 
 const { chapter: c } = Astro.props as { chapter: Chapter };
-const scene = (scenes as Record<string, { ne: string; en: string }>)[c.chapter];
+const scene = (scenes as Record<string, Words>)[c.chapter];
 const list = verses.filter(v => v.chapter === c.chapter);
+const title = each(l => `${chapterNo(l, c.chapter)}, ${c.name[l]}`);
 const prev = chapters[c.chapter - 2];
 const next = chapters[c.chapter];
 ---
 <Layout
-  title={`अध्याय ${neNum(c.chapter)}, ${c.name}`}
-  description={`${c.meaningNe}। ${neNum(c.count)} श्लोक। ${c.meaningEn}, ${c.count} verses.`}
+  title={title}
+  description={`${c.meaning.ne}। ${verseCount('ne', c.count)}।`}
   image={`og/chapter/${c.chapter}.jpg`}
-  imageAlt={`अध्याय ${neNum(c.chapter)}, ${c.name}`}
+  imageAlt={title.ne}
 >
   <Scene chapter={c.chapter}>
     <header class="card">
-      <p class="crumb"><a href={`${base}chapters`}><T ne="अठार अध्याय" en="Eighteen chapters" /></a></p>
-      <h1><T ne={`${neNum(c.chapter)}. ${c.name}`} en={`${c.chapter}. ${c.nameEn}`} /></h1>
-      <p class="lead"><T ne={`${c.meaningNe}, ${neNum(c.count)} श्लोक`} en={`${c.meaningEn}, ${c.count} verses`} /></p>
+      <p class="crumb"><a href={`${base}chapters`}><T {...W.eighteen} /></a></p>
+      <h1><T {...each(l => `${num(l, c.chapter)}. ${c.name[l]}`)} /></h1>
+      <p class="lead"><T {...each(l => `${c.meaning[l]}, ${verseCount(l, c.count)}`)} /></p>
       <p class="scene-caption"><T {...scene} /></p>
     </header>
 
@@ -35,17 +37,17 @@ const next = chapters[c.chapter];
       {list.map(v => (
         <li>
           <a class="card" href={`${base}verse/${v.chapter}/${v.verse}`}>
-            <span class="verse-num"><T ne={neNum(v.verse)} en={String(v.verse)} /></span>
+            <span class="verse-num"><T {...each(l => num(l, v.verse))} /></span>
             <span class="verse-sanskrit" lang="sa">{v.lines.map(l => <span>{l}</span>)}</span>
-            <span class="verse-meaning"><T ne={v.ne} en={v.en} /></span>
+            <span class="verse-meaning"><T {...v.text} /></span>
           </a>
         </li>
       ))}
     </ol>
 
-    <nav class="card turn" aria-label="अध्याय / Chapters">
-      {prev && <a class="turn-prev" rel="prev" href={`${base}chapter/${prev.chapter}`}><T ne="अघिल्लो अध्याय" en="Previous chapter" /><strong><T ne={prev.name} en={prev.nameEn} /></strong></a>}
-      {next && <a class="turn-next" rel="next" href={`${base}chapter/${next.chapter}`}><T ne="अर्को अध्याय" en="Next chapter" /><strong><T ne={next.name} en={next.nameEn} /></strong></a>}
+    <nav class="card turn" data-label={JSON.stringify(W.chapters)} aria-label={W.chapters[DEFAULT_LANG]}>
+      {prev && <a class="turn-prev" rel="prev" href={`${base}chapter/${prev.chapter}`}><T {...W.previousChapter} /><strong><T {...prev.name} /></strong></a>}
+      {next && <a class="turn-next" rel="next" href={`${base}chapter/${next.chapter}`}><T {...W.nextChapter} /><strong><T {...next.name} /></strong></a>}
     </nav>
     </Fragment>
   </Scene>

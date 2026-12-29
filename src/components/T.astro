@@ -1,6 +1,6 @@
 ---
-/** The same words in both languages; the language switch decides which one shows. */
-interface Props { ne: string; en: string }
-const { ne, en } = Astro.props;
+import { codes, type Words } from '../lib/languages';
+/** The same words in every language; the chosen language decides which one shows. */
+type Props = Words;
 ---
-<span class="ne" lang="ne">{ne}</span><span class="en" lang="en">{en}</span>
+{codes.filter(l => Astro.props[l]).map(l => <span class="w" lang={l}>{Astro.props[l]}</span>)}

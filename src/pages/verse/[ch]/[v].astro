@@ -4,7 +4,8 @@ import Scene from '../../../components/Scene.astro';
 import T from '../../../components/T.astro';
 import { chapters, verses, base, isSpeaker, type Verse } from '../../../lib/gita';
 import { syllables, metreName } from '../../../lib/metre';
-import { neNum } from '../../../lib/numerals';
+import { W, chapterNo, verseNo } from '../../../lib/words';
+import { each, num, DEFAULT_LANG } from '../../../lib/languages';
 
 export function getStaticPaths() {
   return verses.map((verse, index) => ({
@@ -17,28 +18,25 @@ const { verse: v, index } = Astro.props as { verse: Verse; index: number };
 const chapter = chapters[v.chapter - 1];
 const prev = verses[index - 1];
 const next = verses[index + 1];
-const ne = neNum(v.id);
+const title = each(l => `${W.gita[l]} ${num(l, v.id)}`);
+const shared = each(l => `${v.lines.join('\n')}\n\n${v.text[l]}\n(${title[l]})`);
 
 const lines = v.lines.map(text => ({ text, speaker: isSpeaker(text), parts: syllables(text) }));
 const sung = lines.filter(l => !l.speaker);
 const metre = metreName(sung.map(l => l.parts));
-const metres = {
-  anushtubh: { ne: 'अनुष्टुप् छन्द, चार पाउमा आठ-आठ अक्षर।', en: 'Anushtubh metre, four quarters of eight syllables.' },
-  trishtubh: { ne: 'त्रिष्टुप् छन्द, चार पाउमा एघार-एघार अक्षर।', en: 'Trishtubh metre, four quarters of eleven syllables.' },
-};
 ---
 <Layout
-  title={`गीता ${ne}`}
-  description={`${v.ne} ${v.en}`.slice(0, 300)}
+  title={title}
+  description={v.text.ne.slice(0, 300)}
   image={`og/verse/${v.chapter}/${v.verse}.jpg`}
-  imageAlt={`गीता ${ne}: ${v.ne}`}
+  imageAlt={`${title.ne}: ${v.text.ne}`}
 >
   <article>
   <Scene chapter={v.chapter} verse={v.verse}>
   <div class="card verse-card">
     <header class="verse-top">
-      <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T ne={`अध्याय ${neNum(v.chapter)}, ${chapter.name}`} en={`Chapter ${v.chapter}, ${chapter.nameEn}`} /></a></p>
-      <h1><T ne={`श्लोक ${ne}`} en={`Verse ${v.id}`} /></h1>
+      <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T {...each(l => `${chapterNo(l, v.chapter)}, ${chapter.name[l]}`)} /></a></p>
+      <h1><T {...each(l => verseNo(l, v.id))} /></h1>
     </header>
 
     <div class="shloka" id="shloka" lang="sa">
@@ -49,57 +47,47 @@ const metres = {
             <span class="danda">{i === lines.length - 1 ? '॥' : '।'}</span>
           </p>)}
     </div>
+    <p class="roman" lang="sa-Latn" data-label={JSON.stringify(W.roman)} aria-label={W.roman[DEFAULT_LANG]} role="group">{v.transliteration.map(l => <span>{l}</span>)}</p>
     <div class="metre">
-      <button type="button" id="chant"><T ne="लय हेर्नुहोस्" en="Show the rhythm" /></button>
+      <button type="button" id="chant"><T {...W.rhythm} /></button>
       <p>
-        {metre && <T {...metres[metre]} />}
-        <span class="key"><i class="key-laghu"></i><T ne="छोटो" en="short" /></span>
-        <span class="key"><i class="key-guru"></i><T ne="लामो" en="long" /></span>
+        {metre && <T {...W[metre]} />}
+        <span class="key"><i class="key-laghu"></i><T {...W.short} /></span>
+        <span class="key"><i class="key-guru"></i><T {...W.long} /></span>
       </p>
     </div>
     <div class="share">
-      <nav class="step" aria-label="श्लोक / Verses">
-        {prev && <a rel="prev" data-astro-prefetch="load" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T ne="अघिल्लो" en="Previous" /></a>}
-        {next && <a rel="next" data-astro-prefetch="load" href={`${base}verse/${next.chapter}/${next.verse}`}><T ne="अर्को श्लोक" en="Next verse" /></a>}
+      <nav class="step" data-label={JSON.stringify(W.verses)} aria-label={W.verses[DEFAULT_LANG]}>
+        {prev && <a rel="prev" data-astro-prefetch="load" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T {...W.previous} /></a>}
+        {next && <a rel="next" data-astro-prefetch="load" href={`${base}verse/${next.chapter}/${next.verse}`}><T {...W.nextVerse} /></a>}
       </nav>
-      <button type="button" id="share" data-text={`${v.lines.join('\n')}\n\n${v.ne}\n(गीता ${ne})`}>
-        <span class="share-idle"><T ne="श्लोक पठाउनुहोस्" en="Share this verse" /></span>
-        <span class="share-done"><T ne="लिङ्क कपी भयो" en="Link copied" /></span>
+      <button type="button" id="share" data-text={JSON.stringify(shared)}>
+        <span class="share-idle"><T {...W.share} /></span>
+        <span class="share-done"><T {...W.copied} /></span>
       </button>
     </div>
   </div>
 
   <Fragment slot="after">
     <div class="readings">
-      <section class="card plain">
-        <h2><T ne="सरल अर्थ" en="Plain Nepali" /></h2>
-        <p lang="ne">{v.ne}</p>
-      </section>
-
-      <section class="card poem">
-        <h2><T ne="नेपाली कविता" en="Nepali poem" /></h2>
+      <section class="card poem w" lang="ne">
+        <h2>{W.poem.ne}</h2>
         {v.poem.length
-          ? v.poem.map(c => <p lang="ne">{c.map(l => <span>{l}</span>)}</p>)
-          : <p class="none"><T ne="छापिएको पुस्तकमा यस श्लोकको कविता छैन।" en="The printed book has no stanza for this verse." /></p>}
-        <p class="credit">
-          <T ne="सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी, २०६५" en="Sabitri Jangam Thapa, Shreemad Bhagavad Geeta Triveni, 2065 BS" />
-        </p>
+          ? v.poem.map(c => <p>{c.map(l => <span>{l}</span>)}</p>)
+          : <p class="none">{W.noPoem.ne}</p>}
+        <p class="credit">{W.poemBy.ne}</p>
       </section>
 
-      <section class="card english" lang="en">
-        <h2><T ne="अंग्रेजी" en="English" /></h2>
-        <p>{v.en}</p>
-      </section>
-
-      <section class="card roman">
-        <h2><T ne="रोमन लिपि" en="Transliteration" /></h2>
-        <p lang="sa-Latn">{v.transliteration.map(l => <span>{l}</span>)}</p>
+      <section class="card plain">
+        <h2><T {...W.meaning} /></h2>
+        <p class="text"><T {...v.text} /></p>
+        <p class="credit"><T {...each(l => (v.own.includes(l) ? W.bySite[l] : W.by[l]))} /></p>
       </section>
     </div>
 
-    <nav class="card turn" aria-label="श्लोक / Verses">
-      {prev && <a class="turn-prev" rel="prev" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T ne="अघिल्लो" en="Previous" /><strong><T ne={neNum(prev.id)} en={prev.id} /></strong></a>}
-      {next && <a class="turn-next" rel="next" href={`${base}verse/${next.chapter}/${next.verse}`}><T ne="अर्को" en="Next" /><strong><T ne={neNum(next.id)} en={next.id} /></strong></a>}
+    <nav class="card turn" data-label={JSON.stringify(W.verses)} aria-label={W.verses[DEFAULT_LANG]}>
+      {prev && <a class="turn-prev" rel="prev" href={`${base}verse/${prev.chapter}/${prev.verse}`}><T {...W.previous} /><strong><T {...each(l => num(l, prev.id))} /></strong></a>}
+      {next && <a class="turn-next" rel="next" href={`${base}verse/${next.chapter}/${next.verse}`}><T {...W.next} /><strong><T {...each(l => num(l, next.id))} /></strong></a>}
     </nav>
   </Fragment>
   </Scene>
@@ -108,6 +96,7 @@ const metres = {
 
 <script>
   import { onPage } from '../../../scripts/page';
+  import { DEFAULT_LANG } from '../../../lib/languages';
 
   // The light rests one beat on a short syllable and two on a long one, as in chanting.
   const BEAT = 190;
@@ -147,10 +136,14 @@ const metres = {
 
     const share = document.getElementById('share') as HTMLButtonElement;
     share.addEventListener('click', async () => {
-      const url = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href;
+      const lang = document.documentElement.dataset.lang!;
+      const text = JSON.parse(share.dataset.text!)[lang];
+      const page = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href);
+      if (lang !== DEFAULT_LANG) page.searchParams.set('lang', lang); // opens in the same language
+      const url = page.href;
       try {
-        if (navigator.share) return await navigator.share({ title: document.title, text: share.dataset.text, url });
-        await navigator.clipboard.writeText(`${share.dataset.text}\n${url}`);
+        if (navigator.share) return await navigator.share({ title: document.title, text, url });
+        await navigator.clipboard.writeText(`${text}\n${url}`);
         share.classList.add('done');
         setTimeout(() => share.classList.remove('done'), 2200);
       } catch { /* the person closed the share sheet */ }

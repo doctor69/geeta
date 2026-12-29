@@ -2,14 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import T from '../components/T.astro';
 import { base } from '../lib/gita';
+import { W } from '../lib/words';
+
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', te: 'ఈ సైట్ గురించి', en: 'About this site', de: 'Über diese Seite' };
 ---
-<Layout title="परिचय" description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे। About this site and its sources.">
+<Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
     <header class="page-head">
-      <h1><T ne="यो साइटबारे" en="About this site" /></h1>
+      <h1><T {...title} /></h1>
     </header>
 
-    <div class="ne" lang="ne">
+    <div class="w" lang="ne">
       <p>श्रीमद्भगवद्गीतामा १८ अध्याय र ७०१ श्लोक छन्। कुरुक्षेत्रको युद्धभूमिमा अर्जुनका प्रश्न र श्रीकृष्णका उत्तर यिनै हुन्। यो साइट अर्थ सम्झने तर श्लोक बिर्सनेका लागि बनाइएको हो।</p>
       <h2>कसरी खोज्ने</h2>
       <ul>
@@ -22,14 +25,66 @@ import { base } from '../lib/gita';
       <p>पद्यमा रहेको अनुवाद सावित्री जङ्गम थापाको हो, उहाँको पुस्तक “श्रीमद्भगवद् गीता त्रिवेणी” (२०६५, वृद्ध सेवा कोष, शान्ति आश्रम, काठमाडौँ) बाट अनुमतिसहित राखिएको। सर्वाधिकार लेखकमा सुरक्षित छ। शब्द र हिज्जे छापिएकै जस्ता राखिएका छन्। पुस्तकको श्लोक सङ्ख्या कतै फरक छ, त्यसैले हरेक कविता अर्थ मिल्ने संस्कृत श्लोकसँग जोडिएको छ। श्लोक १५.१६ देखि १५.२० सम्मको कविता छापिएको पुस्तकमा छैन।</p>
       <h2>सरल नेपाली अर्थ</h2>
       <p>सरल अर्थ यस साइटका लागि संस्कृतबाट नयाँ तयार गरिएको हो, र यसमा एआई (Claude) को सहायता लिइएको छ। कुनै विद्वान्‌ले अझै जाँचेका छैनन्। गल्ती भेटे <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">यहाँ लेख्नुहोस्</a>।</p>
-      <h2>संस्कृत र अंग्रेजी</h2>
-      <p>संस्कृत पाठ र स्वामी शिवानन्द लगायतका अंग्रेजी अनुवाद <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> बाट लिइएका हुन् (MIT License)। स्रोतमा अंग्रेजी नभएका सात श्लोकको अंग्रेजी यहीँ लेखिएको हो।</p>
+      <h2>संस्कृत पाठ</h2>
+      <p>संस्कृत पाठ <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> बाट लिइएको हो।</p>
       <h2>नदी र सागर</h2>
       <p>पहिलो पानाका अठार नदी अठार अध्याय हुन्, र हरेक धारा एउटा श्लोक। यो चित्र <a href={`${base}verse/2/70`}>श्लोक २.७०</a> बाट आएको हो। खोज्दा मिलेका श्लोकका धारा उज्याला हुन्छन्।</p>
       <p>पछाडि कुरुक्षेत्रको बिहान छ। हरेक अध्यायमा रथ, दुई सेना र आकाश त्यस अध्यायको कुराअनुसार फेरिन्छन्। यी चित्र कल्पना हुन्, श्लोकको अर्थ होइनन्।</p>
     </div>
 
-    <div class="en" lang="en">
+    <div class="w" lang="hi">
+      <p>श्रीमद्भगवद्गीता में १८ अध्याय और ७०१ श्लोक हैं। कुरुक्षेत्र की युद्धभूमि में अर्जुन के प्रश्न और श्रीकृष्ण के उत्तर यही हैं। यह साइट उनके लिए है जिन्हें अर्थ याद है पर श्लोक नहीं।</p>
+      <h2>कैसे खोजें</h2>
+      <ul>
+        <li>अर्थ लिखिए: <a href={`${base}?q=आत्मा अमर है`}>आत्मा अमर है</a></li>
+        <li>मन की बात लिखिए: <a href={`${base}?q=मन चंचल है`}>मन चंचल है</a></li>
+        <li>कथा या उपमा लिखिए: <a href={`${base}?q=पुराने वस्त्र बदलना`}>पुराने वस्त्र बदलना</a></li>
+        <li>श्लोक का अंक या संस्कृत शब्द लिखिए: <a href={`${base}?q=२.४७`}>२.४७</a></li>
+      </ul>
+      <h2>हिन्दी अनुवाद और संस्कृत पाठ</h2>
+      <p>हिन्दी अनुवाद स्वामी तेजोमयानन्द का है। यह और संस्कृत पाठ <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> से लिए गए हैं। अनुवाद के अधिकार उसके प्रकाशक के पास हैं। श्लोकों के आसपास के शब्द इस साइट के लिए एआई (Claude) की सहायता से लिखे गए हैं। गलती मिले तो <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">यहाँ बताइए</a>।</p>
+      <h2>नदियाँ और सागर</h2>
+      <p>पहले पन्ने की अठारह नदियाँ अठारह अध्याय हैं, और हर धारा एक श्लोक। यह चित्र <a href={`${base}verse/2/70`}>श्लोक २.७०</a> से आया है। खोजने पर मिले हुए श्लोकों की धाराएँ चमक उठती हैं।</p>
+      <p>पीछे कुरुक्षेत्र की सुबह है। हर अध्याय में रथ, दोनों सेनाएँ और आकाश उस अध्याय की बात के अनुसार बदलते हैं। ये चित्र कल्पना हैं, श्लोक का अर्थ नहीं।</p>
+    </div>
+
+    <div class="w" lang="te">
+      <p>భగవద్గీతలో 18 అధ్యాయాలు, 701 శ్లోకాలు ఉన్నాయి. కురుక్షేత్ర యుద్ధభూమిలో అర్జునుని ప్రశ్నలు, శ్రీకృష్ణుని సమాధానాలు ఇవే. అర్థం గుర్తుండి శ్లోకం మరిచిపోయిన వారి కోసం ఈ సైట్.</p>
+      <h2>ఎలా వెతకాలి</h2>
+      <ul>
+        <li>అర్థం రాయండి: <a href={`${base}?q=కర్మ ఫలం`}>కర్మ ఫలం</a></li>
+        <li>మీ మనసులో మాట రాయండి: <a href={`${base}?q=మనస్సు చంచలం`}>మనస్సు చంచలం</a></li>
+        <li>కథ లేదా పోలిక రాయండి: <a href={`${base}?q=పాత బట్టలు`}>పాత బట్టలు</a></li>
+        <li>శ్లోకం సంఖ్య లేదా సంస్కృత పదం రాయండి: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>తెలుగు అనువాదం</h2>
+      <p>తెలుగు అనువాదం <a href="https://te.wikisource.org/wiki/భగవద్గీత_-_తెలుగు_అనువాదము" target="_blank" rel="noopener">తెలుగు వికీసోర్స్</a> నుండి తీసుకున్నది. దాని లైసెన్స్ <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.te" target="_blank" rel="noopener">CC BY-SA 4.0</a>, ఇక్కడ కూడా అదే వర్తిస్తుంది. అనువాదంతో కలిసిపోయిన వ్యాఖ్యానాన్ని తొలగించి, ఖాళీలను సరిచేశాం. అక్కడ అసంపూర్ణంగా ఉన్న మూడు శ్లోకాలను (1.13, 2.23, 16.2), శ్లోకాల చుట్టూ ఉన్న మాటలను ఈ సైట్ కోసం ఏఐ (Claude) సహాయంతో రాశాం. తప్పు కనిపిస్తే <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">ఇక్కడ తెలపండి</a>.</p>
+      <h2>సంస్కృత పాఠం</h2>
+      <p>సంస్కృత పాఠం <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> నుండి తీసుకున్నది.</p>
+      <h2>నదులు, సముద్రం</h2>
+      <p>మొదటి పేజీలోని పద్దెనిమిది నదులు పద్దెనిమిది అధ్యాయాలు, ప్రతి పాయ ఒక శ్లోకం. ఈ చిత్రం <a href={`${base}verse/2/70`}>శ్లోకం 2.70</a> నుండి వచ్చింది. వెతికినప్పుడు దొరికిన శ్లోకాల పాయలు వెలుగుతాయి.</p>
+      <p>వెనుక కనిపించేది కురుక్షేత్రంలో ఉదయం. ప్రతి అధ్యాయంలో రథం, రెండు సేనలు, ఆకాశం ఆ అధ్యాయానికి తగ్గట్టు మారుతాయి. ఈ చిత్రాలు ఊహ మాత్రమే, శ్లోకాల అర్థం కాదు.</p>
+    </div>
+
+    <div class="w" lang="de">
+      <p>Die Bhagavadgita hat 18 Kapitel und 701 Verse: Arjunas Fragen auf dem Schlachtfeld von Kurukshetra und Krishnas Antworten. Diese Seite ist für alle, die sich an einen Sinn erinnern, aber nicht an den Vers.</p>
+      <h2>So suchst du</h2>
+      <ul>
+        <li>Schreib den Sinn: <a href={`${base}?q=Erfolg der Tat`}>Erfolg der Tat</a></li>
+        <li>Schreib, wie es dir geht: <a href={`${base}?q=der Geist ist unruhig`}>der Geist ist unruhig</a></li>
+        <li>Schreib ein Bild: <a href={`${base}?q=alte Kleider ablegen`}>alte Kleider ablegen</a></li>
+        <li>Schreib eine Zahl oder ein Sanskritwort: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Die deutsche Übersetzung</h2>
+      <p>Die Übersetzung in Versen stammt von Leopold von Schroeder (1851–1920), aus „Bhagavadgita: Des Erhabenen Sang“ (1912). Sie ist gemeinfrei. Wortlaut und Schreibweise sind wie im Druck, nur die Fußnoten fehlen. Seine Ausgabe zählt im 13. Kapitel einen Vers weniger. Dieser Vers, 13.1, und die Texte rund um die Verse entstanden für diese Seite mit Hilfe von KI (Claude). Wenn du einen Fehler findest, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">melde ihn bitte hier</a>.</p>
+      <h2>Der Sanskrittext</h2>
+      <p>Der Sanskrittext kommt von <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Die Flüsse und das Meer</h2>
+      <p>Die achtzehn Flüsse auf der ersten Seite sind die achtzehn Kapitel, und jeder Strang ist ein Vers. Das Bild stammt aus <a href={`${base}verse/2/70`}>Vers 2.70</a>. Bei einer Suche leuchten die Stränge der gefundenen Verse auf.</p>
+      <p>Hinter den Karten liegt der Morgen von Kurukshetra. In jedem Kapitel ändern sich der Wagen, die beiden Heere und der Himmel mit dem, was gesagt wird. Diese Bilder sind erdacht und keine Deutung der Verse.</p>
+    </div>
+
+    <div class="w" lang="en">
       <p>The Bhagavad Gita has 18 chapters and 701 verses: Arjuna’s questions on the battlefield of Kurukshetra, and Krishna’s answers. This site is for people who remember a meaning but not the verse.</p>
       <h2>How to search</h2>
       <ul>
@@ -38,12 +93,8 @@ import { base } from '../lib/gita';
         <li>Write a story or an image: <a href={`${base}?q=wind carries away a boat`}>wind carries away a boat</a></li>
         <li>Write a number or a Sanskrit word: <a href={`${base}?q=2.47`}>2.47</a></li>
       </ul>
-      <h2>The Nepali poem</h2>
-      <p>The verse translation is by Sabitri Jangam Thapa, from the book Shreemad Bhagavad Geeta Triveni (2065 BS, Briddha Sewa Kosh, Shanti Ashram, Kathmandu), used with permission. All rights remain with the author. Words and spelling are kept as printed. The book sometimes numbers verses differently, so each stanza is placed with the Sanskrit verse it translates. The printed book has no stanzas for 15.16 to 15.20.</p>
-      <h2>Plain Nepali</h2>
-      <p>The plain Nepali text was newly made from the Sanskrit for this site with the help of AI (Claude). A scholar has not reviewed it yet. If you find a mistake, please <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">report it here</a>.</p>
       <h2>Sanskrit and English</h2>
-      <p>The Sanskrit text and the English translations, by Swami Sivananda and others, come from <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> (MIT License). Seven verses had no correct English there, so theirs was written for this site.</p>
+      <p>The Sanskrit text and the English translation, by Swami Sivananda, come from <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>. Rights in the translation remain with its publisher. Seven verses had no correct English there, so theirs was written for this site with the help of AI (Claude). The words around the verses are also our own. If you find a mistake, please <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">report it here</a>.</p>
       <h2>The rivers and the sea</h2>
       <p>The eighteen rivers on the first page are the eighteen chapters, and every strand is one verse. The picture comes from <a href={`${base}verse/2/70`}>verse 2.70</a>. When you search, the strands of the verses you find light up.</p>
       <p>Behind the cards is the morning at Kurukshetra. In each chapter the chariot, the two armies and the sky change with what is being said. These pictures are imagined, and they are not a reading of the verses.</p>
