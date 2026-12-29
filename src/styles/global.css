@@ -17,6 +17,7 @@
   --verse: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', Georgia, serif;
   --card: rgba(252, 254, 252, 0.94);
   --edge: clamp(1.1rem, 5vw, 4.5rem);
+  --wide: 90rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -128,7 +129,7 @@ body:has(.scene) { background: none; }
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  max-width: 90rem;
+  max-width: var(--wide);
   margin: 0 auto;
   padding: 0.6rem var(--edge) 45svh;
 }
@@ -170,7 +171,7 @@ a.card:hover { translate: 0 -3px; background: #fff; }
 .scene-pause:hover { background: #fff; }
 .when-paused, [aria-pressed='true'] > .when-moving { display: none; }
 [aria-pressed='true'] > .when-paused { display: inline; }
-body:has(.scene) .site-header { width: calc(100% - 2 * var(--edge)); max-width: calc(90rem - 2 * var(--edge)); margin: 0.7rem auto 0.5rem; padding: 0.35rem 1.3rem 0.25rem; border-radius: 0.9rem; background: var(--card); }
+body:has(.scene) .site-header { width: calc(100% - 2 * var(--edge)); max-width: calc(var(--wide) - 2 * var(--edge)); margin: 0.7rem auto 0.5rem; padding: 0.35rem 1.3rem 0.25rem; border-radius: 0.9rem; background: var(--card); }
 
 /* Home */
 
@@ -483,4 +484,49 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   .over > *, .opening > *, .opening .card, .hits { max-width: min(38rem, 49vw); }
   .opening { padding-bottom: 6rem; }
   .scene-pause { position: fixed; right: var(--edge); bottom: 1rem; z-index: 5; }
+}
+
+/* A verse on a wide window: its meaning stands beside it, and the riverbank stays open below them both */
+@media (min-width: 821px) {
+  .over[data-verse] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(100svh - 4.4rem);
+    padding-bottom: 5rem;
+  }
+  .over[data-verse] :is(.opening, .verse-card, .readings) { max-width: none; min-height: 0; padding-bottom: 0; }
+  .over[data-verse] .verse-card { padding-bottom: 1.4rem; }
+  /* the card already has the same two buttons */
+  .over[data-verse] .turn { display: none; }
+}
+@media (min-width: 1500px) { :root { --wide: 112rem; } }
+@media (min-width: 1180px) {
+  /* the poem and the plain meaning side by side */
+  html[data-lang='ne'] .over[data-verse] { grid-template-columns: minmax(0, 7fr) minmax(0, 10fr); }
+  html[data-lang='ne'] .readings { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  /* the cosmic form and the great tree fill the sky, so the middle stays open for them (see Scene.astro) */
+  html .over[data-verse]:is([data-chapter='11'], [data-chapter='15']) { grid-template-columns: minmax(0, 37fr) minmax(0, 27fr); column-gap: 32%; }
+  html .over:is([data-chapter='11'], [data-chapter='15']) .readings { display: flex; align-items: stretch; }
+}
+/* lower windows: the same cards, set closer */
+@media (min-width: 821px) and (max-height: 1000px) {
+  .over[data-verse] .card { padding: 0.9rem 1.3rem 0.8rem; }
+  .verse-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+  .verse-top .crumb { order: 1; margin: 0; font-size: 0.95rem; }
+  .verse-card h1 { font-size: 1.35rem; }
+  .shloka { margin-top: 0.2rem; }
+  .speaker { font-size: 1.05rem; line-height: 1.6; }
+  .shloka-line { font-size: clamp(1.2rem, min(3.4vh, 2.1vw), 1.8rem); line-height: 1.75; }
+  .roman { font-size: 0.86rem; line-height: 1.5; }
+  .roman span { display: inline-block; margin-right: 1em; }
+  .metre { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; }
+  .share { margin-top: 0.6rem; }
+  .metre button, .share button, .step a { font-size: 0.95rem; padding: 0.3rem 0.8rem 0.1rem; }
+  html .over .readings { gap: 0.8rem; }
+  .readings h2 { margin-bottom: 0.2rem; }
+  .plain .text { font-size: clamp(1.05rem, 2.5vh, 1.28rem); line-height: 1.6; }
+  .poem p:not(.credit, .none) { font-size: clamp(1.02rem, 2.3vh, 1.22rem); line-height: 1.65; }
+  .poem p + p { margin-top: 0.4rem; }
+  .readings .credit { margin-top: 0.3rem; font-size: 0.85rem; }
 }

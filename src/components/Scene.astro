@@ -25,8 +25,14 @@ const { chapter, verse } = Astro.props;
   import { Scene } from '../scripts/scene';
   import { onPage } from '../scripts/page';
 
-  // the cards keep to the left of a wide window, so the chariot stands on the right
+  // the cards keep to the left of a wide window, so the chariot stands on the right.
+  // A verse has its meaning on the right too, so there the chariot stands below the cards. The room
+  // for them depends on the window and not on the verse, or the scene would jump from verse to verse.
+  // The cosmic form (11) and the great tree (15) fill the sky, so there the two sides leave the middle
+  // open and the chariot stands in it. The style sheet has the same widths and chapters.
   const wide = matchMedia('(min-width: 821px)');
+  const roomy = matchMedia('(min-width: 1180px)');
+  const open = (chapter: number, verse: number | null) => roomy.matches && verse !== null && (chapter === 11 || chapter === 15);
   let scene: Scene | null = null, holder: HTMLElement | null = null;
 
   onPage(() => {
@@ -40,8 +46,10 @@ const { chapter, verse } = Astro.props;
       holder = el;
       scene = new Scene(el.querySelector('canvas')!, {
         chapter, verse,
-        focus: () => (wide.matches ? 0.74 : 0.44),
-        clear: () => (wide.matches ? 0 : el.clientHeight * 0.48),
+        focus: (chapter, verse) => (open(chapter, verse) ? 0.55 : wide.matches ? 0.74 : 0.44),
+        clear: (chapter, verse) => (!wide.matches ? el.clientHeight * 0.48 : verse === null || open(chapter, verse) ? 0 : Math.min(500, el.clientHeight * 0.5)),
+        gap: (chapter, verse) => (open(chapter, verse) ? document.querySelector('.over')!.clientWidth * 0.29 : 0),
+        waterShare: (_, verse) => (wide.matches && verse !== null ? 0.19 : 0.27),
       });
     }
 
