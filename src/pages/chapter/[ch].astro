@@ -5,7 +5,7 @@ import scenes from '../../data/scenes.json';
 import T from '../../components/T.astro';
 import { chapters, verses, base, type Chapter } from '../../lib/gita';
 import { W, chapterNo, verseCount } from '../../lib/words';
-import { each, num, DEFAULT_LANG, type Words } from '../../lib/languages';
+import { each, join, num, DEFAULT_LANG, type Words } from '../../lib/languages';
 
 export function getStaticPaths() {
   return chapters.map(chapter => ({ params: { ch: String(chapter.chapter) }, props: { chapter } }));
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { chapter: c } = Astro.props as { chapter: Chapter };
 const scene = (scenes as Record<string, Words>)[c.chapter];
 const list = verses.filter(v => v.chapter === c.chapter);
-const title = each(l => `${chapterNo(l, c.chapter)}, ${c.name[l]}`);
+const title = each(l => join(l, chapterNo(l, c.chapter), c.name[l]));
 const prev = chapters[c.chapter - 2];
 const next = chapters[c.chapter];
 ---
@@ -28,18 +28,18 @@ const next = chapters[c.chapter];
     <header class="card">
       <p class="crumb"><a href={`${base}chapters`}><T {...W.eighteen} /></a></p>
       <h1><T {...each(l => `${num(l, c.chapter)}. ${c.name[l]}`)} /></h1>
-      <p class="lead"><T {...each(l => `${c.meaning[l]}, ${verseCount(l, c.count)}`)} /></p>
+      <p class="lead"><T {...each(l => join(l, c.meaning[l], verseCount(l, c.count)))} /></p>
       <p class="scene-caption"><T {...scene} /></p>
     </header>
 
     <Fragment slot="after">
-    <ol class="verse-list">
+    <ol class="verse-list" data-chapter={c.chapter}>
       {list.map(v => (
         <li>
           <a class="card" href={`${base}verse/${v.chapter}/${v.verse}`}>
-            <span class="verse-num"><T {...each(l => num(l, v.verse))} /></span>
+            <span class="verse-num"><span class="w" lang={DEFAULT_LANG}>{num(DEFAULT_LANG, v.verse)}</span></span>
             <span class="verse-sanskrit" lang="sa">{v.lines.map(l => <span>{l}</span>)}</span>
-            <span class="verse-meaning"><T {...v.text} /></span>
+            <span class="verse-meaning"><span class="w" lang={DEFAULT_LANG}>{v.text[DEFAULT_LANG]}</span></span>
           </a>
         </li>
       ))}

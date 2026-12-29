@@ -13,7 +13,7 @@
   --water-3: rgba(104, 146, 139, 0.7);
   --glint: #ffffff;
   --ring: #d9ecea;
-  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Anek Gujarati Variable', 'Anek Bangla Variable', 'Anek Malayalam Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Anek Gujarati Variable', 'Anek Bangla Variable', 'Anek Malayalam Variable', 'Vazirmatn Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --verse: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', Georgia, serif;
   --card: rgba(252, 254, 252, 0.94);
   --edge: clamp(1.1rem, 5vw, 4.5rem);
@@ -50,6 +50,9 @@ html[data-lang='pt'] .w:not(:lang(pt)),
 html[data-lang='nl'] .w:not(:lang(nl)),
 html[data-lang='sv'] .w:not(:lang(sv)),
 html[data-lang='fi'] .w:not(:lang(fi)),
+html[data-lang='ar'] .w:not(:lang(ar)),
+html[data-lang='sw'] .w:not(:lang(sw)),
+html[data-lang='id'] .w:not(:lang(id)),
 html[data-lang='ru'] .w:not(:lang(ru)),
 html[data-lang='zh'] .w:not(:lang(zh)),
 html[data-lang='de'] .w:not(:lang(de)) { display: none; }
@@ -84,7 +87,7 @@ ol, ul { padding: 0; list-style: none; }
   gap: clamp(0.9rem, 3vw, 2.2rem);
   padding: 0.7rem var(--edge);
 }
-.brand { display: flex; align-items: center; margin-right: auto; }
+.brand { display: flex; align-items: center; margin-inline-end: auto; }
 .wordmark {
   color: var(--ink);
   font-size: 1.6rem;
@@ -337,7 +340,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .chapter-name { display: block; font-size: 1.3rem; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
 .chapter-meaning, .chapter-count { color: var(--ink-soft); line-height: 1.5; }
 .chapter-meaning { display: block; }
-.chapter-count { text-align: right; }
+.chapter-count { text-align: end; }
 .fan { width: 100%; height: 5.6rem; margin-right: calc(var(--edge) * -1); }
 .fan path { fill: none; stroke: var(--river); stroke-width: 0.6; opacity: 0.6; vector-effect: non-scaling-stroke; }
 .chapter-list a:hover .chapter-name { text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: 0.3em; }
@@ -368,7 +371,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .over h1, .turn strong, .text, .verse-meaning, .hit-meaning, .lead { overflow-wrap: anywhere; }
 .turn strong { display: block; font-size: 1.2rem; font-weight: 650; color: var(--ink); }
 .turn a:hover strong { text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: 0.3em; }
-.turn-next { margin-left: auto; text-align: right; }
+.turn-next { margin-inline-start: auto; text-align: end; }
 
 /* One verse */
 
@@ -409,8 +412,8 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   padding: 0.45rem 1rem 0.2rem;
 }
 .share button:hover { background: var(--river); color: var(--mist); }
-.key { white-space: nowrap; margin-left: 0.9rem; }
-.key i { display: inline-block; width: 4px; height: 4px; border-radius: 2px; background: var(--ink); vertical-align: middle; margin-right: 0.45rem; }
+.key { white-space: nowrap; margin-inline-start: 0.9rem; }
+.key i { display: inline-block; width: 4px; height: 4px; border-radius: 2px; background: var(--ink); vertical-align: middle; margin-inline-end: 0.45rem; }
 .key .key-guru { width: 20px; }
 
 .readings { display: flex; flex-direction: column; gap: 1.1rem; }
@@ -423,7 +426,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .none { color: var(--ink-soft); }
 .roman { margin-top: 0.4rem; color: var(--ink-soft); font: 0.95rem/1.6 var(--verse); }
 .roman span { display: block; }
-.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(sv), :lang(fi), :lang(ru), :lang(zh)) { white-space: pre-line; }
+.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(sv), :lang(fi), :lang(ar), :lang(sw), :lang(id), :lang(ru), :lang(zh)) { white-space: pre-line; }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
 .step { display: flex; gap: 0.6rem; }
@@ -469,9 +472,9 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   .metre button, .share button, .step a { font-size: 0.95rem; padding-inline: 0.8rem; }
   .share { gap: 0.5rem; margin-top: 0.7rem; }
   .step { gap: 0.5rem; }
-  .key { margin-left: 0.5rem; }
+  .key { margin-inline-start: 0.5rem; }
   .verse-num { min-width: 2rem; height: 2rem; line-height: 2.05rem; padding: 0 0.25rem; }
-  .key:first-of-type { margin-left: 0; }
+  .key:first-of-type { margin-inline-start: 0; }
 }
 
 /* room for the flag, three links and the language menu on a phone */
@@ -489,6 +492,14 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Right to left. The cards stay where they are, beside the chariot, and only what is in them turns.
+   Sanskrit still runs from the left. */
+html[data-lang='ar'] :is(.card, .site-header, .site-footer, .page, .scene-pause) { direction: rtl; }
+html[data-lang='ar'] :is(.shloka, .roman, .verse-sanskrit, .hit-sanskrit, .sea-verse blockquote) { direction: ltr; text-align: left; }
+html[data-lang='ar'] .fan { scale: -1 1; margin-inline: 0 calc(var(--edge) * -1); }
+html[data-lang='ar'] .stage { direction: ltr; }
+html[data-lang='ar'] .lang { padding-inline: 0.85rem 1.75rem; background-position: left 0.75rem center; }
 
 /* On a wide window the cards keep to the left and the chariot to the right */
 @media (min-width: 821px) {

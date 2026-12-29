@@ -5,7 +5,7 @@ import T from '../../../components/T.astro';
 import { chapters, verses, base, isSpeaker, type Verse } from '../../../lib/gita';
 import { syllables, metreName } from '../../../lib/metre';
 import { W, chapterNo, verseNo } from '../../../lib/words';
-import { each, num, DEFAULT_LANG } from '../../../lib/languages';
+import { each, join, num, DEFAULT_LANG } from '../../../lib/languages';
 
 export function getStaticPaths() {
   return verses.map((verse, index) => ({
@@ -35,7 +35,7 @@ const metre = metreName(sung.map(l => l.parts));
   <Scene chapter={v.chapter} verse={v.verse}>
   <div class="card verse-card">
     <header class="verse-top">
-      <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T {...each(l => `${chapterNo(l, v.chapter)}, ${chapter.name[l]}`)} /></a></p>
+      <p class="crumb"><a href={`${base}chapter/${v.chapter}`}><T {...each(l => join(l, chapterNo(l, v.chapter), chapter.name[l]))} /></a></p>
       <h1><T {...each(l => verseNo(l, v.id))} /></h1>
     </header>
 
@@ -96,7 +96,7 @@ const metre = metreName(sung.map(l => l.parts));
 
 <script>
   import { onPage } from '../../../scripts/page';
-  import { DEFAULT_LANG } from '../../../lib/languages';
+  import { DEFAULT_LANG, RTL } from '../../../lib/languages';
 
   // The light rests one beat on a short syllable and two on a long one, as in chanting.
   const BEAT = 190;
@@ -153,8 +153,10 @@ const metre = metreName(sung.map(l => l.parts));
 
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const rel = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
-    const link = rel && document.querySelector<HTMLAnchorElement>(`.step a[rel=${rel}]`);
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    // the next page is to the left in Arabic
+    const rel = (e.key === 'ArrowRight') === RTL.has(document.documentElement.dataset.lang!) ? 'prev' : 'next';
+    const link = document.querySelector<HTMLAnchorElement>(`.step a[rel=${rel}]`);
     if (!link) return;
     e.preventDefault(); // or the language menu, if it was used last, would change the language too
     link.click();

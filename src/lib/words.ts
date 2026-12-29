@@ -3,19 +3,19 @@ import { num } from './languages';
 
 /** The words around the verses. */
 export const W = {
-  gita: { ne: 'गीता', hi: 'गीता', gu: 'ગીતા', bn: 'গীতা', ta: 'கீதை', te: 'గీత', ml: 'ഗീത', en: 'Geeta', es: 'Gita', pt: 'Gita', fr: 'Gita', it: 'Gita', de: 'Gita', nl: 'Gita', sv: 'Gita', fi: 'Gita', ru: 'Гита', zh: '薄伽梵歌' },
-  siteName: { ne: 'श्रीमद्भगवद्गीता', hi: 'श्रीमद्भगवद्गीता', gu: 'શ્રીમદ્ ભગવદ્ ગીતા', bn: 'শ্রীমদ্ভগবদ্গীতা', ta: 'ஸ்ரீமத் பகவத் கீதை', te: 'శ్రీమద్భగవద్గీత', ml: 'ശ്രീമദ് ഭഗവദ്ഗീത', en: 'Bhagavad Gita', es: 'Bhagavad Gita', pt: 'Bhagavad Gita', fr: 'Bhagavadgita', it: 'Bhagavadgita', de: 'Bhagavadgita', nl: 'Bhagavad Gita', sv: 'Bhagavad Gita', fi: 'Bhagavad Gita', ru: 'Бхагавад-гита', zh: '薄伽梵歌' },
-  skip: { ne: 'मुख्य सामग्रीमा जानुहोस्', hi: 'मुख्य सामग्री पर जाएँ', gu: 'મુખ્ય વિષય પર જાઓ', bn: 'মূল অংশে যান', ta: 'முக்கிய பகுதிக்குச் செல்க', te: 'ముఖ్య విషయానికి వెళ్ళండి', ml: 'പ്രധാന ഭാഗത്തേക്ക് പോകുക', en: 'Skip to content', es: 'Ir al contenido', pt: 'Ir para o conteúdo', fr: 'Aller au contenu', it: 'Vai al contenuto', de: 'Zum Inhalt springen', nl: 'Naar de inhoud', sv: 'Till innehållet', fi: 'Siirry sisältöön', ru: 'К содержанию', zh: '跳到正文' },
-  menu: { ne: 'मुख्य पानाहरू', hi: 'मुख्य पृष्ठ', gu: 'મુખ્ય પાનાં', bn: 'প্রধান পাতা', ta: 'முக்கியப் பக்கங்கள்', te: 'ముఖ్య పేజీలు', ml: 'പ്രധാന പേജുകൾ', en: 'Main pages', es: 'Páginas principales', pt: 'Páginas principais', fr: 'Pages principales', it: 'Pagine principali', de: 'Hauptseiten', nl: 'Hoofdpagina’s', sv: 'Huvudsidor', fi: 'Pääsivut', ru: 'Главные страницы', zh: '主要页面' },
-  flag: { ne: 'नेपाल, leadtrade.app/doctor', hi: 'नेपाल, leadtrade.app/doctor', gu: 'નેપાળ, leadtrade.app/doctor', bn: 'নেপাল, leadtrade.app/doctor', ta: 'நேபாளம், leadtrade.app/doctor', te: 'నేపాల్, leadtrade.app/doctor', ml: 'നേപ്പാൾ, leadtrade.app/doctor', en: 'Nepal, leadtrade.app/doctor', es: 'Nepal, leadtrade.app/doctor', pt: 'Nepal, leadtrade.app/doctor', fr: 'Népal, leadtrade.app/doctor', it: 'Nepal, leadtrade.app/doctor', de: 'Nepal, leadtrade.app/doctor', nl: 'Nepal, leadtrade.app/doctor', sv: 'Nepal, leadtrade.app/doctor', fi: 'Nepal, leadtrade.app/doctor', ru: 'Непал, leadtrade.app/doctor', zh: '尼泊尔，leadtrade.app/doctor' },
-  language: { ne: 'भाषा', hi: 'भाषा', gu: 'ભાષા', bn: 'ভাষা', ta: 'மொழி', te: 'భాష', ml: 'ഭാഷ', en: 'Language', es: 'Idioma', pt: 'Idioma', fr: 'Langue', it: 'Lingua', de: 'Sprache', nl: 'Taal', sv: 'Språk', fi: 'Kieli', ru: 'Язык', zh: '语言' },
-  search: { ne: 'खोज', hi: 'खोज', gu: 'શોધ', bn: 'খোঁজ', ta: 'தேடல்', te: 'వెతుకు', ml: 'തിരയൽ', en: 'Search', es: 'Buscar', pt: 'Buscar', fr: 'Chercher', it: 'Cerca', de: 'Suche', nl: 'Zoeken', sv: 'Sök', fi: 'Haku', ru: 'Поиск', zh: '搜索' },
-  chapters: { ne: 'अध्याय', hi: 'अध्याय', gu: 'અધ્યાય', bn: 'অধ্যায়', ta: 'அத்தியாயம்', te: 'అధ్యాయాలు', ml: 'അധ്യായം', en: 'Chapters', es: 'Capítulos', pt: 'Capítulos', fr: 'Chapitres', it: 'Capitoli', de: 'Kapitel', nl: 'Hoofdstukken', sv: 'Kapitel', fi: 'Luvut', ru: 'Главы', zh: '章节' },
-  about: { ne: 'परिचय', hi: 'परिचय', gu: 'પરિચય', bn: 'পরিচিতি', ta: 'அறிமுகம்', te: 'పరిచయం', ml: 'പരിചയം', en: 'About', es: 'Info', pt: 'Sobre', fr: 'À propos', it: 'Info', de: 'Info', nl: 'Info', sv: 'Om', fi: 'Tietoa', ru: 'Инфо', zh: '关于' },
-  verses: { ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகங்கள்', te: 'శ్లోకాలు', ml: 'ശ്ലോകങ്ങൾ', en: 'Verses', es: 'Versos', pt: 'Versos', fr: 'Versets', it: 'Versi', de: 'Verse', nl: 'Verzen', sv: 'Verser', fi: 'Säkeet', ru: 'Стихи', zh: '诗节' },
+  gita: { ne: 'गीता', hi: 'गीता', gu: 'ગીતા', bn: 'গীতা', ta: 'கீதை', te: 'గీత', ml: 'ഗീത', en: 'Geeta', es: 'Gita', pt: 'Gita', fr: 'Gita', it: 'Gita', de: 'Gita', nl: 'Gita', sv: 'Gita', fi: 'Gita', id: 'Gita', sw: 'Gita', ru: 'Гита', ar: 'غيتا', zh: '薄伽梵歌' },
+  siteName: { ne: 'श्रीमद्भगवद्गीता', hi: 'श्रीमद्भगवद्गीता', gu: 'શ્રીમદ્ ભગવદ્ ગીતા', bn: 'শ্রীমদ্ভগবদ্গীতা', ta: 'ஸ்ரீமத் பகவத் கீதை', te: 'శ్రీమద్భగవద్గీత', ml: 'ശ്രീമദ് ഭഗവദ്ഗീത', en: 'Bhagavad Gita', es: 'Bhagavad Gita', pt: 'Bhagavad Gita', fr: 'Bhagavadgita', it: 'Bhagavadgita', de: 'Bhagavadgita', nl: 'Bhagavad Gita', sv: 'Bhagavad Gita', fi: 'Bhagavad Gita', id: 'Bhagawadgita', sw: 'Bhagavad Gita', ru: 'Бхагавад-гита', ar: 'بهاغافاد غيتا', zh: '薄伽梵歌' },
+  skip: { ne: 'मुख्य सामग्रीमा जानुहोस्', hi: 'मुख्य सामग्री पर जाएँ', gu: 'મુખ્ય વિષય પર જાઓ', bn: 'মূল অংশে যান', ta: 'முக்கிய பகுதிக்குச் செல்க', te: 'ముఖ్య విషయానికి వెళ్ళండి', ml: 'പ്രധാന ഭാഗത്തേക്ക് പോകുക', en: 'Skip to content', es: 'Ir al contenido', pt: 'Ir para o conteúdo', fr: 'Aller au contenu', it: 'Vai al contenuto', de: 'Zum Inhalt springen', nl: 'Naar de inhoud', sv: 'Till innehållet', fi: 'Siirry sisältöön', id: 'Langsung ke isi', sw: 'Nenda kwenye maudhui', ru: 'К содержанию', ar: 'انتقل إلى المحتوى', zh: '跳到正文' },
+  menu: { ne: 'मुख्य पानाहरू', hi: 'मुख्य पृष्ठ', gu: 'મુખ્ય પાનાં', bn: 'প্রধান পাতা', ta: 'முக்கியப் பக்கங்கள்', te: 'ముఖ్య పేజీలు', ml: 'പ്രധാന പേജുകൾ', en: 'Main pages', es: 'Páginas principales', pt: 'Páginas principais', fr: 'Pages principales', it: 'Pagine principali', de: 'Hauptseiten', nl: 'Hoofdpagina’s', sv: 'Huvudsidor', fi: 'Pääsivut', id: 'Halaman utama', sw: 'Kurasa kuu', ru: 'Главные страницы', ar: 'الصفحات الرئيسية', zh: '主要页面' },
+  flag: { ne: 'नेपाल, leadtrade.app/doctor', hi: 'नेपाल, leadtrade.app/doctor', gu: 'નેપાળ, leadtrade.app/doctor', bn: 'নেপাল, leadtrade.app/doctor', ta: 'நேபாளம், leadtrade.app/doctor', te: 'నేపాల్, leadtrade.app/doctor', ml: 'നേപ്പാൾ, leadtrade.app/doctor', en: 'Nepal, leadtrade.app/doctor', es: 'Nepal, leadtrade.app/doctor', pt: 'Nepal, leadtrade.app/doctor', fr: 'Népal, leadtrade.app/doctor', it: 'Nepal, leadtrade.app/doctor', de: 'Nepal, leadtrade.app/doctor', nl: 'Nepal, leadtrade.app/doctor', sv: 'Nepal, leadtrade.app/doctor', fi: 'Nepal, leadtrade.app/doctor', id: 'Nepal, leadtrade.app/doctor', sw: 'Nepal, leadtrade.app/doctor', ru: 'Непал, leadtrade.app/doctor', ar: 'نيبال، leadtrade.app/doctor', zh: '尼泊尔，leadtrade.app/doctor' },
+  language: { ne: 'भाषा', hi: 'भाषा', gu: 'ભાષા', bn: 'ভাষা', ta: 'மொழி', te: 'భాష', ml: 'ഭാഷ', en: 'Language', es: 'Idioma', pt: 'Idioma', fr: 'Langue', it: 'Lingua', de: 'Sprache', nl: 'Taal', sv: 'Språk', fi: 'Kieli', id: 'Bahasa', sw: 'Lugha', ru: 'Язык', ar: 'اللغة', zh: '语言' },
+  search: { ne: 'खोज', hi: 'खोज', gu: 'શોધ', bn: 'খোঁজ', ta: 'தேடல்', te: 'వెతుకు', ml: 'തിരയൽ', en: 'Search', es: 'Buscar', pt: 'Buscar', fr: 'Chercher', it: 'Cerca', de: 'Suche', nl: 'Zoeken', sv: 'Sök', fi: 'Haku', id: 'Cari', sw: 'Tafuta', ru: 'Поиск', ar: 'بحث', zh: '搜索' },
+  chapters: { ne: 'अध्याय', hi: 'अध्याय', gu: 'અધ્યાય', bn: 'অধ্যায়', ta: 'அத்தியாயம்', te: 'అధ్యాయాలు', ml: 'അധ്യായം', en: 'Chapters', es: 'Capítulos', pt: 'Capítulos', fr: 'Chapitres', it: 'Capitoli', de: 'Kapitel', nl: 'Hoofdstukken', sv: 'Kapitel', fi: 'Luvut', id: 'Bab', sw: 'Sura', ru: 'Главы', ar: 'الفصول', zh: '章节' },
+  about: { ne: 'परिचय', hi: 'परिचय', gu: 'પરિચય', bn: 'পরিচিতি', ta: 'அறிமுகம்', te: 'పరిచయం', ml: 'പരിചയം', en: 'About', es: 'Info', pt: 'Sobre', fr: 'À propos', it: 'Info', de: 'Info', nl: 'Info', sv: 'Om', fi: 'Tietoa', id: 'Tentang', sw: 'Kuhusu', ru: 'Инфо', ar: 'عن الموقع', zh: '关于' },
+  verses: { ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகங்கள்', te: 'శ్లోకాలు', ml: 'ശ്ലോകങ്ങൾ', en: 'Verses', es: 'Versos', pt: 'Versos', fr: 'Versets', it: 'Versi', de: 'Verse', nl: 'Verzen', sv: 'Verser', fi: 'Säkeet', id: 'Sloka', sw: 'Beti', ru: 'Стихи', ar: 'الأبيات', zh: '诗节' },
 
-  homeTitle: { ne: 'गीतामा खोज्नुहोस्', hi: 'गीता में खोजें', gu: 'ગીતામાં શોધો', bn: 'গীতায় খুঁজুন', ta: 'கீதையில் தேடுங்கள்', te: 'గీతలో వెతకండి', ml: 'ഗീതയിൽ തിരയുക', en: 'Search the Gita', es: 'Buscar en la Gita', pt: 'Buscar na Gita', fr: 'Chercher dans la Gita', it: 'Cerca nella Gita', de: 'In der Gita suchen', nl: 'Zoeken in de Gita', sv: 'Sök i Gita', fi: 'Hae Gitasta', ru: 'Поиск по Гите', zh: '在薄伽梵歌中搜索' },
-  ask: { ne: 'गीतालाई सोध्नुहोस्', hi: 'गीता से पूछिए', gu: 'ગીતાને પૂછો', bn: 'গীতাকে জিজ্ঞাসা করুন', ta: 'கீதையைக் கேளுங்கள்', te: 'గీతను అడగండి', ml: 'ഗീതയോട് ചോദിക്കൂ', en: 'Ask the Gita', es: 'Pregunta a la Gita', pt: 'Pergunte à Gita', fr: 'Interrogez la Gita', it: 'Chiedi alla Gita', de: 'Frag die Gita', nl: 'Vraag het de Gita', sv: 'Fråga Gita', fi: 'Kysy Gitalta', ru: 'Спросите Гиту', zh: '问问薄伽梵歌' },
+  homeTitle: { ne: 'गीतामा खोज्नुहोस्', hi: 'गीता में खोजें', gu: 'ગીતામાં શોધો', bn: 'গীতায় খুঁজুন', ta: 'கீதையில் தேடுங்கள்', te: 'గీతలో వెతకండి', ml: 'ഗീതയിൽ തിരയുക', en: 'Search the Gita', es: 'Buscar en la Gita', pt: 'Buscar na Gita', fr: 'Chercher dans la Gita', it: 'Cerca nella Gita', de: 'In der Gita suchen', nl: 'Zoeken in de Gita', sv: 'Sök i Gita', fi: 'Hae Gitasta', id: 'Cari dalam Gita', sw: 'Tafuta katika Gita', ru: 'Поиск по Гите', ar: 'ابحث في الغيتا', zh: '在薄伽梵歌中搜索' },
+  ask: { ne: 'गीतालाई सोध्नुहोस्', hi: 'गीता से पूछिए', gu: 'ગીતાને પૂછો', bn: 'গীতাকে জিজ্ঞাসা করুন', ta: 'கீதையைக் கேளுங்கள்', te: 'గీతను అడగండి', ml: 'ഗീതയോട് ചോദിക്കൂ', en: 'Ask the Gita', es: 'Pregunta a la Gita', pt: 'Pergunte à Gita', fr: 'Interrogez la Gita', it: 'Chiedi alla Gita', de: 'Frag die Gita', nl: 'Vraag het de Gita', sv: 'Fråga Gita', fi: 'Kysy Gitalta', id: 'Tanyakan kepada Gita', sw: 'Iulize Gita', ru: 'Спросите Гиту', ar: 'اسأل الغيتا', zh: '问问薄伽梵歌' },
   askLead: {
     ne: 'अर्थ सम्झनुहुन्छ तर श्लोक बिर्सनुभयो? जे सम्झनुहुन्छ त्यही लेख्नुहोस्।',
     hi: 'अर्थ याद है पर श्लोक भूल गए? जो याद है वही लिखिए।',
@@ -33,10 +33,13 @@ export const W = {
     nl: 'Weet je de betekenis nog, maar niet het vers? Schrijf op wat je nog weet.',
     sv: 'Minns du innebörden men inte versen? Skriv det du minns.',
     fi: 'Muistatko ajatuksen, mutta et säettä? Kirjoita, mitä muistat.',
+    id: 'Ingat maknanya tetapi lupa slokanya? Tulislah apa yang Anda ingat.',
+    sw: 'Unakumbuka maana lakini umesahau ubeti? Andika unachokumbuka.',
     ru: 'Помните смысл, но забыли стих? Напишите то, что помните.',
+    ar: 'تذكر المعنى ونسيت البيت؟ اكتب ما تذكره.',
     zh: '记得意思，却忘了是哪一节？写下你记得的就好。',
   },
-  morning: { ne: 'कुरुक्षेत्रको त्यो बिहान', hi: 'कुरुक्षेत्र की वह सुबह', gu: 'કુરુક્ષેત્રની એ સવાર', bn: 'কুরুক্ষেত্রের সেই সকাল', ta: 'குருக்ஷேத்திரத்தில் அந்தக் காலை', te: 'కురుక్షేత్రంలో ఆ ఉదయం', ml: 'കുരുക്ഷേത്രത്തിലെ ആ പ്രഭാതം', en: 'That morning at Kurukshetra', es: 'Aquella mañana en Kurukshetra', pt: 'Aquela manhã em Kurukshetra', fr: 'Ce matin-là à Kurukshetra', it: 'Quel mattino a Kurukshetra', de: 'Jener Morgen in Kurukshetra', nl: 'Die ochtend in Kurukshetra', sv: 'Den morgonen i Kurukshetra', fi: 'Se aamu Kurukshetrassa', ru: 'То утро на Курукшетре', zh: '俱卢之野的那个清晨' },
+  morning: { ne: 'कुरुक्षेत्रको त्यो बिहान', hi: 'कुरुक्षेत्र की वह सुबह', gu: 'કુરુક્ષેત્રની એ સવાર', bn: 'কুরুক্ষেত্রের সেই সকাল', ta: 'குருக்ஷேத்திரத்தில் அந்தக் காலை', te: 'కురుక్షేత్రంలో ఆ ఉదయం', ml: 'കുരുക്ഷേത്രത്തിലെ ആ പ്രഭാതം', en: 'That morning at Kurukshetra', es: 'Aquella mañana en Kurukshetra', pt: 'Aquela manhã em Kurukshetra', fr: 'Ce matin-là à Kurukshetra', it: 'Quel mattino a Kurukshetra', de: 'Jener Morgen in Kurukshetra', nl: 'Die ochtend in Kurukshetra', sv: 'Den morgonen i Kurukshetra', fi: 'Se aamu Kurukshetrassa', id: 'Pagi itu di Kurukshetra', sw: 'Asubuhi ile huko Kurukshetra', ru: 'То утро на Курукшетре', ar: 'ذلك الصباح في كوروكشيترا', zh: '俱卢之野的那个清晨' },
   sea: {
     ne: 'चारैतिरबाट नदीहरू पस्छन्, तैपनि समुद्र अचल रहन्छ। यी अठार नदी गीताका अठार अध्याय हुन्, र तिनका ७०१ धारा यसका श्लोक।',
     hi: 'चारों ओर से नदियाँ आकर मिलती हैं, फिर भी समुद्र अचल रहता है। ये अठारह नदियाँ गीता के अठारह अध्याय हैं, और इनकी ७०१ धाराएँ उसके श्लोक।',
@@ -54,23 +57,26 @@ export const W = {
     nl: 'Van alle kanten stromen rivieren binnen, en toch blijft de zee onbewogen. De achttien rivieren zijn de hoofdstukken van de Gita, en hun 701 draden zijn de verzen.',
     sv: 'Floder strömmar in från alla håll, och ändå ligger havet stilla. De arton floderna är Gitas kapitel, och deras 701 trådar är verserna.',
     fi: 'Jokia virtaa joka suunnasta, ja silti meri pysyy liikkumatta. Kahdeksantoista jokea ovat Gitan luvut, ja niiden 701 säiettä ovat säkeet.',
+    id: 'Sungai mengalir masuk dari segala arah, namun laut tetap tenang. Delapan belas sungai itu adalah bab-bab Gita, dan 701 helainya adalah sloka-slokanya.',
+    sw: 'Mito humiminika kutoka kila upande, na bado bahari hubaki imetulia. Mito kumi na minane ni sura za Gita, na nyuzi zake 701 ni beti zake.',
     ru: 'Реки текут со всех сторон, а море остаётся неподвижным. Восемнадцать рек – это главы Гиты, а их 701 струя – её стихи.',
+    ar: 'تصب الأنهار من كل جانب، ومع ذلك يبقى البحر ساكنًا. الأنهار الثمانية عشر هي فصول الغيتا، وخيوطها السبعمئة والواحد هي أبياتها.',
     zh: '江河从四面八方流入，大海却依然不动。这十八条河是薄伽梵歌的十八章，它们的701条细流就是其中的诗节。',
   },
-  readRivers: { ne: 'श्लोक २.७० पढ्नुहोस्', hi: 'श्लोक २.७० पढ़ें', gu: 'શ્લોક 2.70 વાંચો', bn: 'শ্লোক ২.৭০ পড়ুন', ta: 'சுலோகம் 2.70 படியுங்கள்', te: 'శ్లోకం 2.70 చదవండి', ml: 'ശ്ലോകം 2.70 വായിക്കുക', en: 'Read verse 2.70', es: 'Leer el verso 2.70', pt: 'Ler o verso 2.70', fr: 'Lire le verset 2.70', it: 'Leggi il verso 2.70', de: 'Vers 2.70 lesen', nl: 'Lees vers 2.70', sv: 'Läs vers 2.70', fi: 'Lue säe 2.70', ru: 'Читать стих 2.70', zh: '阅读第2.70节' },
-  anyVerse: { ne: 'कुनै एक श्लोक', hi: 'कोई एक श्लोक', gu: 'કોઈ એક શ્લોક', bn: 'যেকোনো একটি শ্লোক', ta: 'ஏதேனும் ஒரு சுலோகம்', te: 'ఏదో ఒక శ్లోకం', ml: 'ഏതെങ്കിലും ഒരു ശ്ലോകം', en: 'Any verse', es: 'Un verso al azar', pt: 'Um verso ao acaso', fr: 'Un verset au hasard', it: 'Un verso a caso', de: 'Irgendein Vers', nl: 'Een willekeurig vers', sv: 'En vers på måfå', fi: 'Satunnainen säe', ru: 'Любой стих', zh: '随便读一节' },
+  readRivers: { ne: 'श्लोक २.७० पढ्नुहोस्', hi: 'श्लोक २.७० पढ़ें', gu: 'શ્લોક 2.70 વાંચો', bn: 'শ্লোক ২.৭০ পড়ুন', ta: 'சுலோகம் 2.70 படியுங்கள்', te: 'శ్లోకం 2.70 చదవండి', ml: 'ശ്ലോകം 2.70 വായിക്കുക', en: 'Read verse 2.70', es: 'Leer el verso 2.70', pt: 'Ler o verso 2.70', fr: 'Lire le verset 2.70', it: 'Leggi il verso 2.70', de: 'Vers 2.70 lesen', nl: 'Lees vers 2.70', sv: 'Läs vers 2.70', fi: 'Lue säe 2.70', id: 'Baca sloka 2.70', sw: 'Soma ubeti 2.70', ru: 'Читать стих 2.70', ar: 'اقرأ البيت 2.70', zh: '阅读第2.70节' },
+  anyVerse: { ne: 'कुनै एक श्लोक', hi: 'कोई एक श्लोक', gu: 'કોઈ એક શ્લોક', bn: 'যেকোনো একটি শ্লোক', ta: 'ஏதேனும் ஒரு சுலோகம்', te: 'ఏదో ఒక శ్లోకం', ml: 'ഏതെങ്കിലും ഒരു ശ്ലോകം', en: 'Any verse', es: 'Un verso al azar', pt: 'Um verso ao acaso', fr: 'Un verset au hasard', it: 'Un verso a caso', de: 'Irgendein Vers', nl: 'Een willekeurig vers', sv: 'En vers på måfå', fi: 'Satunnainen säe', id: 'Sloka mana saja', sw: 'Ubeti wowote', ru: 'Любой стих', ar: 'أي بيت', zh: '随便读一节' },
 
-  eighteen: { ne: 'अठार अध्याय', hi: 'अठारह अध्याय', gu: 'અઢાર અધ્યાય', bn: 'আঠারোটি অধ্যায়', ta: 'பதினெட்டு அத்தியாயங்கள்', te: 'పద్దెనిమిది అధ్యాయాలు', ml: 'പതിനെട്ട് അധ്യായങ്ങൾ', en: 'Eighteen chapters', es: 'Dieciocho capítulos', pt: 'Dezoito capítulos', fr: 'Dix-huit chapitres', it: 'Diciotto capitoli', de: 'Achtzehn Kapitel', nl: 'Achttien hoofdstukken', sv: 'Arton kapitel', fi: 'Kahdeksantoista lukua', ru: 'Восемнадцать глав', zh: '十八章' },
-  everyStrand: { ne: 'हरेक धारा एउटा श्लोक हो।', hi: 'हर धारा एक श्लोक है।', gu: 'દરેક ધારા એક શ્લોક છે.', bn: 'প্রতিটি ধারা একটি শ্লোক।', ta: 'ஒவ்வொரு இழையும் ஒரு சுலோகம்.', te: 'ప్రతి పాయ ఒక శ్లోకం.', ml: 'ഓരോ ഇഴയും ഒരു ശ്ലോകമാണ്.', en: 'Every strand is one verse.', es: 'Cada hilo es un verso.', pt: 'Cada fio é um verso.', fr: 'Chaque filet est un verset.', it: 'Ogni filo è un verso.', de: 'Jeder Strang ist ein Vers.', nl: 'Elke draad is een vers.', sv: 'Varje tråd är en vers.', fi: 'Jokainen säie on yksi säe.', ru: 'Каждая струя – это стих.', zh: '每一条细流都是一节诗。' },
-  previousChapter: { ne: 'अघिल्लो अध्याय', hi: 'पिछला अध्याय', gu: 'પાછલો અધ્યાય', bn: 'আগের অধ্যায়', ta: 'முந்தைய அத்தியாயம்', te: 'మునుపటి అధ్యాయం', ml: 'മുൻ അധ്യായം', en: 'Previous chapter', es: 'Capítulo anterior', pt: 'Capítulo anterior', fr: 'Chapitre précédent', it: 'Capitolo precedente', de: 'Voriges Kapitel', nl: 'Vorig hoofdstuk', sv: 'Föregående kapitel', fi: 'Edellinen luku', ru: 'Предыдущая глава', zh: '上一章' },
-  nextChapter: { ne: 'अर्को अध्याय', hi: 'अगला अध्याय', gu: 'આગલો અધ્યાય', bn: 'পরের অধ্যায়', ta: 'அடுத்த அத்தியாயம்', te: 'తదుపరి అధ్యాయం', ml: 'അടുത്ത അധ്യായം', en: 'Next chapter', es: 'Capítulo siguiente', pt: 'Próximo capítulo', fr: 'Chapitre suivant', it: 'Capitolo successivo', de: 'Nächstes Kapitel', nl: 'Volgend hoofdstuk', sv: 'Nästa kapitel', fi: 'Seuraava luku', ru: 'Следующая глава', zh: '下一章' },
+  eighteen: { ne: 'अठार अध्याय', hi: 'अठारह अध्याय', gu: 'અઢાર અધ્યાય', bn: 'আঠারোটি অধ্যায়', ta: 'பதினெட்டு அத்தியாயங்கள்', te: 'పద్దెనిమిది అధ్యాయాలు', ml: 'പതിനെട്ട് അധ്യായങ്ങൾ', en: 'Eighteen chapters', es: 'Dieciocho capítulos', pt: 'Dezoito capítulos', fr: 'Dix-huit chapitres', it: 'Diciotto capitoli', de: 'Achtzehn Kapitel', nl: 'Achttien hoofdstukken', sv: 'Arton kapitel', fi: 'Kahdeksantoista lukua', id: 'Delapan belas bab', sw: 'Sura kumi na nane', ru: 'Восемнадцать глав', ar: 'ثمانية عشر فصلًا', zh: '十八章' },
+  everyStrand: { ne: 'हरेक धारा एउटा श्लोक हो।', hi: 'हर धारा एक श्लोक है।', gu: 'દરેક ધારા એક શ્લોક છે.', bn: 'প্রতিটি ধারা একটি শ্লোক।', ta: 'ஒவ்வொரு இழையும் ஒரு சுலோகம்.', te: 'ప్రతి పాయ ఒక శ్లోకం.', ml: 'ഓരോ ഇഴയും ഒരു ശ്ലോകമാണ്.', en: 'Every strand is one verse.', es: 'Cada hilo es un verso.', pt: 'Cada fio é um verso.', fr: 'Chaque filet est un verset.', it: 'Ogni filo è un verso.', de: 'Jeder Strang ist ein Vers.', nl: 'Elke draad is een vers.', sv: 'Varje tråd är en vers.', fi: 'Jokainen säie on yksi säe.', id: 'Setiap helai adalah satu sloka.', sw: 'Kila uzi ni ubeti mmoja.', ru: 'Каждая струя – это стих.', ar: 'كل خيط هو بيت واحد.', zh: '每一条细流都是一节诗。' },
+  previousChapter: { ne: 'अघिल्लो अध्याय', hi: 'पिछला अध्याय', gu: 'પાછલો અધ્યાય', bn: 'আগের অধ্যায়', ta: 'முந்தைய அத்தியாயம்', te: 'మునుపటి అధ్యాయం', ml: 'മുൻ അധ്യായം', en: 'Previous chapter', es: 'Capítulo anterior', pt: 'Capítulo anterior', fr: 'Chapitre précédent', it: 'Capitolo precedente', de: 'Voriges Kapitel', nl: 'Vorig hoofdstuk', sv: 'Föregående kapitel', fi: 'Edellinen luku', id: 'Bab sebelumnya', sw: 'Sura iliyotangulia', ru: 'Предыдущая глава', ar: 'الفصل السابق', zh: '上一章' },
+  nextChapter: { ne: 'अर्को अध्याय', hi: 'अगला अध्याय', gu: 'આગલો અધ્યાય', bn: 'পরের অধ্যায়', ta: 'அடுத்த அத்தியாயம்', te: 'తదుపరి అధ్యాయం', ml: 'അടുത്ത അധ്യായം', en: 'Next chapter', es: 'Capítulo siguiente', pt: 'Próximo capítulo', fr: 'Chapitre suivant', it: 'Capitolo successivo', de: 'Nächstes Kapitel', nl: 'Volgend hoofdstuk', sv: 'Nästa kapitel', fi: 'Seuraava luku', id: 'Bab berikutnya', sw: 'Sura inayofuata', ru: 'Следующая глава', ar: 'الفصل التالي', zh: '下一章' },
 
-  previous: { ne: 'अघिल्लो', hi: 'पिछला', gu: 'પાછલો', bn: 'আগের', ta: 'முந்தையது', te: 'మునుపటి', ml: 'മുമ്പത്തേത്', en: 'Previous', es: 'Anterior', pt: 'Anterior', fr: 'Précédent', it: 'Precedente', de: 'Zurück', nl: 'Vorige', sv: 'Föregående', fi: 'Edellinen', ru: 'Назад', zh: '上一节' },
-  next: { ne: 'अर्को', hi: 'अगला', gu: 'આગલો', bn: 'পরের', ta: 'அடுத்தது', te: 'తదుపరి', ml: 'അടുത്തത്', en: 'Next', es: 'Siguiente', pt: 'Próximo', fr: 'Suivant', it: 'Avanti', de: 'Weiter', nl: 'Volgende', sv: 'Nästa', fi: 'Seuraava', ru: 'Далее', zh: '下一节' },
-  nextVerse: { ne: 'अर्को श्लोक', hi: 'अगला श्लोक', gu: 'આગલો શ્લોક', bn: 'পরের শ্লোক', ta: 'அடுத்த சுலோகம்', te: 'తదుపరి శ్లోకం', ml: 'അടുത്ത ശ്ലോകം', en: 'Next verse', es: 'Verso siguiente', pt: 'Próximo verso', fr: 'Verset suivant', it: 'Verso successivo', de: 'Nächster Vers', nl: 'Volgend vers', sv: 'Nästa vers', fi: 'Seuraava säe', ru: 'Следующий стих', zh: '下一节' },
-  rhythm: { ne: 'लय हेर्नुहोस्', hi: 'लय देखें', gu: 'લય જુઓ', bn: 'ছন্দ দেখুন', ta: 'சந்தம் காண்க', te: 'లయ చూడండి', ml: 'താളം കാണുക', en: 'Show the rhythm', es: 'Ver el ritmo', pt: 'Ver o ritmo', fr: 'Voir le rythme', it: 'Mostra il ritmo', de: 'Rhythmus zeigen', nl: 'Toon het ritme', sv: 'Visa rytmen', fi: 'Näytä rytmi', ru: 'Показать ритм', zh: '显示节奏' },
-  short: { ne: 'छोटो', hi: 'लघु', gu: 'લઘુ', bn: 'লঘু', ta: 'குறில்', te: 'లఘువు', ml: 'ലഘു', en: 'short', es: 'breve', pt: 'breve', fr: 'brève', it: 'breve', de: 'kurz', nl: 'kort', sv: 'kort', fi: 'lyhyt', ru: 'краткий', zh: '短' },
-  long: { ne: 'लामो', hi: 'गुरु', gu: 'ગુરુ', bn: 'গুরু', ta: 'நெடில்', te: 'గురువు', ml: 'ഗുരു', en: 'long', es: 'larga', pt: 'longa', fr: 'longue', it: 'lunga', de: 'lang', nl: 'lang', sv: 'lång', fi: 'pitkä', ru: 'долгий', zh: '长' },
+  previous: { ne: 'अघिल्लो', hi: 'पिछला', gu: 'પાછલો', bn: 'আগের', ta: 'முந்தையது', te: 'మునుపటి', ml: 'മുമ്പത്തേത്', en: 'Previous', es: 'Anterior', pt: 'Anterior', fr: 'Précédent', it: 'Precedente', de: 'Zurück', nl: 'Vorige', sv: 'Föregående', fi: 'Edellinen', id: 'Sebelumnya', sw: 'Nyuma', ru: 'Назад', ar: 'السابق', zh: '上一节' },
+  next: { ne: 'अर्को', hi: 'अगला', gu: 'આગલો', bn: 'পরের', ta: 'அடுத்தது', te: 'తదుపరి', ml: 'അടുത്തത്', en: 'Next', es: 'Siguiente', pt: 'Próximo', fr: 'Suivant', it: 'Avanti', de: 'Weiter', nl: 'Volgende', sv: 'Nästa', fi: 'Seuraava', id: 'Berikutnya', sw: 'Mbele', ru: 'Далее', ar: 'التالي', zh: '下一节' },
+  nextVerse: { ne: 'अर्को श्लोक', hi: 'अगला श्लोक', gu: 'આગલો શ્લોક', bn: 'পরের শ্লোক', ta: 'அடுத்த சுலோகம்', te: 'తదుపరి శ్లోకం', ml: 'അടുത്ത ശ്ലോകം', en: 'Next verse', es: 'Verso siguiente', pt: 'Próximo verso', fr: 'Verset suivant', it: 'Verso successivo', de: 'Nächster Vers', nl: 'Volgend vers', sv: 'Nästa vers', fi: 'Seuraava säe', id: 'Sloka berikutnya', sw: 'Ubeti unaofuata', ru: 'Следующий стих', ar: 'البيت التالي', zh: '下一节' },
+  rhythm: { ne: 'लय हेर्नुहोस्', hi: 'लय देखें', gu: 'લય જુઓ', bn: 'ছন্দ দেখুন', ta: 'சந்தம் காண்க', te: 'లయ చూడండి', ml: 'താളം കാണുക', en: 'Show the rhythm', es: 'Ver el ritmo', pt: 'Ver o ritmo', fr: 'Voir le rythme', it: 'Mostra il ritmo', de: 'Rhythmus zeigen', nl: 'Toon het ritme', sv: 'Visa rytmen', fi: 'Näytä rytmi', id: 'Tampilkan irama', sw: 'Ona mdundo', ru: 'Показать ритм', ar: 'أظهر الإيقاع', zh: '显示节奏' },
+  short: { ne: 'छोटो', hi: 'लघु', gu: 'લઘુ', bn: 'লঘু', ta: 'குறில்', te: 'లఘువు', ml: 'ലഘു', en: 'short', es: 'breve', pt: 'breve', fr: 'brève', it: 'breve', de: 'kurz', nl: 'kort', sv: 'kort', fi: 'lyhyt', id: 'pendek', sw: 'fupi', ru: 'краткий', ar: 'قصير', zh: '短' },
+  long: { ne: 'लामो', hi: 'गुरु', gu: 'ગુરુ', bn: 'গুরু', ta: 'நெடில்', te: 'గురువు', ml: 'ഗുരു', en: 'long', es: 'larga', pt: 'longa', fr: 'longue', it: 'lunga', de: 'lang', nl: 'lang', sv: 'lång', fi: 'pitkä', id: 'panjang', sw: 'ndefu', ru: 'долгий', ar: 'طويل', zh: '长' },
   anushtubh: {
     ne: 'अनुष्टुप् छन्द, चार पाउमा आठ-आठ अक्षर।',
     hi: 'अनुष्टुप् छन्द, चार चरणों में आठ-आठ अक्षर।',
@@ -88,7 +94,10 @@ export const W = {
     nl: 'Versmaat anushtubh, vier delen van acht lettergrepen.',
     sv: 'Versmåttet anushtubh, fyra delar med åtta stavelser.',
     fi: 'Runomitta anushtubh, neljä osaa, joissa kussakin kahdeksan tavua.',
+    id: 'Irama anustubh, empat bagian dengan delapan suku kata.',
+    sw: 'Mizani ya anushtubh, robo nne zenye silabi nane kila moja.',
     ru: 'Размер ануштубх, четыре четверти по восемь слогов.',
+    ar: 'وزن أنوشتوبه، أربعة أرباع في كل منها ثمانية مقاطع.',
     zh: '阿努湿图朴诗律，四句，每句八个音节。',
   },
   trishtubh: {
@@ -108,18 +117,21 @@ export const W = {
     nl: 'Versmaat trishtubh, vier delen van elf lettergrepen.',
     sv: 'Versmåttet trishtubh, fyra delar med elva stavelser.',
     fi: 'Runomitta trishtubh, neljä osaa, joissa kussakin yksitoista tavua.',
+    id: 'Irama tristubh, empat bagian dengan sebelas suku kata.',
+    sw: 'Mizani ya trishtubh, robo nne zenye silabi kumi na moja kila moja.',
     ru: 'Размер триштубх, четыре четверти по одиннадцать слогов.',
+    ar: 'وزن تريشتوبه، أربعة أرباع في كل منها أحد عشر مقطعًا.',
     zh: '特丽湿图朴诗律，四句，每句十一个音节。',
   },
-  share: { ne: 'श्लोक पठाउनुहोस्', hi: 'श्लोक भेजें', gu: 'શ્લોક મોકલો', bn: 'শ্লোকটি পাঠান', ta: 'சுலோகத்தை அனுப்பு', te: 'శ్లోకాన్ని పంపండి', ml: 'ശ്ലോകം അയയ്ക്കുക', en: 'Share this verse', es: 'Compartir', pt: 'Compartilhar', fr: 'Partager', it: 'Condividi', de: 'Vers teilen', nl: 'Delen', sv: 'Dela', fi: 'Jaa', ru: 'Поделиться', zh: '分享' },
-  copied: { ne: 'लिङ्क कपी भयो', hi: 'लिंक कॉपी हो गया', gu: 'લિંક કૉપિ થઈ', bn: 'লিংক কপি হয়েছে', ta: 'இணைப்பு நகலானது', te: 'లింక్ కాపీ అయింది', ml: 'ലിങ്ക് പകർത്തി', en: 'Link copied', es: 'Enlace copiado', pt: 'Link copiado', fr: 'Lien copié', it: 'Link copiato', de: 'Link kopiert', nl: 'Link gekopieerd', sv: 'Länken är kopierad', fi: 'Linkki kopioitu', ru: 'Ссылка скопирована', zh: '链接已复制' },
-  meaning: { ne: 'सरल अर्थ', hi: 'अर्थ', gu: 'અર્થ', bn: 'অর্থ', ta: 'பொருள்', te: 'భావం', ml: 'അർത്ഥം', en: 'Meaning', es: 'Traducción', pt: 'Tradução', fr: 'Traduction', it: 'Traduzione', de: 'Übersetzung', nl: 'Vertaling', sv: 'Översättning', fi: 'Suomennos', ru: 'Перевод', zh: '译文' },
-  roman: { ne: 'रोमन लिपि', hi: 'रोमन लिपि', gu: 'રોમન લિપિ', bn: 'রোমান লিপি', ta: 'ரோமன் எழுத்தில்', te: 'రోమన్ లిపిలో', ml: 'റോമൻ ലിപിയിൽ', en: 'How to say it', es: 'Pronunciación', pt: 'Pronúncia', fr: 'Prononciation', it: 'Pronuncia', de: 'Aussprache', nl: 'Uitspraak', sv: 'Uttal', fi: 'Ääntäminen', ru: 'Произношение', zh: '读音' },
-  poem: { ne: 'नेपाली कविता', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', ru: '', zh: '' },
-  noPoem: { ne: 'छापिएको पुस्तकमा यस श्लोकको कविता छैन।', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', ru: '', zh: '' },
-  poemBy: { ne: 'सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी, २०६५', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', ru: '', zh: '' },
-  pause: { ne: 'रोक्नुहोस्', hi: 'रोकें', gu: 'રોકો', bn: 'থামান', ta: 'நிறுத்து', te: 'ఆపండి', ml: 'നിർത്തുക', en: 'Pause', es: 'Pausa', pt: 'Pausar', fr: 'Pause', it: 'Pausa', de: 'Anhalten', nl: 'Pauze', sv: 'Pausa', fi: 'Tauko', ru: 'Пауза', zh: '暂停' },
-  play: { ne: 'चलाउनुहोस्', hi: 'चलाएँ', gu: 'ચલાવો', bn: 'চালান', ta: 'இயக்கு', te: 'నడపండి', ml: 'തുടരുക', en: 'Play', es: 'Reanudar', pt: 'Retomar', fr: 'Lecture', it: 'Riprendi', de: 'Abspielen', nl: 'Afspelen', sv: 'Spela', fi: 'Jatka', ru: 'Продолжить', zh: '继续' },
+  share: { ne: 'श्लोक पठाउनुहोस्', hi: 'श्लोक भेजें', gu: 'શ્લોક મોકલો', bn: 'শ্লোকটি পাঠান', ta: 'சுலோகத்தை அனுப்பு', te: 'శ్లోకాన్ని పంపండి', ml: 'ശ്ലോകം അയയ്ക്കുക', en: 'Share this verse', es: 'Compartir', pt: 'Compartilhar', fr: 'Partager', it: 'Condividi', de: 'Vers teilen', nl: 'Delen', sv: 'Dela', fi: 'Jaa', id: 'Bagikan', sw: 'Tuma', ru: 'Поделиться', ar: 'شارك البيت', zh: '分享' },
+  copied: { ne: 'लिङ्क कपी भयो', hi: 'लिंक कॉपी हो गया', gu: 'લિંક કૉપિ થઈ', bn: 'লিংক কপি হয়েছে', ta: 'இணைப்பு நகலானது', te: 'లింక్ కాపీ అయింది', ml: 'ലിങ്ക് പകർത്തി', en: 'Link copied', es: 'Enlace copiado', pt: 'Link copiado', fr: 'Lien copié', it: 'Link copiato', de: 'Link kopiert', nl: 'Link gekopieerd', sv: 'Länken är kopierad', fi: 'Linkki kopioitu', id: 'Tautan disalin', sw: 'Kiungo kimenakiliwa', ru: 'Ссылка скопирована', ar: 'نُسخ الرابط', zh: '链接已复制' },
+  meaning: { ne: 'सरल अर्थ', hi: 'अर्थ', gu: 'અર્થ', bn: 'অর্থ', ta: 'பொருள்', te: 'భావం', ml: 'അർത്ഥം', en: 'Meaning', es: 'Traducción', pt: 'Tradução', fr: 'Traduction', it: 'Traduzione', de: 'Übersetzung', nl: 'Vertaling', sv: 'Översättning', fi: 'Suomennos', id: 'Makna', sw: 'Maana', ru: 'Перевод', ar: 'المعنى', zh: '译文' },
+  roman: { ne: 'रोमन लिपि', hi: 'रोमन लिपि', gu: 'રોમન લિપિ', bn: 'রোমান লিপি', ta: 'ரோமன் எழுத்தில்', te: 'రోమన్ లిపిలో', ml: 'റോമൻ ലിപിയിൽ', en: 'How to say it', es: 'Pronunciación', pt: 'Pronúncia', fr: 'Prononciation', it: 'Pronuncia', de: 'Aussprache', nl: 'Uitspraak', sv: 'Uttal', fi: 'Ääntäminen', id: 'Cara membaca', sw: 'Matamshi', ru: 'Произношение', ar: 'طريقة النطق', zh: '读音' },
+  poem: { ne: 'नेपाली कविता', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', id: '', sw: '', ru: '', ar: '', zh: '' },
+  noPoem: { ne: 'छापिएको पुस्तकमा यस श्लोकको कविता छैन।', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', id: '', sw: '', ru: '', ar: '', zh: '' },
+  poemBy: { ne: 'सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी, २०६५', hi: '', gu: '', bn: '', ta: '', te: '', ml: '', en: '', es: '', pt: '', fr: '', it: '', de: '', nl: '', sv: '', fi: '', id: '', sw: '', ru: '', ar: '', zh: '' },
+  pause: { ne: 'रोक्नुहोस्', hi: 'रोकें', gu: 'રોકો', bn: 'থামান', ta: 'நிறுத்து', te: 'ఆపండి', ml: 'നിർത്തുക', en: 'Pause', es: 'Pausa', pt: 'Pausar', fr: 'Pause', it: 'Pausa', de: 'Anhalten', nl: 'Pauze', sv: 'Pausa', fi: 'Tauko', id: 'Jeda', sw: 'Simamisha', ru: 'Пауза', ar: 'إيقاف', zh: '暂停' },
+  play: { ne: 'चलाउनुहोस्', hi: 'चलाएँ', gu: 'ચલાવો', bn: 'চালান', ta: 'இயக்கு', te: 'నడపండి', ml: 'തുടരുക', en: 'Play', es: 'Reanudar', pt: 'Retomar', fr: 'Lecture', it: 'Riprendi', de: 'Abspielen', nl: 'Afspelen', sv: 'Spela', fi: 'Jatka', id: 'Lanjut', sw: 'Endelea', ru: 'Продолжить', ar: 'تشغيل', zh: '继续' },
 
   /** who made the translation, below each verse and in the footer */
   by: {
@@ -139,7 +151,10 @@ export const W = {
     nl: 'Vertaling: Philippe L. De Coster',
     sv: 'Översättning: Nino Runeberg (1910)',
     fi: 'Suomennos Annie Besantin mukaan, Mystica 1936',
+    id: 'Terjemahan untuk situs ini, dibuat dengan AI, belum diperiksa pembaca',
+    sw: 'Tafsiri iliyofanywa kwa ajili ya tovuti hii kwa akili bandia (AI), bado haijakaguliwa na msomaji',
     ru: 'Перевод: Максим Демченко',
+    ar: 'ترجمة أُعدّت لهذا الموقع بالذكاء الاصطناعي، ولم يراجعها قارئ بعد',
     zh: '翻译：王志成',
   },
   bySite: {
@@ -159,18 +174,21 @@ export const W = {
     nl: 'Vertaling voor deze site, gemaakt met hulp van AI',
     sv: 'Översättning för den här webbplatsen, gjord med hjälp av AI',
     fi: 'Tätä sivustoa varten tekoälyn avulla tehty suomennos',
+    id: 'Terjemahan untuk situs ini, dibuat dengan AI, belum diperiksa pembaca',
+    sw: 'Tafsiri iliyofanywa kwa ajili ya tovuti hii kwa akili bandia (AI), bado haijakaguliwa na msomaji',
     ru: 'Перевод сделан для этого сайта с помощью ИИ',
+    ar: 'ترجمة أُعدّت لهذا الموقع بالذكاء الاصطناعي، ولم يراجعها قارئ بعد',
     zh: '本站借助人工智能翻译',
   },
-  sanskritFrom: { ne: 'संस्कृत पाठ:', hi: 'संस्कृत पाठ और हिन्दी अनुवाद:', gu: 'સંસ્કૃત પાઠ:', bn: 'সংস্কৃত পাঠ:', ta: 'சமஸ்கிருத மூலம்:', te: 'సంస్కృత పాఠం:', ml: 'സംസ്കൃത പാഠം:', en: 'Sanskrit and English texts:', es: 'Texto sánscrito:', pt: 'Texto sânscrito:', fr: 'Texte sanskrit :', it: 'Testo sanscrito:', de: 'Sanskrittext:', nl: 'Sanskriettekst:', sv: 'Sanskrittext:', fi: 'Sanskritinkielinen teksti:', ru: 'Санскритский текст:', zh: '梵文原文：' },
+  sanskritFrom: { ne: 'संस्कृत पाठ:', hi: 'संस्कृत पाठ और हिन्दी अनुवाद:', gu: 'સંસ્કૃત પાઠ:', bn: 'সংস্কৃত পাঠ:', ta: 'சமஸ்கிருத மூலம்:', te: 'సంస్కృత పాఠం:', ml: 'സംസ്കൃത പാഠം:', en: 'Sanskrit and English texts:', es: 'Texto sánscrito:', pt: 'Texto sânscrito:', fr: 'Texte sanskrit :', it: 'Testo sanscrito:', de: 'Sanskrittext:', nl: 'Sanskriettekst:', sv: 'Sanskrittext:', fi: 'Sanskritinkielinen teksti:', id: 'Teks Sanskerta:', sw: 'Maandishi ya Kisanskriti:', ru: 'Санскритский текст:', ar: 'النص السنسكريتي:', zh: '梵文原文：' },
 } satisfies Record<string, Words>;
 
 export const chapterNo = (lang: Lang, n: number) =>
-  ({ ne: 'अध्याय', hi: 'अध्याय', gu: 'અધ્યાય', bn: 'অধ্যায়', ta: 'அத்தியாயம்', te: 'అధ్యాయం', ml: 'അധ്യായം', en: 'Chapter', es: 'Capítulo', pt: 'Capítulo', fr: 'Chapitre', it: 'Capitolo', de: 'Kapitel', nl: 'Hoofdstuk', sv: 'Kapitel', fi: 'Luku', ru: 'Глава', zh: '第' })[lang] + (lang === 'zh' ? `${n}章` : ' ' + num(lang, n));
+  ({ ne: 'अध्याय', hi: 'अध्याय', gu: 'અધ્યાય', bn: 'অধ্যায়', ta: 'அத்தியாயம்', te: 'అధ్యాయం', ml: 'അധ്യായം', en: 'Chapter', es: 'Capítulo', pt: 'Capítulo', fr: 'Chapitre', it: 'Capitolo', de: 'Kapitel', nl: 'Hoofdstuk', sv: 'Kapitel', fi: 'Luku', id: 'Bab', sw: 'Sura ya', ru: 'Глава', ar: 'الفصل', zh: '第' })[lang] + (lang === 'zh' ? `${n}章` : ' ' + num(lang, n));
 export const verseNo = (lang: Lang, id: string) =>
-  ({ ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகம்', te: 'శ్లోకం', ml: 'ശ്ലോകം', en: 'Verse', es: 'Verso', pt: 'Verso', fr: 'Verset', it: 'Verso', de: 'Vers', nl: 'Vers', sv: 'Vers', fi: 'Säe', ru: 'Стих', zh: '第' })[lang] + (lang === 'zh' ? `${id}节` : ' ' + num(lang, id));
+  ({ ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகம்', te: 'శ్లోకం', ml: 'ശ്ലോകം', en: 'Verse', es: 'Verso', pt: 'Verso', fr: 'Verset', it: 'Verso', de: 'Vers', nl: 'Vers', sv: 'Vers', fi: 'Säe', id: 'Sloka', sw: 'Ubeti', ru: 'Стих', ar: 'البيت', zh: '第' })[lang] + (lang === 'zh' ? `${id}节` : ' ' + num(lang, id));
 export const verseCount = (lang: Lang, n: number) =>
-  num(lang, n) + (lang === 'zh' ? '' : ' ') + { ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகங்கள்', te: 'శ్లోకాలు', ml: 'ശ്ലോകങ്ങൾ', en: 'verses', es: 'versos', pt: 'versos', fr: 'versets', it: 'versi', de: 'Verse', nl: 'verzen', sv: 'verser', fi: 'säettä', ru: 'стихов', zh: '节' }[lang];
+  lang === 'sw' ? `beti ${n}` : num(lang, n) + (lang === 'zh' ? '' : ' ') + { ne: 'श्लोक', hi: 'श्लोक', gu: 'શ્લોક', bn: 'শ্লোক', ta: 'சுலோகங்கள்', te: 'శ్లోకాలు', ml: 'ശ്ലോകങ്ങൾ', en: 'verses', es: 'versos', pt: 'versos', fr: 'versets', it: 'versi', de: 'Verse', nl: 'verzen', sv: 'verser', fi: 'säettä', id: 'sloka', sw: 'beti', ru: 'стихов', ar: 'بيتًا', zh: '节' }[lang];
 
 /** The search box. */
 export const SEARCH: Record<Lang, {
@@ -337,6 +355,26 @@ export const SEARCH: Record<Lang, {
     count: n => (n === 1 ? '1 säe löytyi' : `${n} säettä löytyi`),
     examples: ['levoton mieli', 'vanhat vaatteet', 'työn hedelmät', 'viha', 'joet ja meri'],
   },
+  id: {
+    label: 'Tulis makna, gambaran, atau kata dari sloka',
+    placeholder: 'Misalnya: pakaian usang',
+    button: 'Cari',
+    loading: 'Sloka sedang dimuat…',
+    failed: 'Sloka tidak dapat dimuat. Periksa sambungan Anda, lalu cari lagi.',
+    none: 'Tidak ada sloka yang ditemukan. Coba kata lain, atau nomor seperti 2.47.',
+    count: n => `${n} sloka ditemukan`,
+    examples: ['hati yang gelisah', 'pakaian usang', 'buah perbuatan', 'kemarahan', 'sungai dan laut'],
+  },
+  sw: {
+    label: 'Andika maana, taswira au neno la ubeti',
+    placeholder: 'Kwa mfano: nguo zilizochakaa',
+    button: 'Tafuta',
+    loading: 'Beti zinapakiwa…',
+    failed: 'Beti hazikuweza kupakiwa. Angalia mtandao wako, kisha tafuta tena.',
+    none: 'Hakuna ubeti uliopatikana. Jaribu maneno mengine, au nambari kama 2.47.',
+    count: n => (n === 1 ? 'Ubeti 1 umepatikana' : `Beti ${n} zimepatikana`),
+    examples: ['moyo hautulii', 'nguo zilizochakaa', 'matunda ya matendo', 'hasira', 'mito na bahari'],
+  },
   ru: {
     label: 'Напишите смысл, образ или слово из стиха',
     placeholder: 'Например: старая одежда',
@@ -346,6 +384,16 @@ export const SEARCH: Record<Lang, {
     none: 'Подходящего стиха не нашлось. Попробуйте другие слова или номер, например 2.47.',
     count: n => `Найдено стихов: ${n}`,
     examples: ['ум беспокоен', 'старая одежда', 'плоды деятельности', 'гнев', 'реки и море'],
+  },
+  ar: {
+    label: 'اكتب معنى أو صورة أو كلمة من البيت',
+    placeholder: 'مثلًا: ثياب بالية',
+    button: 'ابحث',
+    loading: 'يجري تحميل الأبيات…',
+    failed: 'تعذر تحميل الأبيات. تحقق من الاتصال ثم ابحث ثانية.',
+    none: 'لم يُعثر على بيت. جرّب كلمات أخرى، أو رقمًا مثل 2.47.',
+    count: n => `عدد الأبيات: ${n}`,
+    examples: ['القلب قلق', 'ثياب بالية', 'ثمرة العمل', 'الغضب', 'الأنهار والبحر'],
   },
   zh: {
     label: '写下意思、比喻或诗节里的词',

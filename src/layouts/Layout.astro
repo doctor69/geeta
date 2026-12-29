@@ -5,6 +5,7 @@ import '@fontsource-variable/anek-tamil/wdth.css';
 import '@fontsource-variable/anek-gujarati/wdth.css';
 import '@fontsource-variable/anek-bangla/wdth.css';
 import '@fontsource-variable/anek-malayalam/wdth.css';
+import '@fontsource-variable/vazirmatn/wght.css';
 import '@fontsource/tiro-devanagari-sanskrit/devanagari.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin-ext.css';
@@ -120,7 +121,10 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     <p class="w" lang="nl">Vertaling: Philippe L. De Coster. <span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p class="w" lang="sv">Översättning: Nino Runeberg (1910).</p>
     <p class="w" lang="fi">Suomennos: Bhagavad Gitä, Herran laulu (Mystica, 1936), Annie Besantin mukaan.</p>
+    <p class="w" lang="id">Terjemahan untuk situs ini, dibuat dengan AI, belum diperiksa pembaca.</p>
+    <p class="w" lang="sw">Tafsiri iliyofanywa kwa ajili ya tovuti hii kwa akili bandia (AI), bado haijakaguliwa na msomaji.</p>
     <p class="w" lang="ru">Перевод: Максим Демченко. <span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
+    <p class="w" lang="ar">ترجمة أُعدّت لهذا الموقع بالذكاء الاصطناعي، ولم يراجعها قارئ بعد.</p>
     <p class="w" lang="zh">翻译：王志成。<span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p>
       <T {...W.sanskritFrom} />
@@ -130,6 +134,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 
   <script>
     import { onPage } from '../scripts/page';
+    import { start } from '../scripts/chapter';
     const root = document.documentElement;
 
     /** What the style sheet cannot switch: the title, and the names that screen readers say. */
@@ -146,6 +151,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
       const next = e.newDocument.documentElement;
       next.dataset.lang = next.lang = root.dataset.lang!;
     });
+    start();
     onPage(() => {
       name();
       document.getElementById('lang')!.addEventListener('change', e => {

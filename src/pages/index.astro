@@ -6,7 +6,7 @@ import scenes from '../data/scenes.json';
 import Search from '../components/Search.tsx';
 import { chapters, base } from '../lib/gita';
 import { W, chapterNo, verseCount } from '../lib/words';
-import { each, num, DEFAULT_LANG, type Words } from '../lib/languages';
+import { each, join, num, DEFAULT_LANG, type Words } from '../lib/languages';
 import { rivers } from '../lib/rivers';
 
 const counts = chapters.map(c => c.count);
@@ -48,7 +48,7 @@ const sources = rivers(counts);
             style={`left:${(sources[i].source * 100).toFixed(2)}%`}
           >
             <T {...each(l => num(l, c.chapter))} />
-            <span class="river-name"><T {...each(l => `${c.name[l]}, ${verseCount(l, c.count)}`)} /></span>
+            <span class="river-name"><T {...each(l => join(l, c.name[l], verseCount(l, c.count)))} /></span>
           </a>
         ))}
       </nav>

@@ -1,6 +1,6 @@
 # Geeta
 
-Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Bengali, Tamil, Telugu, Malayalam, English, Spanish, Portuguese, French, Italian, German, Dutch, Swedish, Finnish, Russian or Chinese. Live at https://doctor69.github.io/geeta/
+Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Bengali, Tamil, Telugu, Malayalam, English, Spanish, Portuguese, French, Italian, German, Dutch, Swedish, Finnish, Indonesian, Swahili, Russian, Arabic or Chinese. Live at https://doctor69.github.io/geeta/
 
 ```sh
 npm install
@@ -31,13 +31,14 @@ npm run build    # static site in dist/, including a link preview picture for ev
 | `src/data/translations/ru.json` | Russian by Maxim Demchenko, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1 is not in the book and is made with AI help. A few typing mistakes corrected, and the sense of 17.25. |
 | `src/data/translations/zh.json` | Chinese (simplified) by Wang Zhicheng, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1, 14.24 and 14.25 are not in the PDF and are made with AI help. |
 | `src/data/translations/bn.json` | Bengali, translator not named, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. Many spelling mistakes corrected, leftover English words removed, one English sentence in 8.3 translated. 13.1 is made with AI help. |
+| `src/data/translations/ar.json`, `id.json`, `sw.json` | Arabic, Indonesian and Swahili, **made by AI (Claude)** for this site from the Sanskrit and English texts, because no complete book that may be published was found. No reader or scholar of these languages has checked them, and every verse page says so. Corrections welcome. |
 | `src/data/english-fixes.json` | English for seven verses that the source lacks or has wrong |
 
 `scripts/build-translations.mjs` writes `hi`, `ta`, `te`, `fr` and `de` in `translations/`. The other files there were prepared by hand from books, so edit them directly.
 
 ## Languages
 
-A page holds every language and shows only the chosen one, so the addresses stay the same. `src/lib/languages.ts` lists the languages, `src/lib/words.ts` has the words around the verses, and `T.astro` prints a text in each language. The menu in the header remembers the choice, and `?lang=hi` in a shared link opens the page in Hindi. To add a language, add it to the list, then TypeScript and the build show which words are missing; the style sheet needs one line too.
+A page holds every language and shows only the chosen one, so the addresses stay the same. The verse lists of the chapter pages would be too heavy that way: they hold the first language, and `src/scripts/chapter.ts` gets the others from `text/<language>/<chapter>.json`. `src/lib/languages.ts` lists the languages, `src/lib/words.ts` has the words around the verses, and `T.astro` prints a text in each language. The menu in the header remembers the choice, and `?lang=hi` in a shared link opens the page in Hindi. To add a language, add it to the list, then TypeScript and the build show which words are missing; the style sheet needs one line too. Languages in which every verse was made by AI are listed in `MADE` in `src/lib/gita.ts`. For one written from right to left, also see `RTL` in `languages.ts` and "Right to left" in the style sheet.
 
 ## How the pictures work
 
