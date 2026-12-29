@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^5.0.6",
+    "@fontsource-variable/anek-bangla": "^6.0.0",
     "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource-variable/anek-gujarati": "^6.0.0",
     "@fontsource-variable/anek-malayalam": "^6.0.0",
