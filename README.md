@@ -1,6 +1,6 @@
 # Geeta
 
-Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Bengali, Tamil, Telugu, Malayalam, English, Spanish, Portuguese, French, Italian, German, Dutch, Swedish, Finnish, Indonesian, Swahili, Russian, Arabic or Chinese. Live at https://doctor69.github.io/geeta/
+Search the Bhagavad Gita by meaning, in Nepali, Hindi, Urdu, Gujarati, Bengali, Tamil, Telugu, Malayalam, English, Spanish, Portuguese, French, Italian, German, Dutch, Swedish, Finnish, Polish, Turkish, Indonesian, Swahili, Hausa, Amharic, Russian, Arabic, Persian, Japanese, Korean or Chinese. Live at https://doctor69.github.io/geeta/
 
 ```sh
 npm install
@@ -31,7 +31,7 @@ npm run build    # static site in dist/, including a link preview picture for ev
 | `src/data/translations/ru.json` | Russian by Maxim Demchenko, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1 is not in the book and is made with AI help. A few typing mistakes corrected, and the sense of 17.25. |
 | `src/data/translations/zh.json` | Chinese (simplified) by Wang Zhicheng, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1, 14.24 and 14.25 are not in the PDF and are made with AI help. |
 | `src/data/translations/bn.json` | Bengali, translator not named, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. Many spelling mistakes corrected, leftover English words removed, one English sentence in 8.3 translated. 13.1 is made with AI help. |
-| `src/data/translations/ar.json`, `id.json`, `sw.json` | Arabic, Indonesian and Swahili, **made by AI (Claude)** for this site from the Sanskrit and English texts, because no complete book that may be published was found. No reader or scholar of these languages has checked them, and every verse page says so. Corrections welcome. |
+| `src/data/translations/am.json`, `ar.json`, `fa.json`, `ha.json`, `id.json`, `ja.json`, `ko.json`, `pl.json`, `sw.json`, `tr.json`, `ur.json` | Amharic, Arabic, Persian, Hausa, Indonesian, Japanese, Korean, Polish, Swahili, Turkish and Urdu, **made by AI (Claude)** for this site from the Sanskrit and English texts, because no complete book that may be published was found. No reader or scholar of these languages has checked them, and every verse page says so. Corrections welcome. |
 | `src/data/english-fixes.json` | English for seven verses that the source lacks or has wrong |
 
 `scripts/build-translations.mjs` writes `hi`, `ta`, `te`, `fr` and `de` in `translations/`. The other files there were prepared by hand from books, so edit them directly.

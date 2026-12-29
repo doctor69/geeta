@@ -33,9 +33,19 @@ export function fold(word: string): string {
   if (/[\u0600-\u06ff]/.test(word)) {
     return word.normalize('NFD')
       .replace(/[\u064b-\u065f\u0670\u0640\u200c\u200d]/g, '') // vowel marks and the hamza on a letter
-      .replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/ة/g, 'ه').replace(/ٱ/g, 'ا');
+      .replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/ة/g, 'ه').replace(/ٱ/g, 'ا')
+      .replace(/[ہھۃە]/g, 'ه').replace(/ں/g, 'ن').replace(/ے/g, 'ي'); // Urdu
   }
-  return word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  if (/[\u1200-\u137f]/.test(word)) {
+    return word // Amharic letters that sound the same
+      .replace(/[\u1210-\u1216\u1280-\u1286\u1220-\u1227\u12d0-\u12d6\u1340-\u1346]/g, c => {
+        const n = c.charCodeAt(0), row = n & ~7;
+        return String.fromCharCode((row === 0x1220 ? 0x1230 : row === 0x12d0 ? 0x12a0 : row === 0x1340 ? 0x1338 : 0x1200) + (n & 7));
+      })
+      .replace(/ሃ/g, 'ሀ').replace(/ኣ/g, 'አ');
+  }
+  return word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')
+    .replace(/[ıɓɗƙƴ]/g, c => 'ibdky'['ıɓɗƙƴ'.indexOf(c)]) // Turkish and Hausa
     .replace(/sh/g, 's').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/v/g, 'w')
     .replace(/[\u0d4d\u0d41]$/, ''); // the half vowel that ends a Malayalam word is written in two ways
 }
@@ -49,17 +59,33 @@ const EN_ENDINGS = ['ingly', 'edly', 'ing', 'ies', 'ed', 'es', 'ly', 's'];
 /** Arabic writes "the", "and", "for" and "his" in one word with the noun. */
 const arabicStem = (word: string) => {
   let w = word.replace(/^(?:[وف]?(?:[بك]?ال|لل)|[وف](?=.{4}))/, m => (word.length - m.length >= 3 ? '' : m));
-  const end = ['هما', 'كما', 'ها', 'هم', 'كم', 'نا', 'ات', 'ون', 'ين', 'ان', 'ه', 'ك', 'ي', 'ا'].find(e => w.endsWith(e) && w.length - e.length >= 3);
+  const end = ['هاي', 'هما', 'كما', 'ها', 'هم', 'كم', 'نا', 'ات', 'ون', 'ين', 'ان', 'ه', 'ك', 'ي', 'ا'].find(e => w.endsWith(e) && w.length - e.length >= 3);
   if (end) w = w.slice(0, -end.length);
   return w;
+};
+
+// folding takes a Korean syllable apart into its letters, so the endings are written that way too
+const KO_ENDINGS = '에게서 으로써 에서 에게 으로 까지 부터 처럼 보다 하고 하는 하지 하여 하라 한다 하다 합니다 이다 들 은 는 이 가 을 를 의 에 와 과 도 로 만 여'
+  .split(' ').map(e => e.normalize('NFD')).sort((a, b) => b.length - a.length);
+
+/** Amharic puts "of", "in" and "for" before the noun, and "the", "and" and the plural after it, often by changing its last vowel. */
+const amharicStem = (word: string) => {
+  let w = word;
+  for (let i = 0; i < 2 && w.length > 2; i++) w = w.replace(/[ንምና]$/, '');
+  if (w.length > 3) w = w.replace(/ዎች.?$/, '');
+  if (w.length > 3) w = w.replace(/[ችቹ]$/, '');
+  if (w.length > 2) w = w.replace(/^[የበለከ]/, '');
+  // the bare consonant of the last letter
+  return w.replace(/.$/, c => String.fromCharCode(c.charCodeAt(0) & ~7));
 };
 
 /** Folded word without its ending: मनलाई and मनको both become मन. */
 export function stem(word: string): string {
   let w = fold(word);
   if (/[\u0600-\u06ff]/.test(w)) return arabicStem(w);
-  const endings = /[\u0900-\u097f]/.test(w) ? NE_ENDINGS : /[\u0980-\u09ff]/.test(w) ? BN_ENDINGS : /[\u0400-\u04ff]/.test(w) ? RU_ENDINGS : EN_ENDINGS;
-  const [passes, least] = endings === NE_ENDINGS ? [2, 2] : endings === BN_ENDINGS ? [1, 2] : [1, 3];
+  if (/[\u1200-\u137f]/.test(w)) return amharicStem(w);
+  const endings = /[\u0900-\u097f]/.test(w) ? NE_ENDINGS : /[\u0980-\u09ff]/.test(w) ? BN_ENDINGS : /[\u0400-\u04ff]/.test(w) ? RU_ENDINGS : /[\u1100-\u11ff]/.test(w) ? KO_ENDINGS : EN_ENDINGS;
+  const [passes, least] = endings === NE_ENDINGS ? [2, 2] : endings === BN_ENDINGS ? [1, 2] : endings === KO_ENDINGS ? [2, 2] : [1, 3];
   for (let pass = 0; pass < passes; pass++) {
     const end = endings.find(e => w.endsWith(e) && w.length - e.length >= least);
     if (!end) break;
@@ -70,10 +96,16 @@ export function stem(word: string): string {
 }
 
 const HAN = /[\u4e00-\u9fff]/;
+const KANA = /[\u3040-\u30ff]/;
 /** Chinese has no spaces, so every two neighbouring characters count as a word. */
 const pairs = (run: string) => (run.length < 3 ? [run] : [...run].slice(1).map((c, i) => run[i] + c));
+/** Japanese has none either, but a word mostly ends where the script changes: 怒りと悲しみ gives 怒 and 悲. What follows a character in kana is its ending. */
+const japanese = (run: string) =>
+  (run.match(/[\u4e00-\u9fff々]+|[\u30a0-\u30ff]+|(?<![\u4e00-\u9fff々\u3040-\u309f])[\u3040-\u309f]{3,}/g) ?? []).flatMap(w => (HAN.test(w) ? pairs(w) : [w]));
+/** One letter says too little to search for, unless it is a whole Chinese character. */
+const enough = (w: string) => w.length > 1 || HAN.test(w);
 export const words = (s: string) =>
-  (s.toLowerCase().match(/[\p{L}\p{M}\u200c\u200d]+/gu) ?? []).flatMap(w => (HAN.test(w) ? pairs(w) : [w]));
+  (s.toLowerCase().match(/[\p{L}\p{M}\u200c\u200d]+/gu) ?? []).flatMap(w => (KANA.test(w) ? japanese(w) : HAN.test(w) ? pairs(w) : [w]));
 const HI_STOP = 'मैं मेरा मेरी मेरे मुझे तुम तुम्हारा आप है हैं हूँ हो था थे थी क्या से में पर के की ने को और या भी ही यह वह ये वे इस उस जो कैसे क्यों कहाँ कब कौन करना करता करते होता होती होते लिए बारे एक नहीं';
 const TE_STOP = 'నేను నా నాకు నీవు నీ నీకు మరియు ఈ ఆ ఇది అది ఏమి ఎలా ఎందుకు ఒక గురించి ఉంది';
 const TA_STOP = 'நான் என் எனக்கு நீ உன் இந்த அந்த இது அது என்ன எப்படி ஏன் ஒரு என்று பற்றி';
@@ -93,7 +125,15 @@ const FI_STOP = 'minä sinä hän se me te he ne on ovat oli olla ei eikä ja ta
 const AR_STOP = 'أنا أنت هو هي نحن هم في من على إلى عن مع ما ماذا لماذا كيف متى أين هذا هذه ذلك تلك التي الذي الذين و أو ثم لا لم لن إن أن كان يكون لي لك له كل قد يا';
 const SW_STOP = 'mimi wewe yeye sisi ninyi wao ni na ya wa za la cha vya kwa katika kama au lakini si hii hiyo huyu hao hizi haya hayo ile yule nini nani kwa nini jinsi gani wapi lini yangu yako yake wangu wako wake';
 const ID_STOP = 'aku saya engkau kau kamu dia ia kami kita mereka yang dan di ke dari pada kepada dalam ini itu adalah atau tetapi dengan untuk oleh apa siapa mengapa bagaimana kapan mana tidak bukan akan telah sudah juga seperti sebagai ku mu nya';
-const stop = new Set([ID_STOP, SW_STOP, AR_STOP, SV_STOP, FI_STOP, BN_STOP, ES_STOP, PT_STOP, NL_STOP, RU_STOP, ZH_STOP, GU_STOP, ML_STOP, IT_STOP, NE_STOP, HI_STOP, TA_STOP, TE_STOP, FR_STOP, DE_STOP, EN_STOP].flatMap(s => s.split(' ')).map(fold));
+const UR_STOP = 'میں مجھے میرا میری میرے تم تمہارا تمہیں تو آپ وہ یہ ان اس ہم کا کی کے کو سے نے پر اور یا بھی ہی ہے ہیں ہوں ہو تھا تھے تھی کیا کیوں کیسے کہاں کب کون جو جب تب مگر نہیں نہ ایک لیے بارے کرنا کرتا کرتے ہوتا ہوتی ہوتے رہا رہے رہی گیا گئی';
+const TR_STOP = 'ben sen o biz siz onlar bana sana beni seni benim senin onun bu şu ve veya ya da de ile için gibi ama fakat ne nasıl neden niçin kim nerede hangi bir her çok en mi mı mu mü değil var yok olan olarak ki daha';
+const HA_STOP = 'ni kai ke shi ita mu ku su na ta ka ya yana tana ina kana suna a da ko amma ba ne ce shi ne wanda wadda waɗanda wannan waɗannan nan can me mene wane yaya don domin daga zuwa cikin kan ga idan sai kuma ma haka duk';
+const FA_STOP = 'من تو او ما شما آنان آنها این آن که از به در با بر برای تا را و یا نه هم هر چه چرا چگونه کجا کی چیست کیست است هست بود شد می شود کند ای خود مرا دارد نیست اگر ولی اما پس چون';
+const PL_STOP = 'ja ty on ona ono my wy oni mnie mi mój moja moje mną ciebie cię ci tobie twój twoja jego jej ich to ten ta te tego tej tym tych jest są być był i oraz a ale lecz lub albo czy nie w we na z ze do od o po za przez dla przy jak co kto który która które gdzie kiedy dlaczego czemu się tak już też także bo że';
+const AM_STOP = 'እኔ አንተ አንቺ እርሱ እርሷ እኛ እናንተ እነርሱ የእኔ የአንተ ይህ ያ ይህን ያን እነዚህ ነው ናቸው ነኝ ነህ ነበር እና ወይም ግን ነገር ስለ ወደ ከ በ ለ እንደ ምን ማን እንዴት ለምን የት መቼ ሁሉ አንድ ሆይ የሌለው የሆነ ላይ ውስጥ አለ የለም';
+const JA_STOP = '私 僕 何 人 事 者 時 私が 私の 私は です ます した する して いる ある という について とは どう なぜ いつ どこ だれ この その あの これ それ から まで ない こと もの ので';
+const KO_STOP = '나 나는 내 나의 나를 너 너는 그대 그 그는 이 저 것 수 왜 어떻게 무엇 누구 어디 언제 그리고 그러나 또 또는 있다 있는 없다 하다 한다 하는 이다 대해 대하여 대한 싶다 때 더';
+const stop = new Set([KO_STOP, JA_STOP, AM_STOP, PL_STOP, FA_STOP, HA_STOP, TR_STOP, UR_STOP, ID_STOP, SW_STOP, AR_STOP, SV_STOP, FI_STOP, BN_STOP, ES_STOP, PT_STOP, NL_STOP, RU_STOP, ZH_STOP, GU_STOP, ML_STOP, IT_STOP, NE_STOP, HI_STOP, TA_STOP, TE_STOP, FR_STOP, DE_STOP, EN_STOP].flatMap(s => s.split(' ')).map(fold));
 
 /** How people usually describe the best-known verses, so those come up first. */
 const KNOWN: Record<string, string> = {
@@ -101,20 +141,20 @@ const KNOWN: Record<string, string> = {
   '2.9': 'अर्जुन युद्ध लड्दिन refuses fight',
   '2.13': 'शरीर बाल युवा वृद्ध body childhood youth old age',
   '2.20': 'आत्मा मर्दैन जन्मिन्छ अमर नित्य soul never born destroyed eternal',
-  '2.22': 'pakaian usang pakaian lama berganti pakaian baju nguo zilizochakaa nguo kuukuu kubadilisha nguo ثياب بالية خلع الثياب ثياب قديمة تغيير الثياب gamla kläder lägga av byta kläder vanhat vaatteet পুরানো বস্ত্র cambiar ropas viejas trocar roupa velha roupas velhas oude kleren afleggen старая одежда снять одежду 旧衣服 换衣服 पुरानो लुगा फेर्नु कपडा पुराने वस्त्र बदलना పాత బట్టలు alte kleider ablegen பழைய துணிகள் துணி changer vieux vêtements જૂનાં વસ્ત્રો പഴയ വസ്ത്രങ്ങൾ വസ്ത്രം cambiare abiti vecchi vestiti old worn clothes',
+  '2.22': '낡은 옷 헌 옷 새 옷 옷을 갈아입다 古い服 新しい服 古い衣 着替える ያረጀ ልብስ አሮጌ ልብስ አዲስ ልብስ መቀየር zużyte szaty stare ubrania nowe szaty zmiana ubrania جامه کهنه جامه‌های کهنه لباس کهنه لباس نو tsofaffin tufafi sababbin tufafi kaya eski giysiler eskimiş giysiler elbise kıyafet yeni giysiler پرانے کپڑے نئے کپڑے لباس بدلنا pakaian usang pakaian lama berganti pakaian baju nguo zilizochakaa nguo kuukuu kubadilisha nguo ثياب بالية خلع الثياب ثياب قديمة تغيير الثياب gamla kläder lägga av byta kläder vanhat vaatteet পুরানো বস্ত্র cambiar ropas viejas trocar roupa velha roupas velhas oude kleren afleggen старая одежда снять одежду 旧衣服 换衣服 पुरानो लुगा फेर्नु कपडा पुराने वस्त्र बदलना పాత బట్టలు alte kleider ablegen பழைய துணிகள் துணி changer vieux vêtements જૂનાં વસ્ત્રો പഴയ വസ്ത്രങ്ങൾ വസ്ത്രം cambiare abiti vecchi vestiti old worn clothes',
   '2.23': 'आत्मा शस्त्र आगो पानी हावा काट्न soul weapon fire water wind destroyed',
   '2.27': 'जन्म मृत्यु निश्चित certain born dies',
-  '2.47': 'buah perbuatan hasil pekerjaan hak berbuat matunda ya matendo matunda ya kazi haki ya kutenda ثمرة العمل ثمار العمل نتيجة handlingens frukter handling frukt työn hedelmät työ hedelmä কর্মের ফল fruto acción fruto trabalho vruchten werk плоды деятельности плоды действия 行动 结果 frutto azione कर्म फल आशा अधिकार duty action results fruits detachment expecting',
+  '2.47': '행위의 열매 일의 결과 권리 行いの実り 結果 行為の結果 権利 የሥራ ፍሬ የሥራ ውጤት መብት owoc czynu owoce czynów prawo do czynu wynik pracy میوه کار میوهٔ کار نتیجه کار حاصل کار ya yan aiki ladan aiki sakamako eylemin meyvesi işin meyvesi sonuç کام کا پھل کرم کا پھل عمل کا پھل نتیجہ buah perbuatan hasil pekerjaan hak berbuat matunda ya matendo matunda ya kazi haki ya kutenda ثمرة العمل ثمار العمل نتيجة handlingens frukter handling frukt työn hedelmät työ hedelmä কর্মের ফল fruto acción fruto trabalho vruchten werk плоды деятельности плоды действия 行动 结果 frutto azione कर्म फल आशा अधिकार duty action results fruits detachment expecting',
   '2.48': 'समत्व योग समान सफलता असफलता equanimity success failure',
   '2.62': 'विषय चिन्तन आसक्ति काम क्रोध रिस attachment desire anger',
   '2.63': 'रिस क्रोध मोह स्मृति बुद्धि नाश anger delusion memory ruin',
-  '2.70': 'sungai dan laut sungai samudra laut mito na bahari mto bahari الأنهار والبحر نهر بحر floderna havet floder hav joet meri নদী সমুদ্র ríos mar rios mar rivieren zee реки море 河流 大海 江河 नदी समुद्र सागर शान्ति इच्छा ஆறுகளும் கடலும் fleuves mer નદીઓ સમુદ્ર നദികളും കടലും fiumi mare rivers ocean sea peace',
+  '2.70': '강과 바다 강물 바다로 川と海 川 海 流れ込む ወንዞችና ባሕር ወንዝ ባሕር rzeki morze rzeka wpływa ocean رودها دریا رود به دریا می‌ریزد koguna da teku kogi teku ırmaklar deniz nehirler denize دریا اور سمندر دریا سمندر میں sungai dan laut sungai samudra laut mito na bahari mto bahari الأنهار والبحر نهر بحر floderna havet floder hav joet meri নদী সমুদ্র ríos mar rios mar rivieren zee реки море 河流 大海 江河 नदी समुद्र सागर शान्ति इच्छा ஆறுகளும் கடலும் fleuves mer નદીઓ સમુદ્ર നദികളും കടലും fiumi mare rivers ocean sea peace',
   '3.21': 'ठूला मानिस उदाहरण पछ्याउनु leader example follow',
   '3.35': 'स्वधर्म परधर्म own duty another dharma',
   '4.7': 'धर्म नाश अधर्म अवतार जन्म decline righteousness incarnation',
   '4.8': 'साधु रक्षा दुष्ट विनाश युग protect good destroy wicked age',
   '6.5': 'आफ्नो उद्धार आफैँ मित्र शत्रु lift yourself own friend enemy',
-  '6.34': 'hati gelisah pikiran gelisah angin moyo hautulii upepo akili haitulii القلب قلق الريح عقلي قلق sinnet rastlöst rastlös vind levoton mieli tuuli मन चञ्चल अशान्त हावा mind restless wind',
+  '6.34': '불안한 마음 마음이 흔들린다 바람 落ち着かない心 心 風 ዕረፍት የሌለው ልብ ልቤ ይናወጣል ነፋስ niespokojny umysł umysł wiatr ذهن بی‌قرار بیقرار بی قرار باد دلم آرام ندارد zuciya marar natsuwa hankali iska huzursuz zihin aklım huzursuz rüzgâr بے چین دل دل بے چین من بے قرار ہوا hati gelisah pikiran gelisah angin moyo hautulii upepo akili haitulii القلب قلق الريح عقلي قلق sinnet rastlöst rastlös vind levoton mieli tuuli मन चञ्चल अशान्त हावा mind restless wind',
   '6.35': 'मन अभ्यास वैराग्य वश mind control practice detachment',
   '7.7': 'मोती धागो माला pearls thread string',
   '9.22': 'योगक्षेम अनन्य भक्त रक्षा care devotees preserve',
@@ -132,41 +172,41 @@ const KNOWN: Record<string, string> = {
 
 /** Words people use for the same idea. A search for one also finds the others. */
 const IDEAS = [
-  'डर भय त्रास भयभीत భయం భయము அச்சம் பயம் crainte peur fruktan rädsla rädd pelko pelkoa pelosta pelkää خوف الخوف خائف يخاف تخف فزع hofu woga kuogopa ogopa usiogope naogopa takut ketakutan gentar furcht angst ભય ડર બીક ഭയം പേടി paura timore ভয় ভীতি miedo temor medo angst vrees bang страх боится 恐惧 害怕 畏惧 fear afraid fearful',
-  'रिस रीस क्रोध क्रोधी गुस्सा కోపం కోపము క్రోధం క్రోధము சினம் கோபம் குரோதம் colère vrede ilska vred viha vihaa vihasta suuttumus غضب الغضب غاضب غيظ hasira ghadhabu marah kemarahan amarah murka zorn wut anger ક્રોધ ગુસ્સો ക്രോധം കോപം ദേഷ്യം ira collera rabbia ক্রোধ রাগ ira cólera enojo rabia raiva woede boosheid toorn гнев гневом злость 愤怒 生气 发怒 angry wrath',
-  'मृत्यु मरण मर्नु मर्छ मरे मर्ने देहान्त मौत मरना मरता చావు మరణం మరణము మృత్యువు மரணம் சாவு mort mourir meurt tod död döden dör dö kuolema kuoleman kuolemaa kuolee موت الموت يموت مات الأموات kifo kufa mauti amekufa hufa mati kematian meninggal maut sterben stirbt death મૃત્યુ મરણ મોત മരണം മൃത്യു ചാവ് morte morire muore মৃত্যু মরণ muerte morir muere morte morrer dood sterven sterft смерть умереть умирает 死亡 死去 去世 die dying dead',
-  'आत्मा जीवात्मा ఆత్మ ஆத்மா ஆன்மா âme själ själen anden sielu sielun henki hengen itse itsen روح الروح نفس النفس الذات ذات nafsi roho jiwa roh atma diri seele geist આત્મા જીવાત્મા ആത്മാവ് ആത്മാവ anima spirito আত্মা জীবাত্মা alma âtman espíritu espírito ser ziel geest душа атма дух 灵魂 自我 soul self atman',
-  'काम कर्म कर्तव्य कार्य కర్మ పని கர்மம் தொழில் செய்கை செயல் acte actes action tat handling handlingar gärning gärningar plikt verk työ työn työtä teko teot tekoja toiminta toiminnan velvollisuus عمل العمل أعمال الأعمال واجب الواجب يعمل tendo matendo kazi wajibu kutenda perbuatan pekerjaan kewajiban tugas kerja berbuat taten werk pflicht કર્મ કાર્ય કર્તવ્ય കർമ്മം കർമ്മ തൊഴിൽ കടമ azione azioni opera dovere কর্ম কাজ কর্তব্য acción acciones obra deber ação trabalho dever handeling handelen werk plicht действие деятельность долг работа 行动 工作 职责 action work duty deed',
-  'फल नतिजा परिणाम नतीजा ఫలం ఫలము ఫలితం பயன் பலன் fruit fruits résultat erfolg lohn frukt frukter lön hedelmä hedelmän hedelmät hedelmiä hedelmistä tulos ثمرة ثمار الثمرة نتيجة نتائج tunda matunda matokeo faida buah buahnya hasil akibat frucht ફળ પરિણામ ഫലം ഫലങ്ങൾ കർമ്മഫലം കർമ്മഫല frutto frutti risultato ফল কর্মফল ফলাফল fruto frutos resultado recompensa ventajas resultados vrucht vruchten resultaat плод плоды плодов результат 结果 果实 result results fruit fruits outcome',
-  'दुःख दुख शोक पीडा कष्ट దుఃఖం దుఃఖము శోకం துன்பம் துயரம் துயர் douleur chagrin souffrance leid schmerz sorg smärta lidande kval suru surun surra tuska tuskan kärsimys kärsimyksen حزن الحزن ألم الألم يحزن معاناة huzuni maumivu uchungu taabu mateso duka sedih kesedihan bersedih penderitaan sakit kummer trauer દુઃખ શોક પીડા ദുഃഖം ദുഃഖ ശോകം സങ്കടം dolore dolori sofferenza tristezza দুঃখ শোক কষ্ট বিষাদ dolor tristeza pena dor sofrimento pesar verdriet leed pijn lijden печаль горе скорбь боль страдание 悲伤 痛苦 忧伤 悲痛 sorrow grief suffering pain sad',
-  'चिन्ता फिक्री शोक చింత oro bekymmer huoli murhe murehdi هم قلق هموم wasiwasi mahangaiko cemas kecemasan khawatir sorge ચિંતા ફિકર ചിന്ത ആധി preoccupazione ansia চিন্তা উদ্বেগ preocupación inquietud preocupação ansiedade zorg zorgen тревога беспокойство 忧虑 焦虑 担心 worry anxiety grieve',
-  'सुख खुसी आनन्द हर्ष प्रसन्न खुशी సుఖం సుఖము ఆనందం இன்பம் மகிழ்ச்சி bonheur joie plaisir glück glädje lycka fröjd sällhet ilo iloa ilon onni autuus autuuden سعادة السعادة فرح الفرح سعيد لذة furaha raha kufurahi bahagia kebahagiaan senang gembira sukacita freude lust સુખ આનંદ હર્ષ സുഖം സുഖ ആനന്ദം സന്തോഷം felicità gioia piacere সুখ আনন্দ felicidad gozo alegría dicha felicidade alegria prazer geluk vreugde blijdschap счастье радость блаженство 快乐 幸福 喜乐 极乐 happiness joy bliss happy',
-  'इच्छा चाहना कामना तृष्णा वासना కోరిక కోరికలు కామం ஆசை விருப்பம் விருப்பங்கள் désir désirs begär lust lystnad åtrå längtan himo himon himoa himosta himot halu toive رغبة الرغبة رغبات شهوة الشهوة شوق tamaa hamu shauku keinginan nafsu hasrat begierde wunsch verlangen ઇચ્છા કામના તૃષ્ણા વાસના ആഗ്രഹം കാമം ആശ desiderio desideri desiderî passioni brama কামনা বাসনা ইচ্ছা আকাঙ্ক্ষা deseo deseos desejo desejos verlangen begeerte begeerten verlangens желание желания желаний вожделение 欲望 欲求 贪欲 desire desires longing craving lust',
-  'लोभ लालच లోభం లోభము பேராசை அவா avidité convoitise cupidité girighet snikenhet ahneus ahneuden جشع الجشع طمع الطمع uroho uchu serakah keserakahan rakus tamak habsucht gier લોભ લાલચ ലോഭം അത്യാഗ്രഹം cupidigia avidità লোভ codicia avaricia avidez cobiça ganância hebzucht жадность алчность 贪婪 greed greedy covetousness',
+  'डर भय त्रास भयभीत భయం భయము அச்சம் பயம் crainte peur fruktan rädsla rädd pelko pelkoa pelosta pelkää خوف الخوف خائف يخاف تخف فزع hofu woga kuogopa ogopa usiogope naogopa takut ketakutan gentar خوف ڈر ڈرتا ڈرو خوفی korku korkuyorum korkma korkudan korkusuzluk tsoro tsoron ترس بیم هراس می‌ترسم بی‌باکی مترس strach strachu lęk lęku boję ፍርሃት ፍርሃትን መፍራት እፈራለሁ 恐 怖 恐怖 不安 두려움 무서움 공포 겁 furcht angst ભય ડર બીક ഭയം പേടി paura timore ভয় ভীতি miedo temor medo angst vrees bang страх боится 恐惧 害怕 畏惧 fear afraid fearful',
+  'रिस रीस क्रोध क्रोधी गुस्सा కోపం కోపము క్రోధం క్రోధము சினம் கோபம் குரோதம் colère vrede ilska vred viha vihaa vihasta suuttumus غضب الغضب غاضب غيظ hasira ghadhabu marah kemarahan amarah murka غصہ غصے غضب ناراض öfke öfkeli öfkeden kızgın kızgınlık fushi fushin haushi خشم خشمگین عصبانی عصبانیت gniew gniewu gniewem złość ቁጣ ቁጣን መቆጣት ንዴት 怒 憤 腹立 분노 화 성냄 노여움 zorn wut anger ક્રોધ ગુસ્સો ക്രോധം കോപം ദേഷ്യം ira collera rabbia ক্রোধ রাগ ira cólera enojo rabia raiva woede boosheid toorn гнев гневом злость 愤怒 生气 发怒 angry wrath',
+  'मृत्यु मरण मर्नु मर्छ मरे मर्ने देहान्त मौत मरना मरता చావు మరణం మరణము మృత్యువు மரணம் சாவு mort mourir meurt tod död döden dör dö kuolema kuoleman kuolemaa kuolee موت الموت يموت مات الأموات kifo kufa mauti amekufa hufa mati kematian meninggal maut موت مرنا مرتا مرتی مر مردہ ölüm ölmek ölür ölümden ölen ölüler mutuwa mutu mutuwar matattu مرگ مردن می‌میرد مرده مردگان بمیرم śmierć śmierci umiera umrzeć umarłych ሞት መሞት ሞትን ይሞታል 死 殺 죽음 죽는 죽는다 죽다 죽이는 sterben stirbt death મૃત્યુ મરણ મોત മരണം മൃത്യു ചാവ് morte morire muore মৃত্যু মরণ muerte morir muere morte morrer dood sterven sterft смерть умереть умирает 死亡 死去 去世 die dying dead',
+  'आत्मा जीवात्मा ఆత్మ ஆத்மா ஆன்மா âme själ själen anden sielu sielun henki hengen itse itsen روح الروح نفس النفس الذات ذات nafsi roho jiwa roh atma diri روح آتما ذات ruh ruhu ruhun öz can rai ruhu raina روح جان خویشتن dusza duszy duszę jaźń ነፍስ መንፈስ 魂 霊 영혼 넋 자아 seele geist આત્મા જીવાત્મા ആത്മാവ് ആത്മാവ anima spirito আত্মা জীবাত্মা alma âtman espíritu espírito ser ziel geest душа атма дух 灵魂 自我 soul self atman',
+  'काम कर्म कर्तव्य कार्य కర్మ పని கர்மம் தொழில் செய்கை செயல் acte actes action tat handling handlingar gärning gärningar plikt verk työ työn työtä teko teot tekoja toiminta toiminnan velvollisuus عمل العمل أعمال الأعمال واجب الواجب يعمل tendo matendo kazi wajibu kutenda perbuatan pekerjaan kewajiban tugas kerja berbuat کام عمل اعمال کرم فرض eylem eylemi eylemler iş çalışmak görev aiki ayyuka aikin wajibi کار کردار کارها وظیفه عمل czyn czynu czyny czynów praca pracę działanie ሥራ ሥራን ተግባር ሥራዎች 行 業 仕事 行為 働 행위 행동 일 업 taten werk pflicht કર્મ કાર્ય કર્તવ્ય കർമ്മം കർമ്മ തൊഴിൽ കടമ azione azioni opera dovere কর্ম কাজ কর্তব্য acción acciones obra deber ação trabalho dever handeling handelen werk plicht действие деятельность долг работа 行动 工作 职责 action work duty deed',
+  'फल नतिजा परिणाम नतीजा ఫలం ఫలము ఫలితం பயன் பலன் fruit fruits résultat erfolg lohn frukt frukter lön hedelmä hedelmän hedelmät hedelmiä hedelmistä tulos ثمرة ثمار الثمرة نتيجة نتائج tunda matunda matokeo faida buah buahnya hasil akibat پھل نتیجہ نتیجے اجر meyve meyvesi meyvesini sonuç lada ladan sakamako میوه نتیجه پاداش ثمره owoc owocu owoce owoców wynik nagroda ፍሬ ፍሬን ውጤት 実 果 結果 열매 결과 보상 frucht ફળ પરિણામ ഫലം ഫലങ്ങൾ കർമ്മഫലം കർമ്മഫല frutto frutti risultato ফল কর্মফল ফলাফল fruto frutos resultado recompensa ventajas resultados vrucht vruchten resultaat плод плоды плодов результат 结果 果实 result results fruit fruits outcome',
+  'दुःख दुख शोक पीडा कष्ट దుఃఖం దుఃఖము శోకం துன்பம் துயரம் துயர் douleur chagrin souffrance leid schmerz sorg smärta lidande kval suru surun surra tuska tuskan kärsimys kärsimyksen حزن الحزن ألم الألم يحزن معاناة huzuni maumivu uchungu taabu mateso duka sedih kesedihan bersedih penderitaan sakit غم دکھ اداس رنج درد keder acı üzüntü üzgün kederlenme baƙin wahala damuwa اندوه غم رنج غمگین درد smutek smutku smuć rozpacz ból bólu ሐዘን ሐዘንን አትዘን ሕመም 悲 嘆 슬픔 슬퍼하지 슬픈 괴로움 kummer trauer દુઃખ શોક પીડા ദുഃഖം ദുഃഖ ശോകം സങ്കടം dolore dolori sofferenza tristezza দুঃখ শোক কষ্ট বিষাদ dolor tristeza pena dor sofrimento pesar verdriet leed pijn lijden печаль горе скорбь боль страдание 悲伤 痛苦 忧伤 悲痛 sorrow grief suffering pain sad',
+  'चिन्ता फिक्री शोक చింత oro bekymmer huoli murhe murehdi هم قلق هموم wasiwasi mahangaiko cemas kecemasan khawatir فکر پریشانی پریشان kaygı endişe kaygıları damuwa fargaba نگرانی نگران دغدغه troska troski troskach niepokój ጭንቀት ሐሳብ 心配 憂 悩 걱정 근심 불안 sorge ચિંતા ફિકર ചിന്ത ആധി preoccupazione ansia চিন্তা উদ্বেগ preocupación inquietud preocupação ansiedade zorg zorgen тревога беспокойство 忧虑 焦虑 担心 worry anxiety grieve',
+  'सुख खुसी आनन्द हर्ष प्रसन्न खुशी సుఖం సుఖము ఆనందం இன்பம் மகிழ்ச்சி bonheur joie plaisir glück glädje lycka fröjd sällhet ilo iloa ilon onni autuus autuuden سعادة السعادة فرح الفرح سعيد لذة furaha raha kufurahi bahagia kebahagiaan senang gembira sukacita خوشی سکھ خوش لذت sevinç mutluluk mutlu zevk farin daɗi murna شادی خوشی شاد خوشبختی لذت radość radości szczęście szczęścia przyjemność ደስታ ደስታን ሐሴት 喜 幸 楽 기쁨 행복 즐거움 freude lust સુખ આનંદ હર્ષ സുഖം സുഖ ആനന്ദം സന്തോഷം felicità gioia piacere সুখ আনন্দ felicidad gozo alegría dicha felicidade alegria prazer geluk vreugde blijdschap счастье радость блаженство 快乐 幸福 喜乐 极乐 happiness joy bliss happy',
+  'इच्छा चाहना कामना तृष्णा वासना కోరిక కోరికలు కామం ஆசை விருப்பம் விருப்பங்கள் désir désirs begär lust lystnad åtrå längtan himo himon himoa himosta himot halu toive رغبة الرغبة رغبات شهوة الشهوة شوق tamaa hamu shauku keinginan nafsu hasrat خواہش خواہشیں خواہشوں ہوس چاہت arzu arzular arzuları istek tutku awa marmari آرزو هوس خواهش آرزوها میل żądza żądzy pragnienie pragnień pragnienia ምኞት ምኞትን ምኞቶች ፍላጎት 欲 望 欲望 望 욕망 욕구 바람 begierde wunsch verlangen ઇચ્છા કામના તૃષ્ણા વાસના ആഗ്രഹം കാമം ആശ desiderio desideri desiderî passioni brama কামনা বাসনা ইচ্ছা আকাঙ্ক্ষা deseo deseos desejo desejos verlangen begeerte begeerten verlangens желание желания желаний вожделение 欲望 欲求 贪欲 desire desires longing craving lust',
+  'लोभ लालच లోభం లోభము பேராசை அவா avidité convoitise cupidité girighet snikenhet ahneus ahneuden جشع الجشع طمع الطمع uroho uchu serakah keserakahan rakus tamak لالچ لالچی حرص açgözlülük açgözlü hırs kwaɗayi haɗama آز طمع حرص آزمند chciwość chciwości chciwy ስስት ስግብግብነት መስገብገብ むさぼり 貪 欲張 욕심 탐욕 habsucht gier લોભ લાલચ ലോഭം അത്യാഗ്രഹം cupidigia avidità লোভ codicia avaricia avidez cobiça ganância hebzucht жадность алчность 贪婪 greed greedy covetousness',
   'मोह माया भ्रम आसक्ति મોહ માયા ભ્રમ આસક્તિ മോഹം മായ സംഗം illusione attaccamento মোহ মায়া আসক্তি ilusión apego ilusão gehechtheid begoocheling иллюзия привязанность 迷惑 执着 幻觉 delusion attachment illusion attached',
-  'ध्यान समाधि एकाग्र ధ్యానం ధ్యానము தியானம் méditation contemplation ધ્યાન સમાધિ ധ്യാനം സമാധി meditazione contemplazione ধ্যান সমাধি meditación meditação meditatie медитация медитации 冥想 禅定 meditation meditation mietiskely mietiskelyn تأمل التأمل kutafakari tafakari meditasi semadi merenung andacht meditate concentration',
-  'भक्ति भक्त प्रेम माया భక్తి ప్రేమ பக்தி அன்பு dévotion amour liebe verehrung hängivenhet kärlek dyrkan antaumus hartaus hartauden rakkaus rakkaudella محبة المحبة حب إخلاص عبادة upendo ibada mapenzi bakti cinta berbakti hingabe ભક્તિ ભક્ત પ્રેમ ഭക്തി ഭക്തൻ സ്നേഹം devozione devoto amore ভক্তি ভক্ত প্রেম devoción devoto amor devoção toewijding toegewijde liefde преданность преданный любовь 虔信 奉爱 信奉 devotion devotee love',
-  'ज्ञान विद्या बुद्धि विवेक జ్ఞానం జ్ఞానము ஞானம் அறிவு connaissance savoir sagesse wissen kunskap vishet visdom vetande viisaus viisauden viisautta tieto tiedon معرفة المعرفة حكمة الحكمة علم ujuzi hekima maarifa akili pengetahuan kebijaksanaan bijak bijaksana weisheit erkenntnis જ્ઞાન વિદ્યા બુદ્ધિ ജ്ഞാനം ജ്ഞാന അറിവ് ബുദ്ധി conoscenza sapienza saggezza জ্ঞান বিদ্যা বুদ্ধি conocimiento sabiduría conhecimento sabedoria kennis wijsheid знание мудрость 知识 智慧 knowledge wisdom wise intellect',
-  'शान्ति शान्त शांति शांत శాంతి அமைதி சாந்தி paix calme ruhe frid ro stillhet rauha rauhan rauhaan tyyneys سلام السلام سكينة هدوء amani utulivu damai kedamaian tenang tenteram frieden શાંતિ શાન્તિ ശാന്തി സമാധാനം pace calma quiete শান্তি প্রশান্তি paz calma vrede rust мир покой спокойствие 平静 安宁 和平 peace calm tranquil',
-  'अशान्त चञ्चल अस्थिर बेचैन చంచలం చంచలమైనది சலனம் சலனமுடையது அலைகிறது agité mobile inquiet rastlös rastlöst rastlöshet orolig levoton rauhaton häälyväinen قلق مضطرب hautulii haitulii hangaika gelisah kegelisahan unruhig schwankt ungestüm ચંચળ અશાંત અસ્થિર ചഞ്ചലം അസ്വസ്ഥം irrequieta irrequieto mobile agitata inquieto চঞ্চল অস্থির অশান্ত inquieta inquieto instável rusteloos onrust rusteloosheid беспокоен беспокойный 不安 躁动 restless unsteady turbulent',
-  'मन चित्त మనస్సు మనసు மனம் மனது મન ચિત્ત മനസ്സ് മനം ചിത്തം mente cuore animo মন চিত্ত mente ánimo gemoed denken gedachten ум ума разум 心意 内心 esprit sinn sinne sinnet hågen håg tanken mieli mielen mieltä ajatus قلب القلب عقل العقل فكر الفكر moyo mioyo akili fikra hati pikiran batin mind',
-  'साथी मित्र सखा दोस्त మిత్రుడు స్నేహితుడు நண்பன் ami amis freund vän vänner ystävä ystävän ystäviä صديق أصدقاء الصديق rafiki marafiki sahabat teman kawan freunde મિત્ર સખા દોસ્ત മിത്രം സുഹൃത്ത് കൂട്ടുകാരൻ amico amici বন্ধু সখা মিত্র amigo amigos vriend vrienden друг друзья 朋友 friend friends',
-  'भगवान ईश्वर परमात्मा प्रभु परमेश्वर దేవుడు భగవంతుడు கடவுள் பகவான் dieu gud guden herren jumala jumalan herra الرب رب الله إله الإله mungu bwana tuhan dewa gott ભગવાન ઈશ્વર પરમાત્મા પ્રભુ ദൈവം ഈശ്വരൻ ഭഗവാൻ dio signore ভগবান ঈশ্বর পরমেশ্বর প্রভু dios señor deus senhor god heer бог господь 至上 神明 god lord supreme',
-  'खाना भोजन आहार अन्न खाना ఆహారం ఆహారము உணவு nourriture manger speise mat föda äta ravinto ravinnosta ruoka syö طعام الطعام أكل يأكل chakula kula vyakula makanan makan nahrung essen ખોરાક આહાર ભોજન અન્ન ഭക്ഷണം ആഹാരം അന്നം cibo mangiare খাদ্য আহার খাবার অন্ন alimento comida comer alimentos voedsel eten пища еда есть 食物 饮食 food eat eating',
-  'दान चन्दा દાન ദാനം dono elemosina দান limosna dádiva caridad caridade doação liefdadigheid gift благотворительность дар 布施 gåva gåvor allmosa allmosor lahja almu almuja antaminen عطاء العطاء عطية صدقة صدقات zawadi sadaka utoaji ukarimu sedekah pemberian derma charity gift giving',
-  'श्रद्धा विश्वास आस्था శ్రద్ధ నమ్మకం நம்பிக்கை foi glaube શ્રદ્ધા વિશ્વાસ ശ്രദ്ധ വിശ്വാസം fede fiducia শ্রদ্ধা বিশ্বাস fe fé confianza geloof vertrouwen вера 信仰 إيمان الإيمان imani iman kepercayaan faith trust',
-  'शंका सन्देह संशय शक సందేహం సంశయం ஐயம் சந்தேகம் doute zweifel શંકા સંશય સંદેહ സംശയം dubbio dubbî dubbi সংশয় সন্দেহ duda dudas dúvida dúvidas twijfel сомнение сомнения 怀疑 疑惑 شك الشك شكوك shaka mashaka ragu keraguan doubt doubts doubting',
+  'ध्यान समाधि एकाग्र ధ్యానం ధ్యానము தியானம் méditation contemplation ધ્યાન સમાધિ ധ്യാനം സമാധി meditazione contemplazione ধ্যান সমাধি meditación meditação meditatie медитация медитации 冥想 禅定 meditation meditation mietiskely mietiskelyn تأمل التأمل kutafakari tafakari meditasi semadi merenung دھیان مراقبہ یکسو meditasyon yoğunlaşma zurfin tunani مراقبه تمرکز مدیتیشن medytacja medytacji skupienie ተመስጦ ማሰላሰል 瞑想 冥想 명상 묵상 andacht meditate concentration',
+  'भक्ति भक्त प्रेम माया భక్తి ప్రేమ பக்தி அன்பு dévotion amour liebe verehrung hängivenhet kärlek dyrkan antaumus hartaus hartauden rakkaus rakkaudella محبة المحبة حب إخلاص عبادة upendo ibada mapenzi bakti cinta berbakti بھگتی محبت عبادت پیار bağlılık sevgi aşk ibadet ibada ƙauna bauta سرسپردگی مهر عشق پرستش miłość miłości miłością oddanie ፍቅር ፍቅርን አምልኮ 信愛 愛 献身 사랑 헌신 믿고 hingabe ભક્તિ ભક્ત પ્રેમ ഭക്തി ഭക്തൻ സ്നേഹം devozione devoto amore ভক্তি ভক্ত প্রেম devoción devoto amor devoção toewijding toegewijde liefde преданность преданный любовь 虔信 奉爱 信奉 devotion devotee love',
+  'ज्ञान विद्या बुद्धि विवेक జ్ఞానం జ్ఞానము ஞானம் அறிவு connaissance savoir sagesse wissen kunskap vishet visdom vetande viisaus viisauden viisautta tieto tiedon معرفة المعرفة حكمة الحكمة علم ujuzi hekima maarifa akili pengetahuan kebijaksanaan bijak bijaksana علم دانائی عقل حکمت bilgi bilgelik bilge akıl ilimi hikima sani دانش خرد شناخت دانایی poznanie poznania mądrość mądry wiedza እውቀት ጥበብ ጠቢብ ማስተዋል 知識 知恵 英知 賢 앎 지혜 지식 깨달음 weisheit erkenntnis જ્ઞાન વિદ્યા બુદ્ધિ ജ്ഞാനം ജ്ഞാന അറിവ് ബുദ്ധി conoscenza sapienza saggezza জ্ঞান বিদ্যা বুদ্ধি conocimiento sabiduría conhecimento sabedoria kennis wijsheid знание мудрость 知识 智慧 knowledge wisdom wise intellect',
+  'शान्ति शान्त शांति शांत శాంతి அமைதி சாந்தி paix calme ruhe frid ro stillhet rauha rauhan rauhaan tyyneys سلام السلام سكينة هدوء amani utulivu damai kedamaian tenang tenteram سکون امن شانتی پرسکون huzur barış dinginlik salama kwanciyar zaman lafiya آرامش صلح آسودگی pokój pokoju spokój spokoju ሰላም ሰላምን እርጋታ 安 平和 静 安らぎ 평화 고요 고요함 평온 frieden શાંતિ શાન્તિ ശാന്തി സമാധാനം pace calma quiete শান্তি প্রশান্তি paz calma vrede rust мир покой спокойствие 平静 安宁 和平 peace calm tranquil',
+  'अशान्त चञ्चल अस्थिर बेचैन చంచలం చంచలమైనది சலனம் சலனமுடையது அலைகிறது agité mobile inquiet rastlös rastlöst rastlöshet orolig levoton rauhaton häälyväinen قلق مضطرب hautulii haitulii hangaika gelisah kegelisahan چین قرار huzursuz tedirgin natsuwa بی‌قرار بیقرار ناآرام آشفته niespokojny niespokojna ruchliwy ዕረፍት መናወጥ 落 揺 乱 불안한 흔들리는 가만히 unruhig schwankt ungestüm ચંચળ અશાંત અસ્થિર ചഞ്ചലം അസ്വസ്ഥം irrequieta irrequieto mobile agitata inquieto চঞ্চল অস্থির অশান্ত inquieta inquieto instável rusteloos onrust rusteloosheid беспокоен беспокойный 不安 躁动 restless unsteady turbulent',
+  'मन चित्त మనస్సు మనసు மனம் மனது મન ચિત્ત മനസ്സ് മനം ചിത്തം mente cuore animo মন চিত্ত mente ánimo gemoed denken gedachten ум ума разум 心意 内心 esprit sinn sinne sinnet hågen håg tanken mieli mielen mieltä ajatus قلب القلب عقل العقل فكر الفكر moyo mioyo akili fikra hati pikiran batin دل ذہن من zihin zihni zihnini akıl yürek zuciya hankali zuciyata ذهن دل فکر umysł umysłu umysłem myśl myśli ልብ ልቡን አእምሮ 心 思 마음 생각 mind',
+  'साथी मित्र सखा दोस्त మిత్రుడు స్నేహితుడు நண்பன் ami amis freund vän vänner ystävä ystävän ystäviä صديق أصدقاء الصديق rafiki marafiki sahabat teman kawan دوست دوستوں دوستی dost arkadaş dosta dostluk aboki abokai abota دوست دوستان دوستی przyjaciel przyjaciele przyjaciół ወዳጅ ጓደኛ 友 友人 友達 벗 친구 freunde મિત્ર સખા દોસ્ત മിത്രം സുഹൃത്ത് കൂട്ടുകാരൻ amico amici বন্ধু সখা মিত্র amigo amigos vriend vrienden друг друзья 朋友 friend friends',
+  'भगवान ईश्वर परमात्मा प्रभु परमेश्वर దేవుడు భగవంతుడు கடவுள் பகவான் dieu gud guden herren jumala jumalan herra الرب رب الله إله الإله mungu bwana tuhan dewa خدا مالک بھگوان tanrı efendi allah ubangiji allah خدا خداوند سرور bóg boga bogowie pan አምላክ ጌታ እግዚአብሔር 神 主 신 주 하느님 gott ભગવાન ઈશ્વર પરમાત્મા પ્રભુ ദൈവം ഈശ്വരൻ ഭഗവാൻ dio signore ভগবান ঈশ্বর পরমেশ্বর প্রভু dios señor deus senhor god heer бог господь 至上 神明 god lord supreme',
+  'खाना भोजन आहार अन्न खाना ఆహారం ఆహారము உணவு nourriture manger speise mat föda äta ravinto ravinnosta ruoka syö طعام الطعام أكل يأكل chakula kula vyakula makanan makan کھانا کھانے خوراک اناج کھاؤ yiyecek yemek yiyecekler abinci خوراک غذا خوردن jedzenie jedzenia pokarm pokarmu potrawy ምግብ መብላት 食 食物 食事 음식 먹는 먹을 nahrung essen ખોરાક આહાર ભોજન અન્ન ഭക്ഷണം ആഹാരം അന്നം cibo mangiare খাদ্য আহার খাবার অন্ন alimento comida comer alimentos voedsel eten пища еда есть 食物 饮食 food eat eating',
+  'दान चन्दा દાન ദാനം dono elemosina দান limosna dádiva caridad caridade doação liefdadigheid gift благотворительность дар 布施 gåva gåvor allmosa allmosor lahja almu almuja antaminen عطاء العطاء عطية صدقة صدقات zawadi sadaka utoaji ukarimu sedekah pemberian derma خیرات دان سخاوت bağış cömertlik sadaka kyauta sadaka bayarwa بخشش بخشندگی صدقه dar daru dary hojność jałmużna ልግስና ስጦታ ምጽዋት 施 寄付 베풂 자선 보시 charity gift giving',
+  'श्रद्धा विश्वास आस्था శ్రద్ధ నమ్మకం நம்பிக்கை foi glaube શ્રદ્ધા વિશ્વાસ ശ്രദ്ധ വിശ്വാസം fede fiducia শ্রদ্ধা বিশ্বাস fe fé confianza geloof vertrouwen вера 信仰 إيمان الإيمان imani iman kepercayaan ایمان یقین عقیدہ inanç iman inançla bangaskiya imani ایمان wiara wiary wiarą እምነት እምነትን 信 信仰 믿음 신앙 faith trust',
+  'शंका सन्देह संशय शक సందేహం సంశయం ஐயம் சந்தேகம் doute zweifel શંકા સંશય સંદેહ സംശയം dubbio dubbî dubbi সংশয় সন্দেহ duda dudas dúvida dúvidas twijfel сомнение сомнения 怀疑 疑惑 شك الشك شكوك shaka mashaka ragu keraguan شک شکوک شبہ kuşku şüphe kuşkular shakka shakku شک دودلی تردید wątpliwość wątpliwości zwątpienie ጥርጣሬ ጥርጣሬን 疑 疑問 의심 의문 doubt doubts doubting',
   'अवतार जन्मन्छु जन्मिन्छु incarnation manifest',
-  'लुगा कपडा वस्त्र कपड़े कपड़ा బట్టలు వస్త్రాలు వస్త్రములను துணி துணிகள் துணிகளை vêtement vêtements kleider kleid વસ્ત્ર વસ્ત્રો કપડાં വസ്ത്രം വസ്ത്രങ്ങൾ വസ്ത്രങ്ങള് abito abiti vestiti vesti বস্ত্র কাপড় জামা ropa ropas vestido roupa roupas kleren kleding одежда одежду 衣服 ثياب ثيابه ملابس nguo mavazi pakaian baju clothes garments garment',
-  'स्वर्ग స్వర్గం స్వర్గము சுவர்க்கம் வானுலகு ciel સ્વર્ગ സ്വർഗ്ഗം സ്വർഗ്ഗ cielo paradiso স্বর্গ cielo paraíso céu hemel рай небо 天堂 天国 himmel سماء السماء جنة mbingu mbinguni peponi surga heaven', 'नरक नर्क నరకం నరక நரகம் நரகத்தின் enfer hölle નરક നരകം നരക inferno নরক infierno inferno hel ад 地狱 höllentor جحيم الجحيم jehanamu neraka hell',
-  'युद्ध लडाइँ लड्नु लड़ाई लड़ना యుద్ధం యుద్ధము போர் combat guerre kampf krieg યુદ્ધ લડાઈ લડવું യുദ്ധം യുദ്ധ പോര് പോരിൽ guerra battaglia combattere combatti যুদ্ধ লড়াই guerra batalla pelea batalha luta oorlog strijd vechten война битва сражаться 战争 战斗 作战 حرب الحرب قتال قاتل معركة المعركة vita kupigana pigana perang bertempur pertempuran peperangan war battle fight',
-  'मुक्ति मोक्ष మోక్షం మోక్షము ముక్తి விடுதலை மோக்ஷம் délivrance libération erlösung befreiung મોક્ષ મુક્તિ മോക്ഷം മുക്തി liberazione salvezza মোক্ষ মুক্তি liberación libertação liberação salvação bevrijding verlossing освобождение спасение 解脱 تحرر التحرر حرية خلاص uhuru ukombozi pembebasan kebebasan bebas liberation freedom salvation moksha',
-  'घमण्ड अहंकार अभिमान घमंड అహంకారం అహంకారము அகங்காரம் செருக்கு orgueil stolz hochmut અહંકાર અભિમાન ઘમંડ അഹങ്കാരം അഹംകാരം ഗർവ്വം orgoglio superbia egoismo অহংকার অহং গর্ব orgullo soberbia orgulho trots hoogmoed гордость гордыня эго 骄傲 傲慢 私我 ego كبرياء الكبرياء غرور الغرور تكبر kiburi majivuno umimi kesombongan sombong keakuan pride egoism arrogance',
-  'शत्रु वैरी दुश्मन శత్రువు శత్రువులు பகைவன் ennemi ennemis feind feinde શત્રુ વેરી દુશ્મન ശത്രു ശത്രുക്കൾ nemico nemici শত্রু enemigo enemigos inimigo inimigos vijand vijanden враг враги 敌人 عدو العدو أعداء adui maadui musuh musuhmu enemy enemies foe',
+  'लुगा कपडा वस्त्र कपड़े कपड़ा బట్టలు వస్త్రాలు వస్త్రములను துணி துணிகள் துணிகளை vêtement vêtements kleider kleid વસ્ત્ર વસ્ત્રો કપડાં വസ്ത്രം വസ്ത്രങ്ങൾ വസ്ത്രങ്ങള് abito abiti vestiti vesti বস্ত্র কাপড় জামা ropa ropas vestido roupa roupas kleren kleding одежда одежду 衣服 ثياب ثيابه ملابس nguo mavazi pakaian baju کپڑے کپڑا لباس giysi giysiler giysilerini elbise tufafi riga kaya جامه جامه‌های لباس szaty ubranie ubrania odzież ልብስ ልብሶች 服 衣 衣服 옷 의복 clothes garments garment',
+  'स्वर्ग స్వర్గం స్వర్గము சுவர்க்கம் வானுலகு ciel સ્વર્ગ സ്വർഗ്ഗം സ്വർഗ്ഗ cielo paradiso স্বর্গ cielo paraíso céu hemel рай небо 天堂 天国 himmel سماء السماء جنة mbingu mbinguni peponi surga جنت آسمان gök cennet göğe sama aljanna آسمان بهشت niebo nieba raj ሰማይ ገነት 天 天界 天国 하늘 천국 heaven', 'नरक नर्क నరకం నరక நரகம் நரகத்தின் enfer hölle નરક നരകം നരക inferno নরক infierno inferno hel ад 地狱 höllentor جحيم الجحيم jehanamu neraka جہنم دوزخ cehennem cehenneme jahannama دوزخ جهنم piekło piekła ሲኦል 地獄 지옥 hell',
+  'युद्ध लडाइँ लड्नु लड़ाई लड़ना యుద్ధం యుద్ధము போர் combat guerre kampf krieg યુદ્ધ લડાઈ લડવું യുദ്ധം യുദ്ധ പോര് പോരിൽ guerra battaglia combattere combatti যুদ্ধ লড়াই guerra batalla pelea batalha luta oorlog strijd vechten война битва сражаться 战争 战斗 作战 حرب الحرب قتال قاتل معركة المعركة vita kupigana pigana perang bertempur pertempuran peperangan جنگ لڑائی لڑو لڑنا savaş savaşmak savaşta yaƙi yaƙin جنگ نبرد بجنگ پیکار wojna walka walki walcz walczyć bitwa ጦርነት ውጊያ ተዋጋ 戦 戦争 싸움 전쟁 싸워라 싸우지 war battle fight',
+  'मुक्ति मोक्ष మోక్షం మోక్షము ముక్తి விடுதலை மோக்ஷம் délivrance libération erlösung befreiung મોક્ષ મુક્તિ മോക്ഷം മുക്തി liberazione salvezza মোক্ষ মুক্তি liberación libertação liberação salvação bevrijding verlossing освобождение спасение 解脱 تحرر التحرر حرية خلاص uhuru ukombozi pembebasan kebebasan bebas نجات آزادی مکتی موکش kurtuluş özgürlük kurtulmak yanci kuɓuta رهایی آزادی رستگاری wyzwolenie wyzwolenia wolność ነጻነት ነጻ 解 解放 解脱 自由 풀려남 해탈 자유 벗어남 liberation freedom salvation moksha',
+  'घमण्ड अहंकार अभिमान घमंड అహంకారం అహంకారము அகங்காரம் செருக்கு orgueil stolz hochmut અહંકાર અભિમાન ઘમંડ അഹങ്കാരം അഹംകാരം ഗർവ്വം orgoglio superbia egoismo অহংকার অহং গর্ব orgullo soberbia orgulho trots hoogmoed гордость гордыня эго 骄傲 傲慢 私我 ego كبرياء الكبرياء غرور الغرور تكبر kiburi majivuno umimi kesombongan sombong keakuan غرور گھمنڈ انا تکبر kibir gurur benlik girman alfahari غرور خودبینی تکبر pycha pychy buta duma zarozumiałość ትዕቢት ኩራት おごり 高慢 誇 うぬぼれ 교만 거만 자만 자랑 pride egoism arrogance',
+  'शत्रु वैरी दुश्मन శత్రువు శత్రువులు பகைவன் ennemi ennemis feind feinde શત્રુ વેરી દુશ્મન ശത്രു ശത്രുക്കൾ nemico nemici শত্রু enemigo enemigos inimigo inimigos vijand vijanden враг враги 敌人 عدو العدو أعداء adui maadui musuh musuhmu دشمن دشمنوں düşman düşmanlar düşmanı maƙiyi maƙiya دشمن دشمنان wróg wroga wrogowie wrogów ጠላት ጠላቶች 敵 적 원수 enemy enemies foe',
   'समान बराबर सम equal same alike',
-  'अल्छी आलस्य प्रमाद आलसी సోమరితనం trägheit faulheit આળસ પ્રમાદ അലസത മടി pigrizia indolenza ozio আলস্য অলস pereza indolencia preguiça luiheid лень 懒惰 كسل الكسل uvivu mvivu malas kemalasan laziness lazy sloth indolence',
-  'नदी नदियाँ नदियों नदीहरू నదులు నది ஆறு ஆறுகள் ஆறுகளும் நதி நதிகள் fleuve fleuves rivière flüsse fluss ströme strom નદી નદીઓ നദി നദികൾ നദികളും ആറ് fiume fiumi নদী নদীর নদীগুলি río ríos rio rios rivier rivieren река реки 河水 江河 河流 نهر النهر أنهار الأنهار mto mito sungai river rivers', 'समुद्र सागर సముద్రం సముద్రము సముద్రంలో கடல் கடலும் கடலில் கடலை mer océan meer ozean સમુદ્ર દરિયો સાગર കടൽ കടലും സമുദ്രം mare oceano সমুদ্র সাগর océano mar oceano zee oceaan море океан 大海 海洋 بحر البحر محيط bahari baharini samudra laut lautan ocean sea',
-  'पाप अधर्म పాపం పాపము பாவம் péché sünde sünden પાપ പાപം പാപ peccato peccati colpa পাপ pecado pecados culpa zonde zonden грех грехи 罪恶 إثم الإثم ذنب خطيئة dhambi uovu dosa berdosa sin evil', 'धर्म dharma righteousness',
+  'अल्छी आलस्य प्रमाद आलसी సోమరితనం trägheit faulheit આળસ પ્રમાદ അലസത മടി pigrizia indolenza ozio আলস্য অলস pereza indolencia preguiça luiheid лень 懒惰 كسل الكسل uvivu mvivu malas kemalasan سستی کاہلی سست tembellik tembel kasala lalaci تنبلی کاهلی lenistwo gnuśność gnuśności ስንፍና ሰነፍ 怠 怠惰 게으름 게으른 laziness lazy sloth indolence',
+  'नदी नदियाँ नदियों नदीहरू నదులు నది ஆறு ஆறுகள் ஆறுகளும் நதி நதிகள் fleuve fleuves rivière flüsse fluss ströme strom નદી નદીઓ നദി നദികൾ നദികളും ആറ് fiume fiumi নদী নদীর নদীগুলি río ríos rio rios rivier rivieren река реки 河水 江河 河流 نهر النهر أنهار الأنهار mto mito sungai دریا دریاؤں ندی ırmak ırmaklar nehir kogi koguna رود رودها رودخانه rzeka rzeki rzek ወንዝ ወንዞች 川 河 강 강물 강들 river rivers', 'समुद्र सागर సముద్రం సముద్రము సముద్రంలో கடல் கடலும் கடலில் கடலை mer océan meer ozean સમુદ્ર દરિયો સાગર കടൽ കടലും സമുദ്രം mare oceano সমুদ্র সাগর océano mar oceano zee oceaan море океан 大海 海洋 بحر البحر محيط bahari baharini samudra laut lautan سمندر deniz okyanus denize teku دریا morze morza ocean oceanu ባሕር ውቅያኖስ 海 大海 바다 ocean sea',
+  'पाप अधर्म పాపం పాపము பாவம் péché sünde sünden પાપ പાപം പാപ peccato peccati colpa পাপ pecado pecados culpa zonde zonden грех грехи 罪恶 إثم الإثم ذنب خطيئة dhambi uovu dosa berdosa گناہ گناہوں پاپ günah günahlar günahlardan zunubi zunubai گناه گناهان grzech grzechu grzechy grzechów zło ኃጢአት ኃጢአትን በደል 罪 죄 잘못 sin evil', 'धर्म dharma righteousness',
 ].map(line => [...new Set(line.split(' ').map(stem))]);
 
 const ideaOf = new Map<string, string[]>();
@@ -189,7 +229,7 @@ export function createSearch(entries: Entry[]) {
   entries.forEach((e, n) => {
     for (const [field, weight] of FIELDS) {
       for (const w of new Set(words(e[field] ?? '').map(stem))) {
-        if (w.length < 2) continue;
+        if (!enough(w)) continue;
         let posting = index.get(w);
         if (!posting) index.set(w, (posting = new Map()));
         posting.set(n, Math.max(posting.get(n) ?? 0, weight));
@@ -214,7 +254,7 @@ export function createSearch(entries: Entry[]) {
       for (const [n, w] of posting) found.set(n, Math.max(found.get(n) ?? 0, w * factor * rarity));
     };
     add(word, 1);
-    if (word.length >= 3) for (const v of vocabulary) if (v !== word && v.startsWith(word)) add(v, 0.75);
+    if (word.length >= 3 || (word.length === 1 && HAN.test(word))) for (const v of vocabulary) if (v !== word && v.startsWith(word)) add(v, 0.75);
     for (const other of ideaOf.get(word) ?? []) if (other !== word) add(other, 0.6);
     if (!found.size && word.length >= 4) for (const v of vocabulary) if (within1(word, v)) add(v, 0.5);
     return found;
@@ -227,8 +267,8 @@ export function createSearch(entries: Entry[]) {
         .filter(e => (ref[2] ? e.id === `${+ref[1]}.${+ref[2]}` : e.id.startsWith(`${+ref[1]}.`)))
         .slice(0, limit).map(entry => ({ entry, score: 1 }));
     }
-    let terms = [...new Set(words(query).filter(w => !stop.has(fold(w))).map(stem))].filter(w => w.length > 1);
-    if (!terms.length) terms = [...new Set(words(query).map(stem))].filter(w => w.length > 1);
+    let terms = [...new Set(words(query).filter(w => !stop.has(fold(w))).map(stem))].filter(enough);
+    if (!terms.length) terms = [...new Set(words(query).map(stem))].filter(enough);
     if (!terms.length) return [];
 
     const scores = new Map<number, { sum: number; matched: number }>();
@@ -248,12 +288,16 @@ export function createSearch(entries: Entry[]) {
 
 /** Splits text into runs, marking the words that a query matched. */
 export function mark(text: string, query: string): { text: string; hit: boolean }[] {
-  const wanted = words(query).filter(w => !stop.has(fold(w))).map(stem).filter(w => w.length > 1);
+  const wanted = words(query).filter(w => !stop.has(fold(w))).map(stem).filter(enough);
   if (!wanted.length) return [{ text, hit: false }];
   const all = new Set(wanted.flatMap(w => [w, ...(ideaOf.get(w) ?? [])]));
   return text.split(/([\p{L}\p{M}\u200c\u200d]+)/u).filter(Boolean).flatMap(part => {
-    if (HAN.test(part)) {
-      const hits = [...part].map((c, i) => all.has(c + part[i + 1]) || all.has(part[i - 1] + c));
+    if (HAN.test(part) || KANA.test(part)) {
+      const hits: boolean[] = Array(part.length).fill(false);
+      for (const w of all) {
+        if (!w) continue;
+        for (let i = part.indexOf(w); i >= 0; i = part.indexOf(w, i + 1)) hits.fill(true, i, i + w.length);
+      }
       return [...part].reduce<{ text: string; hit: boolean }[]>((runs, c, i) => {
         if (i && hits[i] === hits[i - 1]) runs[runs.length - 1].text += c;
         else runs.push({ text: c, hit: hits[i] });

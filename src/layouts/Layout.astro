@@ -6,6 +6,8 @@ import '@fontsource-variable/anek-gujarati/wdth.css';
 import '@fontsource-variable/anek-bangla/wdth.css';
 import '@fontsource-variable/anek-malayalam/wdth.css';
 import '@fontsource-variable/vazirmatn/wght.css';
+import '@fontsource-variable/noto-nastaliq-urdu/wght.css';
+import '@fontsource-variable/noto-sans-ethiopic/wght.css';
 import '@fontsource/tiro-devanagari-sanskrit/devanagari.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin.css';
 import '@fontsource/tiro-devanagari-sanskrit/latin-ext.css';
@@ -108,6 +110,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 
   <footer class="site-footer">
     <p class="w" lang="ne">नेपाली काव्यानुवाद: सावित्री जङ्गम थापा, श्रीमद्भगवद् गीता त्रिवेणी (२०६५)।</p>
+    <p class="w" lang="ur">یہ ترجمہ اس سائٹ کے لیے مصنوعی ذہانت سے کیا گیا ہے، ابھی کسی قاری نے اسے نہیں جانچا۔</p>
     <p class="w" lang="gu">અનુવાદ: મોહનદાસ કરમચંદ ગાંધી, અનાસક્તિયોગ</p>
     <p class="w" lang="bn">অনুবাদ: ইন্টারন্যাশনাল গীতা সোসাইটি। <span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p class="w" lang="ta">மொழிபெயர்ப்பு: சி. சுப்பிரமணிய பாரதியார்</p>
@@ -121,10 +124,17 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     <p class="w" lang="nl">Vertaling: Philippe L. De Coster. <span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p class="w" lang="sv">Översättning: Nino Runeberg (1910).</p>
     <p class="w" lang="fi">Suomennos: Bhagavad Gitä, Herran laulu (Mystica, 1936), Annie Besantin mukaan.</p>
+    <p class="w" lang="pl">Przekład wykonany dla tej strony przez sztuczną inteligencję, jeszcze niesprawdzony przez czytelnika.</p>
+    <p class="w" lang="tr">Bu site için yapay zekâ ile yapılmış çeviri, henüz bir okur tarafından gözden geçirilmedi.</p>
     <p class="w" lang="id">Terjemahan untuk situs ini, dibuat dengan AI, belum diperiksa pembaca.</p>
     <p class="w" lang="sw">Tafsiri iliyofanywa kwa ajili ya tovuti hii kwa akili bandia (AI), bado haijakaguliwa na msomaji.</p>
+    <p class="w" lang="ha">Fassara don wannan shafi, da AI aka yi ta, ba mai karatu da ya duba ta tukuna.</p>
+    <p class="w" lang="am">ለዚህ ገጽ በሰው ሠራሽ አስተውሎት የተሠራ ትርጉም፣ ገና በአንባቢ ያልታየ።</p>
     <p class="w" lang="ru">Перевод: Максим Демченко. <span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p class="w" lang="ar">ترجمة أُعدّت لهذا الموقع بالذكاء الاصطناعي، ولم يراجعها قارئ بعد.</p>
+    <p class="w" lang="fa">ترجمه برای این سایت با هوش مصنوعی انجام شده و هنوز خواننده‌ای آن را بررسی نکرده است.</p>
+    <p class="w" lang="ja">このサイトのためにAIが作った翻訳です。まだ読者の確認を受けていません。</p>
+    <p class="w" lang="ko">이 사이트를 위해 인공지능이 만든 번역이며, 아직 독자가 확인하지 않았습니다.</p>
     <p class="w" lang="zh">翻译：王志成。<span lang="en">Text courtesy of American Gita Society (AGS), <a href="http://www.gita-society.com" target="_blank" rel="noopener">www.gita-society.com</a>.</span></p>
     <p>
       <T {...W.sanskritFrom} />
