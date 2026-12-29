@@ -7,6 +7,7 @@ export const W = {
   siteName: { ne: 'श्रीमद्भगवद्गीता', hi: 'श्रीमद्भगवद्गीता', te: 'శ్రీమద్భగవద్గీత', en: 'Bhagavad Gita', de: 'Bhagavadgita' },
   skip: { ne: 'मुख्य सामग्रीमा जानुहोस्', hi: 'मुख्य सामग्री पर जाएँ', te: 'ముఖ్య విషయానికి వెళ్ళండి', en: 'Skip to content', de: 'Zum Inhalt springen' },
   menu: { ne: 'मुख्य पानाहरू', hi: 'मुख्य पृष्ठ', te: 'ముఖ్య పేజీలు', en: 'Main pages', de: 'Hauptseiten' },
+  flag: { ne: 'नेपाल, leadtrade.app/doctor', hi: 'नेपाल, leadtrade.app/doctor', te: 'నేపాల్, leadtrade.app/doctor', en: 'Nepal, leadtrade.app/doctor', de: 'Nepal, leadtrade.app/doctor' },
   language: { ne: 'भाषा', hi: 'भाषा', te: 'భాష', en: 'Language', de: 'Sprache' },
   search: { ne: 'खोज', hi: 'खोज', te: 'వెతుకు', en: 'Search', de: 'Suche' },
   chapters: { ne: 'अध्याय', hi: 'अध्याय', te: 'అధ్యాయాలు', en: 'Chapters', de: 'Kapitel' },

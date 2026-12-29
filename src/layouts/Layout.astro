@@ -81,10 +81,12 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 <body>
   <a class="skip" href="#main"><T {...W.skip} /></a>
   <header class="site-header">
-    <a href={base} class="wordmark" >
-      <T {...W.gita} />
-      <img src={`${base}nepal-flag.gif`} alt="" class="flag" />
-    </a>
+    <div class="brand">
+      <a href={base} class="wordmark"><T {...W.gita} /></a>
+      <a href="https://leadtrade.app/doctor" class="flag-link" target="_blank" rel="noopener" data-label={JSON.stringify(W.flag)} aria-label={W.flag[DEFAULT_LANG]}>
+        <img src={`${base}nepal-flag.gif`} alt="" class="flag" width="50" height="68" />
+      </a>
+    </div>
     <nav data-label={JSON.stringify(W.menu)} aria-label={W.menu[DEFAULT_LANG]}>
       {links.map(l => (
         <a href={l.href} aria-current={here === l.href.replace(/\/$/, '') ? 'page' : undefined}><T {...l.words} /></a>

@@ -70,18 +70,17 @@ ol, ul { padding: 0; list-style: none; }
   gap: clamp(0.9rem, 3vw, 2.2rem);
   padding: 0.7rem var(--edge);
 }
+.brand { display: flex; align-items: center; margin-right: auto; }
 .wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-right: auto;
   color: var(--ink);
   font-size: 1.6rem;
   font-weight: 750;
   line-height: 1.5;
   text-decoration: none;
 }
-.flag { height: 1.45rem; width: auto; margin-top: -0.35rem; }
+/* the padding widens the area to tap, and the margin keeps the header its height */
+.flag-link { display: block; padding: 0.3rem 0.5rem; margin-block: -0.7rem -0.3rem; }
+.flag { display: block; height: 2.2rem; width: auto; }
 .site-header nav { display: flex; gap: clamp(0.8rem, 2.6vw, 1.9rem); }
 .site-header nav a {
   color: var(--ink);
@@ -426,7 +425,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   .site-header nav { gap: 0.7rem; }
   .site-header nav a { font-size: 0.95rem; }
   .wordmark { font-size: 1.35rem; }
-  .flag { height: 1.2rem; }
+  .flag { height: 1.85rem; }
   .lang { padding: 0.25rem 1.35rem 0 0.6rem; background-position: right 0.55rem center; }
   .river-label { min-width: 0; padding: 0; font-size: 0.78rem; font-stretch: 75%; }
   .river-label > .w { padding: 0; }
@@ -458,13 +457,15 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
   .key:first-of-type { margin-left: 0; }
 }
 
+/* room for the flag, three links and the language menu on a phone */
 @media (max-width: 480px) {
-  /* room for three links and the language menu */
-  .lang { max-width: 5.6rem; font-size: 0.85rem; }
-  .site-header, .site-header nav { gap: 0.55rem; }
-  .site-header nav a { font-size: 0.88rem; }
-  .wordmark { gap: 0.35rem; font-size: 1.2rem; }
-  html:is([data-lang='te'], [data-lang='de'], [data-lang='en']) .flag { display: none; }
+  .site-header { gap: 0.4rem; }
+  .site-header nav { gap: 0.55rem; }
+  .site-header nav a, .lang { font-size: 0.88rem; }
+  .lang { max-width: 5.6rem; padding-inline: 0.5rem 1.2rem; background-position: right 0.45rem center; }
+  .flag-link { padding-inline: 0.4rem; }
+  /* longer words, set in the narrow width of the same typeface */
+  html:is([data-lang='te'], [data-lang='en']) :is(.site-header nav a, .lang) { font-stretch: 80%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
