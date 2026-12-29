@@ -434,7 +434,7 @@ function part(chapter: number, verse: number | null) {
   return verse === null ? -1 : turns[chapter].filter(n => verse >= n).length;
 }
 
-export interface SceneOptions { chapter: number; verse?: number | null; focus: () => number; /** lower edge of the card standing in the sky, in pixels */ clear?: () => number; waterShare?: number }
+export interface SceneOptions { chapter: number; verse?: number | null; /** where the chariot stands, as a share of the width */ focus: (chapter: number, verse: number | null) => number; /** lower edge of the card standing in the sky, in pixels */ clear?: (chapter: number, verse: number | null) => number; /** width left open between cards on both sides, in pixels; 0 when they are not on both sides */ gap?: (chapter: number, verse: number | null) => number; /** how much of the height is water */ waterShare?: (chapter: number, verse: number | null) => number }
 
 /** Runs one canvas. The scene stands at its bottom and the sky fills whatever is above. */
 export class Scene {
@@ -460,6 +460,7 @@ export class Scene {
   private cx = 0;
   private pan = 0;
   private clear = 0;
+  private gap = 0;
   /** how far each army reaches, in scene units */
   private reach = [0, 0];
   private dpr = 1;
@@ -478,12 +479,13 @@ export class Scene {
 
   /** Goes to a chapter, or to a verse of it. Within a chapter the scene simply carries on. */
   show(chapter: number, verse: number | null = null) {
-    const same = chapter === this.chapter;
-    if (same && part(chapter, verse) === part(chapter, this.verse)) { this.verse = verse; return; }
+    const same = chapter === this.chapter, moved = (verse === null) !== (this.verse === null);
+    if (same && !moved && part(chapter, verse) === part(chapter, this.verse)) { this.verse = verse; return; }
     this.old = document.createElement('canvas');
     this.old.width = this.canvas.width; this.old.height = this.canvas.height;
     if (this.canvas.width) this.old.getContext('2d')!.drawImage(this.canvas, 0, 0);
     this.fade = this.running() ? 1 : 0; this.chapter = chapter; this.verse = verse;
+    if (this.w) this.place(); // the cards of the new page can stand elsewhere
     if (!same) this.age = this.still.matches ? 30 : 0;
     this.wake();
   }
@@ -500,11 +502,17 @@ export class Scene {
     if (box.width === this.w && box.height === this.h && dpr === this.dpr) return;
     this.w = box.width; this.h = box.height; this.dpr = dpr;
     for (const cv of [this.canvas, this.world]) { cv.width = Math.round(this.w * this.dpr); cv.height = Math.round(this.h * this.dpr); }
-    const water = Math.min(this.h * (this.o.waterShare ?? 0.27), 230);
+    this.place();
+  }
+
+  /** Where the bank, the chariot and the edge of the cards are in this window. */
+  private place() {
+    const water = Math.min(this.h * (this.o.waterShare?.(this.chapter, this.verse) ?? 0.27), 230);
     this.g = Math.round(this.h - water);
     this.scale();
-    this.cx = this.w * this.o.focus();
-    this.clear = this.o.clear?.() ?? 0;
+    this.cx = this.w * this.o.focus(this.chapter, this.verse);
+    this.clear = this.o.clear?.(this.chapter, this.verse) ?? 0;
+    this.gap = this.o.gap?.(this.chapter, this.verse) ?? 0;
     this.armyKey = '';
   }
 
@@ -514,6 +522,8 @@ export class Scene {
     // narrow screens stay close and look slowly from one army to the other
     this.pan = this.w < 700 ? 150 : 22;
     this.u = Math.max(0.5, Math.min(2, Math.max(this.w / 820, Math.min(0.9, this.w / 500)), this.g / tall));
+    // what fills the sky fits between the cards; the cosmic form also stays below the header, while the tree grows from above it
+    if (this.gap) this.u = this.chapter === 11 ? Math.min(this.u, this.gap / 320, (this.g - 64) / tall) : Math.min(this.u, this.gap / 260);
     // the whole chariot stays below the first card
     if (this.clear) this.u = Math.max(0.58, Math.min(this.u, (this.g - this.clear) / 232));
   }
