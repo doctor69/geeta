@@ -3,12 +3,18 @@ import nepali from '../data/nepali.json';
 import poem from '../data/nepali-poem.json';
 import hindi from '../data/translations/hi.json';
 import gujarati from '../data/translations/gu.json';
+import bengali from '../data/translations/bn.json';
 import tamil from '../data/translations/ta.json';
+import spanish from '../data/translations/es.json';
+import portuguese from '../data/translations/pt.json';
 import french from '../data/translations/fr.json';
 import telugu from '../data/translations/te.json';
 import malayalam from '../data/translations/ml.json';
 import italian from '../data/translations/it.json';
 import german from '../data/translations/de.json';
+import dutch from '../data/translations/nl.json';
+import russian from '../data/translations/ru.json';
+import chinese from '../data/translations/zh.json';
 import chapterWords from '../data/chapters.json';
 import englishFixes from '../data/english-fixes.json';
 import type { Lang, Words } from './languages';
@@ -62,18 +68,26 @@ export const verses: Verse[] = gita.verses.map(v => ({
     ne: byId<string>(nepali)[v.id],
     hi: byId<string>(hindi)[v.id],
     gu: byId<string>(gujarati)[v.id],
+    bn: byId<string>(bengali)[v.id],
     ta: byId<string>(tamil)[v.id],
     te: byId<string>(telugu)[v.id],
     ml: byId<string>(malayalam)[v.id],
     en: byId<string>(englishFixes)[v.id] ?? stripRef(v.en),
+    es: byId<string>(spanish)[v.id],
+    pt: byId<string>(portuguese)[v.id],
     fr: byId<string>(french)[v.id],
     it: byId<string>(italian)[v.id],
     de: byId<string>(german)[v.id],
+    nl: byId<string>(dutch)[v.id],
+    ru: byId<string>(russian)[v.id],
+    zh: byId<string>(chinese)[v.id],
   },
   own: [
     ...(v.id in englishFixes ? ['en'] : []),
     ...(['1.13', '2.23', '16.2'].includes(v.id) ? ['te'] : []),
-    ...(v.id === '13.1' ? ['gu', 'fr', 'de'] : []),
+    ...(v.id === '13.1' ? ['gu', 'bn', 'pt', 'fr', 'de', 'ru', 'zh'] : []),
+    ...(/^8\.2[4-8]$/.test(v.id) ? ['pt'] : []),
+    ...(/^14\.2[45]$/.test(v.id) ? ['zh'] : []),
   ] as Lang[],
   poem: byId<string[][]>(poem)[v.id] ?? [],
   enAll: v.en_all,

@@ -3,13 +3,19 @@ export const LANGS = [
   { code: 'ne', name: 'नेपाली', digits: 0x0966 },
   { code: 'hi', name: 'हिन्दी', digits: 0x0966 },
   { code: 'gu', name: 'ગુજરાતી', digits: 0 },
+  { code: 'bn', name: 'বাংলা', digits: 0x09e6 },
   { code: 'ta', name: 'தமிழ்', digits: 0 },
   { code: 'te', name: 'తెలుగు', digits: 0 },
   { code: 'ml', name: 'മലയാളം', digits: 0 },
   { code: 'en', name: 'English', digits: 0 },
+  { code: 'es', name: 'Español', digits: 0 },
+  { code: 'pt', name: 'Português', digits: 0 },
   { code: 'fr', name: 'Français', digits: 0 },
   { code: 'it', name: 'Italiano', digits: 0 },
   { code: 'de', name: 'Deutsch', digits: 0 },
+  { code: 'nl', name: 'Nederlands', digits: 0 },
+  { code: 'ru', name: 'Русский', digits: 0 },
+  { code: 'zh', name: '中文', digits: 0 },
 ] as const;
 
 export type Lang = (typeof LANGS)[number]['code'];

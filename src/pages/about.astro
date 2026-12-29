@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', ru: 'Об этом сайте', zh: '关于本站' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -66,6 +66,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>પાછળ કુરુક્ષેત્રની સવાર છે. દરેક અધ્યાયમાં રથ, બંને સેનાઓ અને આકાશ તે અધ્યાયની વાત પ્રમાણે બદલાય છે. આ ચિત્રો કલ્પના છે, શ્લોકોનો અર્થ નથી.</p>
     </div>
 
+    <div class="w" lang="bn">
+      <p>ভগবদ্গীতায় ১৮টি অধ্যায় ও ৭০১টি শ্লোক আছে: কুরুক্ষেত্রের যুদ্ধভূমিতে অর্জুনের প্রশ্ন আর শ্রীকৃষ্ণের উত্তর। এই সাইট তাঁদের জন্য, যাঁদের অর্থ মনে আছে কিন্তু শ্লোকটি নয়।</p>
+      <h2>কীভাবে খুঁজবেন</h2>
+      <ul>
+        <li>অর্থ লিখুন: <a href={`${base}?q=কর্মের ফল`}>কর্মের ফল</a></li>
+        <li>মনের কথা লিখুন: <a href={`${base}?q=মন চঞ্চল`}>মন চঞ্চল</a></li>
+        <li>কাহিনি বা উপমা লিখুন: <a href={`${base}?q=পুরানো বস্ত্র`}>পুরানো বস্ত্র</a></li>
+        <li>শ্লোকের সংখ্যা বা সংস্কৃত শব্দ লিখুন: <a href={`${base}?q=২.৪৭`}>২.৪৭</a></li>
+      </ul>
+      <h2>বাংলা অনুবাদ</h2>
+      <p>এই অনুবাদ <a href="http://www.gita-society.com" target="_blank" rel="noopener">ইন্টারন্যাশনাল গীতা সোসাইটি</a>র, রামানন্দ প্রসাদের ইংরেজি অনুবাদ থেকে করা। সোসাইটি অবাণিজ্যিক ব্যবহারের অনুমতি দেয়। আমরা অনেক বানানের ভুল ঠিক করেছি, পাঠে থেকে যাওয়া কয়েকটি ইংরেজি শব্দ সরিয়েছি এবং ৮.৩ শ্লোকের একটি ইংরেজি বাক্য বাংলায় লিখেছি। তবু কিছু ভুল থাকতে পারে। যেখানে কয়েকটি শ্লোকের অনুবাদ একসঙ্গে আছে, সেখানে শুরুতে তাদের সংখ্যা লেখা আছে। শ্লোক ১৩.১ বইটিতে নেই। সেই শ্লোক এবং শ্লোকগুলির চারপাশের কথা এই সাইটের জন্য এআই (Claude)-এর সাহায্যে লেখা। ভুল পেলে <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">এখানে জানান</a>।</p>
+      <h2>সংস্কৃত পাঠ</h2>
+      <p>সংস্কৃত পাঠ <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> থেকে নেওয়া।</p>
+      <h2>নদী ও সমুদ্র</h2>
+      <p>প্রথম পাতার আঠারোটি নদী হল আঠারোটি অধ্যায়, আর প্রতিটি ধারা একটি শ্লোক। ছবিটি এসেছে <a href={`${base}verse/2/70`}>শ্লোক ২.৭০</a> থেকে। খুঁজলে পাওয়া শ্লোকগুলির ধারা জ্বলে ওঠে।</p>
+      <p>পিছনে কুরুক্ষেত্রের সকাল। প্রতিটি অধ্যায়ে রথ, দুই সেনা আর আকাশ সেই অধ্যায়ের কথা অনুযায়ী বদলায়। এই ছবিগুলি কল্পনা, শ্লোকের অর্থ নয়।</p>
+    </div>
+
     <div class="w" lang="ta">
       <p>பகவத் கீதையில் 18 அத்தியாயங்களும் 701 சுலோகங்களும் உள்ளன. குருக்ஷேத்திரப் போர்க்களத்தில் அர்ஜுனன் கேட்ட கேள்விகளும் ஸ்ரீகிருஷ்ணன் அளித்த பதில்களும் இவை. பொருள் நினைவிருந்து சுலோகம் மறந்தவர்களுக்காக இந்தத் தளம்.</p>
       <h2>எப்படித் தேடுவது</h2>
@@ -100,6 +118,42 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>నదులు, సముద్రం</h2>
       <p>మొదటి పేజీలోని పద్దెనిమిది నదులు పద్దెనిమిది అధ్యాయాలు, ప్రతి పాయ ఒక శ్లోకం. ఈ చిత్రం <a href={`${base}verse/2/70`}>శ్లోకం 2.70</a> నుండి వచ్చింది. వెతికినప్పుడు దొరికిన శ్లోకాల పాయలు వెలుగుతాయి.</p>
       <p>వెనుక కనిపించేది కురుక్షేత్రంలో ఉదయం. ప్రతి అధ్యాయంలో రథం, రెండు సేనలు, ఆకాశం ఆ అధ్యాయానికి తగ్గట్టు మారుతాయి. ఈ చిత్రాలు ఊహ మాత్రమే, శ్లోకాల అర్థం కాదు.</p>
+    </div>
+
+    <div class="w" lang="es">
+      <p>La Bhagavad Gita tiene 18 capítulos y 701 versos: las preguntas de Arjuna en el campo de batalla de Kurukshetra y las respuestas de Krishna. Este sitio es para quien recuerda un sentido, pero no el verso.</p>
+      <h2>Cómo buscar</h2>
+      <ul>
+        <li>Escribe el sentido: <a href={`${base}?q=el fruto de la acción`}>el fruto de la acción</a></li>
+        <li>Escribe lo que sientes: <a href={`${base}?q=la mente es inquieta`}>la mente es inquieta</a></li>
+        <li>Escribe una imagen: <a href={`${base}?q=cambiar las ropas viejas`}>cambiar las ropas viejas</a></li>
+        <li>Escribe un número o una palabra sánscrita: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>La traducción española</h2>
+      <p>La traducción es de Federico Climent Terrer (1860–1935) y está en el dominio público. El texto viene de una edición digital reciente de su libro en <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, que puede contener pequeños cambios de sus editores. Las notas no están aquí. A nuestra copia le faltaba el final del verso 11.55 («libre de apego…»): lo completamos con ayuda de IA (Claude), igual que las palabras alrededor de los versos. Si encuentras un error, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">avísanos aquí</a>.</p>
+      <h2>El texto sánscrito</h2>
+      <p>El texto sánscrito viene de <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Los ríos y el mar</h2>
+      <p>Los dieciocho ríos de la primera página son los dieciocho capítulos, y cada hilo es un verso. La imagen viene del <a href={`${base}verse/2/70`}>verso 2.70</a>. Al buscar, se iluminan los hilos de los versos encontrados.</p>
+      <p>Detrás del texto está la mañana en Kurukshetra. En cada capítulo, el carro, los dos ejércitos y el cielo cambian con lo que se dice. Estas imágenes son imaginarias, no explican los versos.</p>
+    </div>
+
+    <div class="w" lang="pt">
+      <p>A Bhagavad Gita tem 18 capítulos e 701 versos: as perguntas de Arjuna no campo de batalha de Kurukshetra e as respostas de Krishna. Este site é para quem se lembra de um sentido, mas não do verso.</p>
+      <h2>Como buscar</h2>
+      <ul>
+        <li>Escreva o sentido: <a href={`${base}?q=o fruto do trabalho`}>o fruto do trabalho</a></li>
+        <li>Escreva o que você sente: <a href={`${base}?q=a mente é instável`}>a mente é instável</a></li>
+        <li>Escreva uma imagem: <a href={`${base}?q=trocar as roupas velhas`}>trocar as roupas velhas</a></li>
+        <li>Escreva um número ou uma palavra em sânscrito: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>A tradução portuguesa</h2>
+      <p>A tradução é de Swami Krishna Priya Ananda Saraswati (Olavo O. Desimon), feita a partir do inglês de Ramananda Prasad e publicada pela <a href="http://www.gita-society.com" target="_blank" rel="noopener">International Gita Society</a>, que permite o uso não comercial. Os comentários do livro não estão aqui. Corrigimos alguns erros de digitação e, em alguns versos, a palavra “sexual” onde o sentido é “sensual”, dos sentidos. Onde o livro traduz vários versos juntos, os números estão no início. Os versos 8.24 a 8.28 faltam na nossa cópia e o 13.1 não está no livro: foram escritos para este site com ajuda de IA (Claude), assim como as palavras ao redor dos versos. Se encontrar um erro, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">avise aqui</a>.</p>
+      <h2>O texto sânscrito</h2>
+      <p>O texto sânscrito vem de <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Os rios e o mar</h2>
+      <p>Os dezoito rios da primeira página são os dezoito capítulos, e cada fio é um verso. A imagem vem do <a href={`${base}verse/2/70`}>verso 2.70</a>. Ao buscar, os fios dos versos encontrados se iluminam.</p>
+      <p>Atrás do texto está a manhã em Kurukshetra. Em cada capítulo, o carro, os dois exércitos e o céu mudam com o que é dito. Estas imagens são imaginárias, não explicam os versos.</p>
     </div>
 
     <div class="w" lang="fr">
@@ -154,6 +208,60 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>Die Flüsse und das Meer</h2>
       <p>Die achtzehn Flüsse auf der ersten Seite sind die achtzehn Kapitel, und jeder Strang ist ein Vers. Das Bild stammt aus <a href={`${base}verse/2/70`}>Vers 2.70</a>. Bei einer Suche leuchten die Stränge der gefundenen Verse auf.</p>
       <p>Hinter den Karten liegt der Morgen von Kurukshetra. In jedem Kapitel ändern sich der Wagen, die beiden Heere und der Himmel mit dem, was gesagt wird. Diese Bilder sind erdacht und keine Deutung der Verse.</p>
+    </div>
+
+    <div class="w" lang="nl">
+      <p>De Bhagavad Gita heeft 18 hoofdstukken en 701 verzen: de vragen van Arjuna op het slagveld van Kurukshetra en de antwoorden van Krishna. Deze site is voor wie de betekenis nog weet, maar niet het vers.</p>
+      <h2>Hoe je zoekt</h2>
+      <ul>
+        <li>Schrijf de betekenis: <a href={`${base}?q=de vruchten van het werk`}>de vruchten van het werk</a></li>
+        <li>Schrijf wat je voelt: <a href={`${base}?q=de geest is rusteloos`}>de geest is rusteloos</a></li>
+        <li>Schrijf een beeld: <a href={`${base}?q=oude kleren afleggen`}>oude kleren afleggen</a></li>
+        <li>Schrijf een nummer of een woord in het Sanskriet: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>De Nederlandse vertaling</h2>
+      <p>De vertaling is van Philippe L. De Coster, uitgegeven door de <a href="http://www.gita-society.com" target="_blank" rel="noopener">International Gita Society</a>, die niet-commercieel gebruik toestaat. De toelichtingen uit het boek staan hier niet. We hebben enkele tikfouten verbeterd, de duur van een dag van Brahma in 8.17 rechtgezet, en Sanskrietnamen eenvoudiger gespeld, zoals Krishna. Waar het boek verzen samen vertaalt, staan de nummers vooraan. De woorden rond de verzen zijn voor deze site geschreven met hulp van AI (Claude). Zie je een fout, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">meld die dan hier</a>.</p>
+      <h2>De Sanskriettekst</h2>
+      <p>De Sanskriettekst komt van <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>De rivieren en de zee</h2>
+      <p>De achttien rivieren op de eerste pagina zijn de achttien hoofdstukken, en elke draad is een vers. Het beeld komt uit <a href={`${base}verse/2/70`}>vers 2.70</a>. Als je zoekt, lichten de draden van de gevonden verzen op.</p>
+      <p>Achter de tekst is het ochtend in Kurukshetra. In elk hoofdstuk veranderen de wagen, de twee legers en de lucht met wat er wordt gezegd. Deze beelden zijn verzonnen, ze leggen de verzen niet uit.</p>
+    </div>
+
+    <div class="w" lang="ru">
+      <p>В Бхагавад-гите 18 глав и 701 стих: вопросы Арджуны на поле битвы Курукшетра и ответы Кришны. Этот сайт для тех, кто помнит смысл, но не помнит стих.</p>
+      <h2>Как искать</h2>
+      <ul>
+        <li>Напишите смысл: <a href={`${base}?q=плоды деятельности`}>плоды деятельности</a></li>
+        <li>Напишите, что чувствуете: <a href={`${base}?q=ум беспокоен`}>ум беспокоен</a></li>
+        <li>Напишите образ: <a href={`${base}?q=старая одежда`}>старая одежда</a></li>
+        <li>Напишите номер или слово на санскрите: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Русский перевод</h2>
+      <p>Перевод Максима Демченко сделан с английского перевода Рамананды Прасада и издан <a href="http://www.gita-society.com" target="_blank" rel="noopener">Международным обществом Гиты</a>, которое разрешает некоммерческое использование. Комментариев из книги здесь нет. Мы исправили несколько опечаток, а в стихе 17.25 – смысл: «не ища вознаграждения». Где в книге несколько стихов переведены вместе, их номера стоят в начале. Стиха 13.1 в книге нет: он написан для этого сайта с помощью ИИ (Claude), как и слова вокруг стихов. Если найдёте ошибку, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">сообщите здесь</a>.</p>
+      <h2>Санскритский текст</h2>
+      <p>Санскритский текст взят с сайта <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Реки и море</h2>
+      <p>Восемнадцать рек на первой странице – это восемнадцать глав, а каждая струя – стих. Этот образ взят из <a href={`${base}verse/2/70`}>стиха 2.70</a>. При поиске струи найденных стихов загораются.</p>
+      <p>За текстом – утро на Курукшетре. В каждой главе колесница, два войска и небо меняются вместе с тем, о чём говорится. Эти картины воображаемые, они не толкуют стихи.</p>
+    </div>
+
+    <div class="w" lang="zh">
+      <p>薄伽梵歌有18章、701节诗：阿周那在俱卢之野战场上的提问，和克里希那的回答。本站为那些记得意思、却忘了是哪一节的人而做。</p>
+      <h2>怎样搜索</h2>
+      <ul>
+        <li>写下意思：<a href={`${base}?q=行动的结果`}>行动的结果</a></li>
+        <li>写下你的心情：<a href={`${base}?q=心意不安`}>心意不安</a></li>
+        <li>写下一个比喻：<a href={`${base}?q=旧衣服`}>旧衣服</a></li>
+        <li>写下编号或梵文词：<a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>中文译文</h2>
+      <p>译文出自王志成，译自拉玛南达·普拉萨德的英译本，由<a href="http://www.gita-society.com" target="_blank" rel="noopener">国际薄伽梵歌协会</a>发布，协会允许非商业使用。书中的注释没有收入。原书把几节合译时，开头写有它们的编号。我们手中的文本缺少14.24和14.25两节，书中也没有13.1节，这几节以及诗节周围的文字都是借助人工智能（Claude）为本站撰写的。如发现错误，<a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">请在这里告诉我们</a>。</p>
+      <h2>梵文原文</h2>
+      <p>梵文原文来自<a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>。</p>
+      <h2>江河与大海</h2>
+      <p>首页的十八条河就是十八章，每一条细流是一节诗。这个画面出自<a href={`${base}verse/2/70`}>第2.70节</a>。搜索时，找到的诗节的细流会亮起来。</p>
+      <p>文字背后是俱卢之野的清晨。每一章里，战车、两军和天空都随所讲的内容而变化。这些画面出于想象，并不是对诗节的解释。</p>
     </div>
 
     <div class="w" lang="ml">

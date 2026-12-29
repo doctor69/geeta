@@ -1,6 +1,6 @@
 # Geeta
 
-Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Tamil, Telugu, Malayalam, English, French, Italian or German. Live at https://doctor69.github.io/geeta/
+Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Bengali, Tamil, Telugu, Malayalam, English, Spanish, Portuguese, French, Italian, German, Dutch, Russian or Chinese. Live at https://doctor69.github.io/geeta/
 
 ```sh
 npm install
@@ -23,9 +23,15 @@ npm run build    # static site in dist/, including a link preview picture for ev
 | `src/data/translations/gu.json` | Gujarati by M. K. Gandhi (*Anasaktiyog*, 1930; died 1948), public domain, typed copy from [Gujarati Wikisource](https://gu.wikisource.org), corrected against the printed book. Verses he translated together each carry the whole text, with their numbers in front. 13.1 is not in his book and is made with AI help. |
 | `src/data/translations/ml.json` | Malayalam verse by Kodungallur Kunjikkuttan Thampuran (died 1913), public domain, from the e-book by [malayalamebooks.org](https://malayalamebooks.org), a few typing mistakes corrected |
 | `src/data/translations/it.json` | Italian by Angelo Maria Pizzagalli (Carabba, 1922; died 1944), public domain, read by machine from the scan on [archive.org](https://archive.org) and corrected against the pages |
+| `src/data/translations/es.json` | Spanish by Federico Climent Terrer (died 1935), public domain, from a recent digital edition on [archive.org](https://archive.org). The end of 11.55 was missing there and is completed with AI help. |
+| `src/data/translations/pt.json` | Portuguese by Swami Krishna Priya Ananda Saraswati (Olavo O. Desimon), from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 8.24 to 8.28 are missing in the PDF, and 13.1 is not in the book; these are made with AI help. Typing mistakes corrected, and "sexual" changed to "sensual" where the senses are meant (5.21, 5.22, 6.3-4, 16.12, 16.16, 18.38). |
+| `src/data/translations/nl.json` | Dutch by Philippe L. De Coster, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. Some typing mistakes and the figure in 8.17 corrected, Sanskrit names spelled more simply. |
+| `src/data/translations/ru.json` | Russian by Maxim Demchenko, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1 is not in the book and is made with AI help. A few typing mistakes corrected, and the sense of 17.25. |
+| `src/data/translations/zh.json` | Chinese (simplified) by Wang Zhicheng, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. 13.1, 14.24 and 14.25 are not in the PDF and are made with AI help. |
+| `src/data/translations/bn.json` | Bengali, translator not named, from the [International Gita Society](http://www.gita-society.com), made from Ramananda Prasad's English. **Non-commercial use only**, and the credit line "Text courtesy of American Gita Society (AGS), www.gita-society.com." must stay on the site. Many spelling mistakes corrected, leftover English words removed, one English sentence in 8.3 translated. 13.1 is made with AI help. |
 | `src/data/english-fixes.json` | English for seven verses that the source lacks or has wrong |
 
-`scripts/build-translations.mjs` writes `hi`, `ta`, `te`, `fr` and `de` in `translations/`. The Gujarati, Malayalam and Italian files were prepared by hand from books, so edit them directly.
+`scripts/build-translations.mjs` writes `hi`, `ta`, `te`, `fr` and `de` in `translations/`. The other files there were prepared by hand from books, so edit them directly.
 
 ## Languages
 
