@@ -13,6 +13,8 @@ import malayalam from '../data/translations/ml.json';
 import italian from '../data/translations/it.json';
 import german from '../data/translations/de.json';
 import dutch from '../data/translations/nl.json';
+import swedish from '../data/translations/sv.json';
+import finnish from '../data/translations/fi.json';
 import russian from '../data/translations/ru.json';
 import chinese from '../data/translations/zh.json';
 import chapterWords from '../data/chapters.json';
@@ -79,13 +81,15 @@ export const verses: Verse[] = gita.verses.map(v => ({
     it: byId<string>(italian)[v.id],
     de: byId<string>(german)[v.id],
     nl: byId<string>(dutch)[v.id],
+    sv: byId<string>(swedish)[v.id],
+    fi: byId<string>(finnish)[v.id],
     ru: byId<string>(russian)[v.id],
     zh: byId<string>(chinese)[v.id],
   },
   own: [
     ...(v.id in englishFixes ? ['en'] : []),
     ...(['1.13', '2.23', '16.2'].includes(v.id) ? ['te'] : []),
-    ...(v.id === '13.1' ? ['gu', 'bn', 'pt', 'fr', 'de', 'ru', 'zh'] : []),
+    ...(v.id === '13.1' ? ['gu', 'bn', 'pt', 'fr', 'de', 'sv', 'ru', 'zh'] : []),
     ...(/^8\.2[4-8]$/.test(v.id) ? ['pt'] : []),
     ...(/^14\.2[45]$/.test(v.id) ? ['zh'] : []),
   ] as Lang[],
