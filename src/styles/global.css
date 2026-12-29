@@ -13,7 +13,7 @@
   --water-3: rgba(104, 146, 139, 0.7);
   --glint: #ffffff;
   --ring: #d9ecea;
-  --text: 'Anek Devanagari Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --verse: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', Georgia, serif;
   --card: rgba(252, 254, 252, 0.94);
   --edge: clamp(1.1rem, 5vw, 4.5rem);
@@ -33,10 +33,17 @@ body {
 }
 main { flex: 1; }
 
-html[data-lang='ne'] .en, html[data-lang='en'] .ne { display: none; }
+/* every page holds all languages and shows only the chosen one */
+html[data-lang='ne'] .w:not(:lang(ne)),
+html[data-lang='hi'] .w:not(:lang(hi)),
+html[data-lang='te'] .w:not(:lang(te)),
+html[data-lang='en'] .w:not(:lang(en)),
+html[data-lang='de'] .w:not(:lang(de)) { display: none; }
+/* the search box is built in Nepali and turns to the reader's language when its script starts */
+html:not([data-lang='ne']) astro-island[ssr] :is(form, .examples) { visibility: hidden; }
 
 a { color: var(--river); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 3px; }
 ::selection { background: var(--marigold); color: #0d343b; }
@@ -89,12 +96,17 @@ ol, ul { padding: 0; list-style: none; }
 .lang {
   border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
   border-radius: 99px;
-  background: none;
   color: var(--ink);
-  padding: 0.3rem 0.85rem 0.05rem;
+  padding: 0.3rem 1.75rem 0.05rem 0.85rem;
   font-size: 0.95rem;
+  line-height: 1.75;
+  appearance: none;
+  field-sizing: content;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230d343b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 0.6rem;
 }
-.lang:hover { background: var(--ink); color: var(--mist); }
+.lang:hover { border-color: var(--ink); }
+.lang option { background: #fff; color: var(--ink); }
 
 .site-footer {
   padding: 1.6rem var(--edge) 2rem;
@@ -174,7 +186,7 @@ body:has(.scene) .site-header { width: calc(100% - 2 * var(--edge)); max-width: 
   line-height: 1.4;
   text-decoration: none;
 }
-.river-label > .ne, .river-label > .en { background: #fafdfb; border-radius: 99px; padding: 0 0.25em; }
+.river-label > .w { background: #fafdfb; border-radius: 99px; padding: 0 0.25em; }
 .river-name {
   position: absolute;
   top: 1.7rem;
@@ -336,7 +348,8 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .verse-list a:hover .verse-meaning { color: var(--ink); }
 
 .turn { display: flex; justify-content: space-between; gap: 1rem; }
-.turn a { text-decoration: none; line-height: 1.5; }
+.turn a { min-width: 0; text-decoration: none; line-height: 1.5; }
+.over h1, .turn strong { overflow-wrap: anywhere; }
 .turn strong { display: block; font-size: 1.2rem; font-weight: 650; color: var(--ink); }
 .turn a:hover strong { text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: 0.3em; }
 .turn-next { margin-left: auto; text-align: right; }
@@ -386,17 +399,15 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 
 .readings { display: flex; flex-direction: column; gap: 1.1rem; }
 .readings h2 { color: var(--river); margin-bottom: 0.5rem; }
-.plain p { font-size: 1.28rem; line-height: 1.75; }
+.plain .text { font-size: 1.28rem; line-height: 1.75; }
 .poem p:not(.credit, .none) { font: 1.22rem/1.85 var(--verse); }
 .poem p + p { margin-top: 0.9rem; }
-.poem span:not(.ne, .en) { display: block; }
-.poem .credit { font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+.poem span { display: block; }
+.readings .credit { margin-top: 0.7rem; font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
 .none { color: var(--ink-soft); }
-.roman p { font: italic 1.05rem/1.8 var(--verse); font-style: normal; }
-.roman p span { display: block; }
-html[data-lang='en'] .english { order: -2; }
-html[data-lang='en'] .english p { font-size: 1.22rem; }
-html[data-lang='en'] .roman { order: -1; }
+.roman { margin-top: 0.4rem; color: var(--ink-soft); font: 0.95rem/1.6 var(--verse); }
+.roman span { display: block; }
+.text :lang(de) { white-space: pre-line; }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
 .step { display: flex; gap: 0.6rem; }
@@ -411,12 +422,14 @@ html[data-lang='en'] .roman { order: -1; }
 .prose li { padding: 0.15rem 0; }
 
 @media (max-width: 760px) {
-  .site-header { flex-wrap: nowrap; }
+  .site-header { flex-wrap: nowrap; gap: 0.7rem; }
+  .site-header nav { gap: 0.7rem; }
+  .site-header nav a { font-size: 0.95rem; }
   .wordmark { font-size: 1.35rem; }
   .flag { height: 1.2rem; }
-  .lang { padding: 0.25rem 0.6rem 0; }
+  .lang { padding: 0.25rem 1.35rem 0 0.6rem; background-position: right 0.55rem center; }
   .river-label { min-width: 0; padding: 0; font-size: 0.78rem; font-stretch: 75%; }
-  .river-label > .ne, .river-label > .en { padding: 0; }
+  .river-label > .w { padding: 0; }
   .examples li:nth-child(n + 4) { display: none; }
   .search-field button { padding: 0.55rem 0.85rem 0.25rem; }
   .chapter-list a { grid-template-columns: 2.5rem minmax(0, 1fr) 24%; column-gap: 0.7rem; min-height: 6rem; }
@@ -431,13 +444,27 @@ html[data-lang='en'] .roman { order: -1; }
   .verse-card { padding-block: 0.9rem; }
   .verse-card .crumb { margin-bottom: 0.2rem; }
   .shloka { margin-top: 0.3rem; }
+  .roman { margin-top: 0.2rem; font-size: 0.84rem; line-height: 1.5; }
   .metre { gap: 0.3rem 0.8rem; margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; }
+  /* the note stands beside the button, so the card keeps short */
+  .metre { flex-wrap: nowrap; }
+  .metre button { flex: none; }
+  .metre p { line-height: 1.4; }
   .metre button, .share button, .step a { font-size: 0.95rem; padding-inline: 0.8rem; }
   .share { gap: 0.5rem; margin-top: 0.7rem; }
   .step { gap: 0.5rem; }
   .key { margin-left: 0.5rem; }
   .verse-num { min-width: 2rem; height: 2rem; line-height: 2.05rem; padding: 0 0.25rem; }
   .key:first-of-type { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  /* room for three links and the language menu */
+  .lang { max-width: 5.6rem; font-size: 0.85rem; }
+  .site-header, .site-header nav { gap: 0.55rem; }
+  .site-header nav a { font-size: 0.88rem; }
+  .wordmark { gap: 0.35rem; font-size: 1.2rem; }
+  html:is([data-lang='te'], [data-lang='de'], [data-lang='en']) .flag { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

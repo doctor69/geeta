@@ -1,5 +1,6 @@
 ---
 import T from './T.astro';
+import { W } from '../lib/words';
 /**
  * The riverbank at Kurukshetra as it is in one chapter. It fills the window behind the page and
  * stays there while the cards move over it. It also stays when the reader goes to another page with a
@@ -13,8 +14,8 @@ const { chapter, verse } = Astro.props;
   <div class="opening">
     <slot />
     <button type="button" class="scene-pause" aria-pressed="false">
-      <span class="when-moving"><T ne="रोक्नुहोस्" en="Pause" /></span>
-      <span class="when-paused"><T ne="चलाउनुहोस्" en="Play" /></span>
+      <span class="when-moving"><T {...W.pause} /></span>
+      <span class="when-paused"><T {...W.play} /></span>
     </button>
   </div>
   <slot name="after" />
