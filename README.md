@@ -1,6 +1,6 @@
 # Geeta
 
-Search the Bhagavad Gita by meaning, in Nepali, Hindi, Tamil, Telugu, English, French or German. Live at https://doctor69.github.io/geeta/
+Search the Bhagavad Gita by meaning, in Nepali, Hindi, Gujarati, Tamil, Telugu, Malayalam, English, French, Italian or German. Live at https://doctor69.github.io/geeta/
 
 ```sh
 npm install
@@ -20,9 +20,12 @@ npm run build    # static site in dist/, including a link preview picture for ev
 | `src/data/translations/te.json` | Telugu from [Telugu Wikisource](https://te.wikisource.org), CC BY-SA 4.0, with stray commentary removed. This file stays under CC BY-SA 4.0. 1.13, 2.23 and 16.2 were unfinished there and are made with AI help. |
 | `src/data/translations/fr.json` | French by Émile Senart (1922), public domain, from [French Wikisource](https://fr.wikisource.org). 13.1 is not in his edition and is made with AI help. |
 | `src/data/translations/de.json` | German verse by Leopold von Schroeder (1912), public domain. 13.1 is not in his edition and is made with AI help. |
+| `src/data/translations/gu.json` | Gujarati by M. K. Gandhi (*Anasaktiyog*, 1930; died 1948), public domain, typed copy from [Gujarati Wikisource](https://gu.wikisource.org), corrected against the printed book. Verses he translated together each carry the whole text, with their numbers in front. 13.1 is not in his book and is made with AI help. |
+| `src/data/translations/ml.json` | Malayalam verse by Kodungallur Kunjikkuttan Thampuran (died 1913), public domain, from the e-book by [malayalamebooks.org](https://malayalamebooks.org), a few typing mistakes corrected |
+| `src/data/translations/it.json` | Italian by Angelo Maria Pizzagalli (Carabba, 1922; died 1944), public domain, read by machine from the scan on [archive.org](https://archive.org) and corrected against the pages |
 | `src/data/english-fixes.json` | English for seven verses that the source lacks or has wrong |
 
-`scripts/build-translations.mjs` writes the five files in `translations/`.
+`scripts/build-translations.mjs` writes `hi`, `ta`, `te`, `fr` and `de` in `translations/`. The Gujarati, Malayalam and Italian files were prepared by hand from books, so edit them directly.
 
 ## Languages
 

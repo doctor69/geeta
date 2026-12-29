@@ -2,10 +2,13 @@
 export const LANGS = [
   { code: 'ne', name: 'नेपाली', digits: 0x0966 },
   { code: 'hi', name: 'हिन्दी', digits: 0x0966 },
+  { code: 'gu', name: 'ગુજરાતી', digits: 0 },
   { code: 'ta', name: 'தமிழ்', digits: 0 },
   { code: 'te', name: 'తెలుగు', digits: 0 },
+  { code: 'ml', name: 'മലയാളം', digits: 0 },
   { code: 'en', name: 'English', digits: 0 },
   { code: 'fr', name: 'Français', digits: 0 },
+  { code: 'it', name: 'Italiano', digits: 0 },
   { code: 'de', name: 'Deutsch', digits: 0 },
 ] as const;
 
