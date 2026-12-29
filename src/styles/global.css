@@ -136,6 +136,9 @@ body:has(.scene) { background: none; }
 /* the words arrive while the river keeps flowing */
 .over { animation: arrive 0.24s ease-out; }
 @keyframes arrive { from { opacity: 0; } }
+/* from verse to verse the cards stay and only their words arrive */
+[data-turning] .over { animation: none; }
+[data-turning] :is(.shloka, .roman, .verse-top, .readings .card > *, .turn strong) { animation: arrive 0.24s ease-out; }
 .card {
   display: block;
   padding: clamp(1.1rem, 2.4vw, 1.7rem) clamp(1.1rem, 2.6vw, 1.9rem);

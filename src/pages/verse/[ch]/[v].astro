@@ -154,6 +154,25 @@ const metre = metreName(sung.map(l => l.parts));
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const rel = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
-    if (rel) document.querySelector<HTMLAnchorElement>(`.step a[rel=${rel}]`)?.click();
+    const link = rel && document.querySelector<HTMLAnchorElement>(`.step a[rel=${rel}]`);
+    if (!link) return;
+    e.preventDefault(); // or the language menu, if it was used last, would change the language too
+    link.click();
+  });
+
+  // From one verse to another only the words change: the page stays where the reader had scrolled to.
+  // Back and forward are left alone, because the browser remembers their place.
+  const isVerse = (url: URL) => /\/verse\/\d+\/\d+\/?$/.test(url.pathname);
+  document.addEventListener('astro:before-swap', e => {
+    if (!isVerse(e.from) || !isVerse(e.to)) return;
+    e.newDocument.documentElement.dataset.turning = '';
+    if (e.navigationType === 'traverse') return;
+    const top = scrollY;
+    const used = document.activeElement?.closest<HTMLElement>('.step a, .turn a');
+    const again = used && `.${used.parentElement!.classList.contains('step') ? 'step' : 'turn'} a[rel=${used.getAttribute('rel')}]`;
+    document.addEventListener('astro:after-swap', () => {
+      scrollTo({ top, behavior: 'instant' });
+      if (again) document.querySelector<HTMLElement>(again)?.focus({ preventScroll: true });
+    }, { once: true });
   });
 </script>
