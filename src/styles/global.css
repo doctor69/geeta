@@ -22,7 +22,7 @@
   --water-3: rgba(104, 146, 139, 0.7);
   --glint: #ffffff;
   --ring: #d9ecea;
-  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Anek Gujarati Variable', 'Anek Bangla Variable', 'Anek Malayalam Variable', 'Vazirmatn Variable', 'Hooked Latin', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --text: 'Anek Devanagari Variable', 'Anek Telugu Variable', 'Anek Tamil Variable', 'Anek Gujarati Variable', 'Anek Bangla Variable', 'Anek Malayalam Variable', 'Vazirmatn Variable', 'Hooked Latin', 'Noto Sans Ethiopic Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --verse: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', Georgia, serif;
   --card: rgba(252, 254, 252, 0.94);
   --edge: clamp(1.1rem, 5vw, 4.5rem);
@@ -42,6 +42,11 @@ body {
   font: 400 1.0625rem/1.75 var(--text);
 }
 main { flex: 1; }
+
+/* Anek has no ą, ę, ł and ś, so Polish is set in one font that has them all */
+html[data-lang='pl'] { --text: 'Vazirmatn Variable', system-ui, sans-serif; }
+/* Korean lines break between words, not inside them */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 
 /* every page holds all languages and shows only the chosen one */
 html[data-lang='ne'] .w:not(:lang(ne)),
@@ -66,6 +71,10 @@ html[data-lang='ur'] .w:not(:lang(ur)),
 html[data-lang='tr'] .w:not(:lang(tr)),
 html[data-lang='ha'] .w:not(:lang(ha)),
 html[data-lang='fa'] .w:not(:lang(fa)),
+html[data-lang='pl'] .w:not(:lang(pl)),
+html[data-lang='am'] .w:not(:lang(am)),
+html[data-lang='ja'] .w:not(:lang(ja)),
+html[data-lang='ko'] .w:not(:lang(ko)),
 html[data-lang='ru'] .w:not(:lang(ru)),
 html[data-lang='zh'] .w:not(:lang(zh)),
 html[data-lang='de'] .w:not(:lang(de)) { display: none; }
@@ -439,7 +448,7 @@ mark { background: #ffe2a6; color: inherit; border-radius: 0.2em; }
 .none { color: var(--ink-soft); }
 .roman { margin-top: 0.4rem; color: var(--ink-soft); font: 0.95rem/1.6 var(--verse); }
 .roman span { display: block; }
-.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(sv), :lang(fi), :lang(ar), :lang(sw), :lang(id), :lang(ur), :lang(tr), :lang(ha), :lang(fa), :lang(ru), :lang(zh)) { white-space: pre-line; }
+.text :is(:lang(de), :lang(fr), :lang(ta), :lang(gu), :lang(ml), :lang(it), :lang(bn), :lang(es), :lang(pt), :lang(nl), :lang(sv), :lang(fi), :lang(ar), :lang(sw), :lang(id), :lang(ur), :lang(tr), :lang(ha), :lang(fa), :lang(pl), :lang(am), :lang(ja), :lang(ko), :lang(ru), :lang(zh)) { white-space: pre-line; }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
 .step { display: flex; gap: 0.6rem; }

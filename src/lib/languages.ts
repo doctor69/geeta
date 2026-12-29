@@ -17,13 +17,17 @@ export const LANGS = [
   { code: 'nl', name: 'Nederlands', digits: 0 },
   { code: 'sv', name: 'Svenska', digits: 0 },
   { code: 'fi', name: 'Suomi', digits: 0 },
+  { code: 'pl', name: 'Polski', digits: 0 },
   { code: 'tr', name: 'Türkçe', digits: 0 },
   { code: 'id', name: 'Bahasa Indonesia', digits: 0 },
   { code: 'sw', name: 'Kiswahili', digits: 0 },
   { code: 'ha', name: 'Hausa', digits: 0 },
+  { code: 'am', name: 'አማርኛ', digits: 0 },
   { code: 'ru', name: 'Русский', digits: 0 },
   { code: 'ar', name: 'العربية', digits: 0 },
   { code: 'fa', name: 'فارسی', digits: 0x06f0 },
+  { code: 'ja', name: '日本語', digits: 0 },
+  { code: 'ko', name: '한국어', digits: 0 },
   { code: 'zh', name: '中文', digits: 0 },
 ] as const;
 
@@ -42,7 +46,7 @@ export const each = (make: (lang: Lang) => string) =>
   Object.fromEntries(codes.map(l => [l, make(l)])) as Words;
 
 /** Two parts of a title. */
-export const join = (lang: Lang, a: string, b: string) => a + (RTL.has(lang) ? '، ' : ', ') + b;
+export const join = (lang: Lang, a: string, b: string) => a + (RTL.has(lang) ? '، ' : lang === 'ja' ? '、' : lang === 'am' ? '፣ ' : ', ') + b;
 
 /** Numbers in the digits that readers of the language use. */
 export const num = (lang: Lang, n: string | number) => {

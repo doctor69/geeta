@@ -21,6 +21,7 @@
     "@fontsource-variable/anek-telugu": "^6.0.0",
     "@fontsource-variable/noto-nastaliq-urdu": "^6.0.0",
     "@fontsource-variable/noto-sans": "^6.0.1",
+    "@fontsource-variable/noto-sans-ethiopic": "^6.0.0",
     "@fontsource-variable/vazirmatn": "^6.0.1",
     "@fontsource/tiro-devanagari-sanskrit": "^6.0.1",
     "@resvg/resvg-js": "^2.6.2",

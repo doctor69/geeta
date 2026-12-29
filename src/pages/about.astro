@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', ur: 'اس سائٹ کے بارے میں', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', sv: 'Om webbplatsen', fi: 'Tietoa sivustosta', tr: 'Bu site hakkında', id: 'Tentang situs ini', sw: 'Kuhusu tovuti hii', ha: 'Game da wannan shafi', ru: 'Об этом сайте', ar: 'عن هذا الموقع', fa: 'دربارهٔ این سایت', zh: '关于本站' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', ur: 'اس سائٹ کے بارے میں', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', sv: 'Om webbplatsen', fi: 'Tietoa sivustosta', pl: 'O tej stronie', tr: 'Bu site hakkında', id: 'Tentang situs ini', sw: 'Kuhusu tovuti hii', ha: 'Game da wannan shafi', am: 'ስለዚህ ገጽ', ru: 'Об этом сайте', ar: 'عن هذا الموقع', fa: 'دربارهٔ این سایت', ja: 'このサイトについて', ko: '이 사이트에 대하여', zh: '关于本站' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -282,6 +282,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>Tekstin takana on aamu Kurukshetrassa. Joka luvussa vaunut, kaksi sotajoukkoa ja taivas muuttuvat sen mukaan, mitä sanotaan. Kuvat ovat keksittyjä, eivätkä ne selitä säkeitä.</p>
     </div>
 
+    <div class="w" lang="pl">
+      <p>Bhagawadgita ma 18 rozdziałów i 701 wersetów: to pytania Ardźuny i odpowiedzi Kryszny na polu bitwy Kurukszetra. Ta strona jest dla tych, którzy pamiętają sens, ale nie pamiętają wersetu.</p>
+      <h2>Jak szukać</h2>
+      <ul>
+        <li>Napisz znaczenie: <a href={`${base}?q=owoc czynu`}>owoc czynu</a></li>
+        <li>Napisz, co czujesz: <a href={`${base}?q=niespokojny umysł`}>niespokojny umysł</a></li>
+        <li>Napisz obraz: <a href={`${base}?q=zużyte szaty`}>zużyte szaty</a></li>
+        <li>Napisz numer albo słowo sanskryckie: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Przekład polski</h2>
+      <p>Nie znaleźliśmy pełnej polskiej książki z Gitą, którą wolno opublikować. Dlatego cały przekład i teksty wokół wersetów przygotowała dla tej strony sztuczna inteligencja (Claude) z tekstów sanskryckich i angielskich. Nie sprawdził ich jeszcze żaden znawca ani polski czytelnik, mogą więc zawierać błędy. Jeśli znajdziesz błąd, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">napisz do nas tutaj</a>.</p>
+      <h2>Tekst sanskrycki</h2>
+      <p>Tekst sanskrycki pochodzi z <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Rzeki i morze</h2>
+      <p>Osiemnaście rzek na pierwszej stronie to osiemnaście rozdziałów, a każdy strumień to jeden werset. Ten obraz pochodzi z <a href={`${base}verse/2/70`}>wersetu 2.70</a>. Gdy czegoś szukasz, strumienie znalezionych wersetów świecą.</p>
+      <p>Za tekstem widać poranek na Kurukszetrze. W każdym rozdziale rydwan, dwie armie i niebo zmieniają się zgodnie z tym, o czym mowa. Te obrazy są wytworem wyobraźni, a nie objaśnieniem wersetów.</p>
+    </div>
+
     <div class="w" lang="tr">
       <p>Bhagavad Gita 18 bölüm ve 701 beyitten oluşur: Kurukşetra savaş alanında Arjuna'nın soruları ve Krişna'nın yanıtları. Bu site, anlamı hatırlayıp beyti hatırlamayanlar içindir.</p>
       <h2>Nasıl aranır</h2>
@@ -354,6 +372,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>A bayan rubutun safiyar Kurukshetra ce. A kowane babi karusa, da rundunonin biyu, da sararin sama suna sakewa bisa ga abin da ake faɗa. Waɗannan hotuna na tunani ne, ba fassarar ma'anar ayoyi ba.</p>
     </div>
 
+    <div class="w" lang="am">
+      <p>ባጋቫድ ጊታ 18 ምዕራፎችና 701 ጥቅሶች አሉት፦ በኩሩክሼትራ የጦር ሜዳ አርጁና የጠየቃቸውና ክሪሽና የመለሳቸው ናቸው። ይህ ገጽ ትርጉሙን ለሚያስታውሱ፣ ጥቅሱን ግን ለማያስታውሱ ሰዎች ነው።</p>
+      <h2>እንዴት እንደሚፈለግ</h2>
+      <ul>
+        <li>ትርጉሙን ይጻፉ: <a href={`${base}?q=የሥራ ፍሬ`}>የሥራ ፍሬ</a></li>
+        <li>የሚሰማዎትን ይጻፉ: <a href={`${base}?q=ዕረፍት የሌለው ልብ`}>ዕረፍት የሌለው ልብ</a></li>
+        <li>ምሳሌውን ይጻፉ: <a href={`${base}?q=ያረጀ ልብስ`}>ያረጀ ልብስ</a></li>
+        <li>ቁጥር ወይም የሳንስክሪት ቃል ይጻፉ: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>የአማርኛ ትርጉም</h2>
+      <p>ለማተም የተፈቀደ ሙሉ የአማርኛ የጊታ መጽሐፍ አላገኘንም። ስለዚህ ትርጉሙን ሁሉና በጥቅሶቹ ዙሪያ ያሉትን ጽሑፎች ሰው ሠራሽ አስተውሎት (Claude) ከሳንስክሪትና ከእንግሊዝኛ ጽሑፎች ለዚህ ገጽ አዘጋጅቷል። እስካሁን ምሁርም ሆነ የአማርኛ አንባቢ አላያቸውም፣ ስለዚህ ስሕተት ሊኖር ይችላል። ስሕተት ካገኙ <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">እዚህ ያሳውቁን</a>።</p>
+      <h2>የሳንስክሪት ጽሑፍ</h2>
+      <p>የሳንስክሪቱ ጽሑፍ ከ<a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> የተወሰደ ነው።</p>
+      <h2>ወንዞቹና ባሕሩ</h2>
+      <p>በመጀመሪያው ገጽ ያሉት አሥራ ስምንት ወንዞች አሥራ ስምንቱ ምዕራፎች ናቸው፣ እያንዳንዱ ጅረትም አንድ ጥቅስ ነው። ይህ ምስል ከ<a href={`${base}verse/2/70`}>ጥቅስ 2.70</a> የመጣ ነው። ሲፈልጉ የተገኙት ጥቅሶች ጅረቶች ያበራሉ።</p>
+      <p>ከጽሑፉ በስተጀርባ የኩሩክሼትራ ማለዳ አለ። በየምዕራፉ ሠረገላው፣ ሁለቱ ሠራዊትና ሰማዩ በሚነገረው መሠረት ይለወጣሉ። እነዚህ ሥዕሎች በምናብ የተሠሩ ናቸው፣ የጥቅሶቹ ማብራሪያ አይደሉም።</p>
+    </div>
+
     <div class="w" lang="ru">
       <p>В Бхагавад-гите 18 глав и 701 стих: вопросы Арджуны на поле битвы Курукшетра и ответы Кришны. Этот сайт для тех, кто помнит смысл, но не помнит стих.</p>
       <h2>Как искать</h2>
@@ -406,6 +442,42 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>رودها و دریا</h2>
       <p>هجده رود صفحهٔ نخست، هجده فصل‌اند و هر رشته یک بیت است. این تصویر از <a href={`${base}verse/2/70`}>بیت ۲.۷۰</a> آمده است. هنگام جستجو، رشتهٔ بیت‌های یافته‌شده روشن می‌شود.</p>
       <p>پشت متن، بامداد کوروکشترا است. در هر فصل گردونه، دو سپاه و آسمان با آنچه گفته می‌شود دگرگون می‌شوند. این تصویرها خیالی‌اند و تفسیر بیت‌ها نیستند.</p>
+    </div>
+
+    <div class="w" lang="ja">
+      <p>バガヴァッド・ギーターは十八の章と701の詩節から成り、クルクシェートラの戦場でのアルジュナの問いとクリシュナの答えを伝えます。このサイトは、意味は覚えていても、どの節かを思い出せない人のためのものです。</p>
+      <h2>探し方</h2>
+      <ul>
+        <li>意味を書く: <a href={`${base}?q=行いの実り`}>行いの実り</a></li>
+        <li>気持ちを書く: <a href={`${base}?q=落ち着かない心`}>落ち着かない心</a></li>
+        <li>たとえを書く: <a href={`${base}?q=古い服`}>古い服</a></li>
+        <li>番号かサンスクリットの言葉を書く: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>日本語の翻訳</h2>
+      <p>公開してよい、ギーター全体の日本語の本は見つかりませんでした。そのため、翻訳のすべてと詩節のまわりの文章は、AI（Claude）がサンスクリット語と英語の文からこのサイトのために作りました。専門家や日本語の読者による確認はまだなく、誤りがあるかもしれません。誤りを見つけたら、<a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">ここから知らせてください</a>。</p>
+      <h2>サンスクリット原文</h2>
+      <p>サンスクリット原文は<a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>から取っています。</p>
+      <h2>川と海</h2>
+      <p>最初のページの十八の川は十八の章で、細い流れの一本一本が一つの詩節です。この景色は<a href={`${base}verse/2/70`}>2.70の節</a>から来ています。検索すると、見つかった詩節の流れが光ります。</p>
+      <p>文章の後ろに見えるのは、クルクシェートラの朝です。章ごとに、語られることに合わせて戦車と二つの軍と空が変わります。絵は想像したもので、詩節の解説ではありません。</p>
+    </div>
+
+    <div class="w" lang="ko">
+      <p>바가바드 기타는 열여덟 장, 701구절로 되어 있으며, 쿠루크셰트라 싸움터에서 아르주나가 묻고 크리슈나가 답한 말입니다. 이 사이트는 뜻은 기억하지만 구절을 기억하지 못하는 분들을 위한 것입니다.</p>
+      <h2>찾는 방법</h2>
+      <ul>
+        <li>뜻을 적기: <a href={`${base}?q=행위의 열매`}>행위의 열매</a></li>
+        <li>느낌을 적기: <a href={`${base}?q=불안한 마음`}>불안한 마음</a></li>
+        <li>비유를 적기: <a href={`${base}?q=낡은 옷`}>낡은 옷</a></li>
+        <li>번호나 산스크리트 낱말을 적기: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>한국어 번역</h2>
+      <p>펴내도 되는 완전한 한국어 기타 책을 찾지 못했습니다. 그래서 번역 전체와 구절 둘레의 글을 인공지능(Claude)이 산스크리트와 영어 글을 바탕으로 이 사이트를 위해 만들었습니다. 아직 전문가나 한국어 독자가 확인하지 않아 틀린 곳이 있을 수 있습니다. 틀린 곳을 찾으면 <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">여기에서 알려 주세요</a>.</p>
+      <h2>산스크리트 원문</h2>
+      <p>산스크리트 원문은 <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>에서 가져왔습니다.</p>
+      <h2>강과 바다</h2>
+      <p>첫 쪽의 열여덟 강은 열여덟 장이고, 물줄기 하나하나가 구절 하나입니다. 이 그림은 <a href={`${base}verse/2/70`}>2.70 구절</a>에서 왔습니다. 무언가를 찾으면 찾은 구절의 물줄기가 빛납니다.</p>
+      <p>글 뒤에 보이는 것은 쿠루크셰트라의 아침입니다. 장마다 말하는 내용에 따라 전차와 두 군대와 하늘이 바뀝니다. 그림은 상상한 것이며 구절의 풀이가 아닙니다.</p>
     </div>
 
     <div class="w" lang="zh">
