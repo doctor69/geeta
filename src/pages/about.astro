@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', te: 'ఈ సైట్ గురించి', en: 'About this site', de: 'Über diese Seite' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', en: 'About this site', fr: 'À propos de ce site', de: 'Über diese Seite' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -48,6 +48,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>पीछे कुरुक्षेत्र की सुबह है। हर अध्याय में रथ, दोनों सेनाएँ और आकाश उस अध्याय की बात के अनुसार बदलते हैं। ये चित्र कल्पना हैं, श्लोक का अर्थ नहीं।</p>
     </div>
 
+    <div class="w" lang="ta">
+      <p>பகவத் கீதையில் 18 அத்தியாயங்களும் 701 சுலோகங்களும் உள்ளன. குருக்ஷேத்திரப் போர்க்களத்தில் அர்ஜுனன் கேட்ட கேள்விகளும் ஸ்ரீகிருஷ்ணன் அளித்த பதில்களும் இவை. பொருள் நினைவிருந்து சுலோகம் மறந்தவர்களுக்காக இந்தத் தளம்.</p>
+      <h2>எப்படித் தேடுவது</h2>
+      <ul>
+        <li>பொருளை எழுதுங்கள்: <a href={`${base}?q=செய்கையின் பயன்`}>செய்கையின் பயன்</a></li>
+        <li>மனதில் உள்ளதை எழுதுங்கள்: <a href={`${base}?q=மனம் சலனம்`}>மனம் சலனம்</a></li>
+        <li>கதை அல்லது உவமையை எழுதுங்கள்: <a href={`${base}?q=பழைய துணிகள்`}>பழைய துணிகள்</a></li>
+        <li>சுலோக எண்ணை அல்லது சமஸ்கிருதச் சொல்லை எழுதுங்கள்: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>தமிழ் மொழிபெயர்ப்பு</h2>
+      <p>இது மகாகவி சி. சுப்பிரமணிய பாரதியாரின் (1882–1921) மொழிபெயர்ப்பு, <a href="https://ta.wikisource.org" target="_blank" rel="noopener">தமிழ் விக்கிமூலத்திலிருந்து</a> எடுக்கப்பட்டது. இது பொதுவுடைமையில் உள்ளது. 9.10-இல் இருந்த நீண்ட குறிப்பு மட்டும் விடப்பட்டுள்ளது. சுலோகங்களைச் சுற்றியுள்ள சொற்கள் இந்தத் தளத்திற்காக ஏஐ (Claude) உதவியுடன் எழுதப்பட்டவை. பிழை கண்டால் <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">இங்கே தெரிவியுங்கள்</a>.</p>
+      <h2>சமஸ்கிருத மூலம்</h2>
+      <p>சமஸ்கிருத மூலம் <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> தளத்திலிருந்து எடுக்கப்பட்டது.</p>
+      <h2>ஆறுகளும் கடலும்</h2>
+      <p>முதல் பக்கத்தின் பதினெட்டு ஆறுகள் பதினெட்டு அத்தியாயங்கள், ஒவ்வொரு இழையும் ஒரு சுலோகம். இந்தப் படம் <a href={`${base}verse/2/70`}>சுலோகம் 2.70</a>-இலிருந்து வந்தது. தேடும்போது கிடைத்த சுலோகங்களின் இழைகள் ஒளிரும்.</p>
+      <p>பின்னால் தெரிவது குருக்ஷேத்திரத்தின் காலை. ஒவ்வொரு அத்தியாயத்திலும் தேரும் இரு படைகளும் வானமும் அதற்கேற்ப மாறுகின்றன. இந்தப் படங்கள் கற்பனையே, சுலோகங்களின் பொருள் அல்ல.</p>
+    </div>
+
     <div class="w" lang="te">
       <p>భగవద్గీతలో 18 అధ్యాయాలు, 701 శ్లోకాలు ఉన్నాయి. కురుక్షేత్ర యుద్ధభూమిలో అర్జునుని ప్రశ్నలు, శ్రీకృష్ణుని సమాధానాలు ఇవే. అర్థం గుర్తుండి శ్లోకం మరిచిపోయిన వారి కోసం ఈ సైట్.</p>
       <h2>ఎలా వెతకాలి</h2>
@@ -64,6 +82,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>నదులు, సముద్రం</h2>
       <p>మొదటి పేజీలోని పద్దెనిమిది నదులు పద్దెనిమిది అధ్యాయాలు, ప్రతి పాయ ఒక శ్లోకం. ఈ చిత్రం <a href={`${base}verse/2/70`}>శ్లోకం 2.70</a> నుండి వచ్చింది. వెతికినప్పుడు దొరికిన శ్లోకాల పాయలు వెలుగుతాయి.</p>
       <p>వెనుక కనిపించేది కురుక్షేత్రంలో ఉదయం. ప్రతి అధ్యాయంలో రథం, రెండు సేనలు, ఆకాశం ఆ అధ్యాయానికి తగ్గట్టు మారుతాయి. ఈ చిత్రాలు ఊహ మాత్రమే, శ్లోకాల అర్థం కాదు.</p>
+    </div>
+
+    <div class="w" lang="fr">
+      <p>La Bhagavadgita compte 18 chapitres et 701 versets : les questions d’Arjuna sur le champ de bataille de Kurukshetra, et les réponses de Krishna. Ce site est fait pour ceux qui se souviennent d’un sens, mais pas du verset.</p>
+      <h2>Comment chercher</h2>
+      <ul>
+        <li>Écrivez le sens : <a href={`${base}?q=les fruits de l’acte`}>les fruits de l’acte</a></li>
+        <li>Écrivez ce que vous ressentez : <a href={`${base}?q=mon esprit est agité`}>mon esprit est agité</a></li>
+        <li>Écrivez une image : <a href={`${base}?q=changer de vieux vêtements`}>changer de vieux vêtements</a></li>
+        <li>Écrivez un numéro ou un mot sanskrit : <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>La traduction française</h2>
+      <p>La traduction est d’Émile Senart (1847–1928), publiée en 1922 et reprise de <a href="https://fr.wikisource.org/wiki/La_Bhagavadgîtâ_(trad._Senart)" target="_blank" rel="noopener">Wikisource</a>. Elle est dans le domaine public. Son édition compte un verset de moins au chapitre 13. Ce verset, 13.1, et les textes autour des versets ont été écrits pour ce site avec l’aide de l’IA (Claude). Si vous trouvez une erreur, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">signalez-la ici</a>.</p>
+      <h2>Le texte sanskrit</h2>
+      <p>Le texte sanskrit vient de <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Les fleuves et la mer</h2>
+      <p>Les dix-huit fleuves de la première page sont les dix-huit chapitres, et chaque filet est un verset. L’image vient du <a href={`${base}verse/2/70`}>verset 2.70</a>. Quand vous cherchez, les filets des versets trouvés s’illuminent.</p>
+      <p>Derrière les cartes, c’est le matin à Kurukshetra. À chaque chapitre, le char, les deux armées et le ciel changent avec ce qui est dit. Ces images sont imaginées, elles n’interprètent pas les versets.</p>
     </div>
 
     <div class="w" lang="de">
