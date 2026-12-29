@@ -4,7 +4,7 @@ import T from '../components/T.astro';
 import { base } from '../lib/gita';
 import { W } from '../lib/words';
 
-const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', sv: 'Om webbplatsen', fi: 'Tietoa sivustosta', id: 'Tentang situs ini', sw: 'Kuhusu tovuti hii', ru: 'Об этом сайте', ar: 'عن هذا الموقع', zh: '关于本站' };
+const title = { ne: 'यो साइटबारे', hi: 'इस साइट के बारे में', ur: 'اس سائٹ کے بارے میں', gu: 'આ સાઇટ વિશે', bn: 'এই সাইট সম্পর্কে', ta: 'இந்தத் தளம் பற்றி', te: 'ఈ సైట్ గురించి', ml: 'ഈ സൈറ്റിനെക്കുറിച്ച്', en: 'About this site', es: 'Sobre este sitio', pt: 'Sobre este site', fr: 'À propos de ce site', it: 'Informazioni sul sito', de: 'Über diese Seite', nl: 'Over deze site', sv: 'Om webbplatsen', fi: 'Tietoa sivustosta', tr: 'Bu site hakkında', id: 'Tentang situs ini', sw: 'Kuhusu tovuti hii', ha: 'Game da wannan shafi', ru: 'Об этом сайте', ar: 'عن هذا الموقع', fa: 'دربارهٔ این سایت', zh: '关于本站' };
 ---
 <Layout title={W.about} description="यो साइट, यसका स्रोत र सावित्री जङ्गम थापाको नेपाली काव्यानुवादबारे।">
   <div class="page prose">
@@ -46,6 +46,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>नदियाँ और सागर</h2>
       <p>पहले पन्ने की अठारह नदियाँ अठारह अध्याय हैं, और हर धारा एक श्लोक। यह चित्र <a href={`${base}verse/2/70`}>श्लोक २.७०</a> से आया है। खोजने पर मिले हुए श्लोकों की धाराएँ चमक उठती हैं।</p>
       <p>पीछे कुरुक्षेत्र की सुबह है। हर अध्याय में रथ, दोनों सेनाएँ और आकाश उस अध्याय की बात के अनुसार बदलते हैं। ये चित्र कल्पना हैं, श्लोक का अर्थ नहीं।</p>
+    </div>
+
+    <div class="w" lang="ur">
+      <p>بھگود گیتا میں 18 باب اور 701 شلوک ہیں: کروکشیتر کے میدانِ جنگ میں ارجن کے سوال اور کرشن کے جواب۔ یہ سائٹ اس کے لیے ہے جسے مطلب یاد ہے مگر شلوک نہیں۔</p>
+      <h2>تلاش کیسے کریں</h2>
+      <ul>
+        <li>مطلب لکھیں: <a href={`${base}?q=کام کا پھل`}>کام کا پھل</a></li>
+        <li>جو محسوس کرتے ہیں لکھیں: <a href={`${base}?q=بے چین دل`}>بے چین دل</a></li>
+        <li>کوئی منظر لکھیں: <a href={`${base}?q=پرانے کپڑے`}>پرانے کپڑے</a></li>
+        <li>نمبر یا سنسکرت کا لفظ لکھیں: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>اردو ترجمہ</h2>
+      <p>ہمیں گیتا کی کوئی مکمل اردو کتاب نہیں ملی جسے شائع کرنے کی اجازت ہو۔ اس لیے یہ سارا ترجمہ اور شلوکوں کے آس پاس کے الفاظ مصنوعی ذہانت (Claude) نے سنسکرت اور انگریزی متن سے اس سائٹ کے لیے تیار کیے ہیں۔ ابھی کسی عالم یا اردو قاری نے انہیں نہیں جانچا اور ان میں غلطیاں ہو سکتی ہیں۔ کوئی غلطی ملے تو <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">ہمیں یہاں بتائیں</a>۔</p>
+      <h2>سنسکرت متن</h2>
+      <p>سنسکرت متن <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> سے لیا گیا ہے۔</p>
+      <h2>دریا اور سمندر</h2>
+      <p>پہلے صفحے کے اٹھارہ دریا اٹھارہ باب ہیں اور ہر دھاگا ایک شلوک ہے۔ یہ تصویر <a href={`${base}verse/2/70`}>شلوک 2.70</a> سے آئی ہے۔ تلاش کرنے پر ملنے والے شلوکوں کے دھاگے روشن ہو جاتے ہیں۔</p>
+      <p>متن کے پیچھے کروکشیتر کی صبح ہے۔ ہر باب میں رتھ، دونوں فوجیں اور آسمان کہی گئی بات کے ساتھ بدلتے ہیں۔ یہ تصویریں خیالی ہیں، شلوکوں کی تشریح نہیں۔</p>
     </div>
 
     <div class="w" lang="gu">
@@ -264,6 +282,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>Tekstin takana on aamu Kurukshetrassa. Joka luvussa vaunut, kaksi sotajoukkoa ja taivas muuttuvat sen mukaan, mitä sanotaan. Kuvat ovat keksittyjä, eivätkä ne selitä säkeitä.</p>
     </div>
 
+    <div class="w" lang="tr">
+      <p>Bhagavad Gita 18 bölüm ve 701 beyitten oluşur: Kurukşetra savaş alanında Arjuna'nın soruları ve Krişna'nın yanıtları. Bu site, anlamı hatırlayıp beyti hatırlamayanlar içindir.</p>
+      <h2>Nasıl aranır</h2>
+      <ul>
+        <li>Anlamı yazın: <a href={`${base}?q=eylemin meyvesi`}>eylemin meyvesi</a></li>
+        <li>Ne hissettiğinizi yazın: <a href={`${base}?q=huzursuz zihin`}>huzursuz zihin</a></li>
+        <li>Bir görüntü yazın: <a href={`${base}?q=eskimiş giysiler`}>eskimiş giysiler</a></li>
+        <li>Bir numara ya da Sanskritçe bir sözcük yazın: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Türkçe çeviri</h2>
+      <p>Gita'nın yayımlanmasına izin verilen eksiksiz bir Türkçe kitabını bulamadık. Bu yüzden çevirinin tamamını ve beyitlerin çevresindeki metinleri bu site için yapay zekâ (Claude) Sanskritçe ve İngilizce metinlerden hazırladı. Henüz hiçbir uzman ya da Türkçe okur bunları gözden geçirmedi, yanlışlar olabilir. Bir yanlış bulursanız <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">bize buradan bildirin</a>.</p>
+      <h2>Sanskritçe metin</h2>
+      <p>Sanskritçe metin <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> kaynağından alınmıştır.</p>
+      <h2>Irmaklar ve deniz</h2>
+      <p>İlk sayfadaki on sekiz ırmak on sekiz bölümdür, her iplik bir beyittir. Bu görüntü <a href={`${base}verse/2/70`}>2.70 beytinden</a> gelir. Arama yaptığınızda bulunan beyitlerin iplikleri aydınlanır.</p>
+      <p>Metnin arkasında Kurukşetra'nın sabahı vardır. Her bölümde araba, iki ordu ve gökyüzü söylenenlere göre değişir. Bu resimler hayal ürünüdür, beyitlerin yorumu değildir.</p>
+    </div>
+
     <div class="w" lang="id">
       <p>Bhagawadgita terdiri atas 18 bab dan 701 sloka: pertanyaan Arjuna di medan perang Kurukshetra dan jawaban Krishna. Situs ini dibuat bagi orang yang ingat maknanya tetapi lupa slokanya.</p>
       <h2>Cara mencari</h2>
@@ -300,6 +336,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <p>Nyuma ya maandishi ni asubuhi ya Kurukshetra. Katika kila sura gari, majeshi mawili na anga hubadilika kulingana na yanayosemwa. Picha hizi ni za kubuni, si maelezo ya beti.</p>
     </div>
 
+    <div class="w" lang="ha">
+      <p>Bhagavad Gita tana da babi 18 da ayoyi 701: tambayoyin Arjuna a filin yaƙin Kurukshetra da amsoshin Krishna. Wannan shafi na wanda ya tuna ma'ana ne amma ya manta ayar.</p>
+      <h2>Yadda ake nema</h2>
+      <ul>
+        <li>Rubuta ma'ana: <a href={`${base}?q='ya'yan aiki`}>'ya'yan aiki</a></li>
+        <li>Rubuta abin da kake ji: <a href={`${base}?q=zuciya marar natsuwa`}>zuciya marar natsuwa</a></li>
+        <li>Rubuta hoto: <a href={`${base}?q=tsofaffin tufafi`}>tsofaffin tufafi</a></li>
+        <li>Rubuta lamba ko kalmar Sanskrit: <a href={`${base}?q=2.47`}>2.47</a></li>
+      </ul>
+      <h2>Fassarar Hausa</h2>
+      <p>Ba mu sami cikakken littafin Gita na Hausa wanda aka yarda a wallafa ba. Saboda haka AI (Claude) ce ta yi dukan wannan fassara, da kalmomin da suke kewaye da ayoyin, don wannan shafi daga rubutun Sanskrit da na Turanci. Ba wani masani ko mai karatun Hausa da ya duba su tukuna, ana iya samun kurakurai. Idan ka ga kuskure, <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">ka faɗa mana a nan</a>.</p>
+      <h2>Rubutun Sanskrit</h2>
+      <p>An ɗauko rubutun Sanskrit daga <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a>.</p>
+      <h2>Koguna da teku</h2>
+      <p>Koguna goma sha takwas na shafin farko su ne babi goma sha takwas, kowane zare aya ɗaya ce. Wannan hoto ya fito daga <a href={`${base}verse/2/70`}>aya ta 2.70</a>. Idan ka yi nema, zaren ayoyin da aka samu yana haskakawa.</p>
+      <p>A bayan rubutun safiyar Kurukshetra ce. A kowane babi karusa, da rundunonin biyu, da sararin sama suna sakewa bisa ga abin da ake faɗa. Waɗannan hotuna na tunani ne, ba fassarar ma'anar ayoyi ba.</p>
+    </div>
+
     <div class="w" lang="ru">
       <p>В Бхагавад-гите 18 глав и 701 стих: вопросы Арджуны на поле битвы Курукшетра и ответы Кришны. Этот сайт для тех, кто помнит смысл, но не помнит стих.</p>
       <h2>Как искать</h2>
@@ -334,6 +388,24 @@ const title = { ne: 'यो साइटबारे', hi: 'इस साइट 
       <h2>الأنهار والبحر</h2>
       <p>الأنهار الثمانية عشر في الصفحة الأولى هي الفصول الثمانية عشر، وكل خيط بيت واحد. جاءت هذه الصورة من <a href={`${base}verse/2/70`}>البيت 2.70</a>. وعندما تبحث تضيء خيوط الأبيات التي وُجدت.</p>
       <p>خلف النص صباح كوروكشيترا. في كل فصل تتغير المركبة والجيشان والسماء بحسب ما يقال. هذه الصور متخيَّلة، وليست تفسيرًا للأبيات.</p>
+    </div>
+
+    <div class="w" lang="fa">
+      <p>بهاگاواد گیتا ۱۸ فصل و ۷۰۱ بیت دارد: پرسش‌های آرجونا در میدان نبرد کوروکشترا و پاسخ‌های کریشنا. این سایت برای کسی است که معنا را به یاد دارد ولی بیت را نه.</p>
+      <h2>چگونه جستجو کنید</h2>
+      <ul>
+        <li>معنا را بنویسید: <a href={`${base}?q=میوهٔ کار`}>میوهٔ کار</a></li>
+        <li>احساس خود را بنویسید: <a href={`${base}?q=ذهن بی‌قرار`}>ذهن بی‌قرار</a></li>
+        <li>تصویری را بنویسید: <a href={`${base}?q=جامه‌های کهنه`}>جامه‌های کهنه</a></li>
+        <li>شماره یا واژه‌ای سانسکریت بنویسید: <a href={`${base}?q=۲.۴۷`}>۲.۴۷</a></li>
+      </ul>
+      <h2>ترجمهٔ فارسی</h2>
+      <p>کتاب کامل فارسی گیتا که انتشارش آزاد باشد نیافتیم. از این رو همهٔ این ترجمه و واژه‌های پیرامون بیت‌ها را هوش مصنوعی (Claude) از متن سانسکریت و انگلیسی برای این سایت ساخته است. هنوز هیچ پژوهشگر یا خوانندهٔ فارسی‌زبانی آن را بررسی نکرده و ممکن است خطا داشته باشد. اگر خطایی دیدید <a href="https://github.com/doctor69/geeta/issues" target="_blank" rel="noopener">اینجا به ما بگویید</a>.</p>
+      <h2>متن سانسکریت</h2>
+      <p>متن سانسکریت از <a href="https://vedicscriptures.github.io" target="_blank" rel="noopener">VedicScriptures</a> گرفته شده است.</p>
+      <h2>رودها و دریا</h2>
+      <p>هجده رود صفحهٔ نخست، هجده فصل‌اند و هر رشته یک بیت است. این تصویر از <a href={`${base}verse/2/70`}>بیت ۲.۷۰</a> آمده است. هنگام جستجو، رشتهٔ بیت‌های یافته‌شده روشن می‌شود.</p>
+      <p>پشت متن، بامداد کوروکشترا است. در هر فصل گردونه، دو سپاه و آسمان با آنچه گفته می‌شود دگرگون می‌شوند. این تصویرها خیالی‌اند و تفسیر بیت‌ها نیستند.</p>
     </div>
 
     <div class="w" lang="zh">

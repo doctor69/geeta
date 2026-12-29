@@ -2,6 +2,7 @@
 export const LANGS = [
   { code: 'ne', name: 'नेपाली', digits: 0x0966 },
   { code: 'hi', name: 'हिन्दी', digits: 0x0966 },
+  { code: 'ur', name: 'اردو', digits: 0 },
   { code: 'gu', name: 'ગુજરાતી', digits: 0 },
   { code: 'bn', name: 'বাংলা', digits: 0x09e6 },
   { code: 'ta', name: 'தமிழ்', digits: 0 },
@@ -16,10 +17,13 @@ export const LANGS = [
   { code: 'nl', name: 'Nederlands', digits: 0 },
   { code: 'sv', name: 'Svenska', digits: 0 },
   { code: 'fi', name: 'Suomi', digits: 0 },
+  { code: 'tr', name: 'Türkçe', digits: 0 },
   { code: 'id', name: 'Bahasa Indonesia', digits: 0 },
   { code: 'sw', name: 'Kiswahili', digits: 0 },
+  { code: 'ha', name: 'Hausa', digits: 0 },
   { code: 'ru', name: 'Русский', digits: 0 },
   { code: 'ar', name: 'العربية', digits: 0 },
+  { code: 'fa', name: 'فارسی', digits: 0x06f0 },
   { code: 'zh', name: '中文', digits: 0 },
 ] as const;
 
@@ -28,7 +32,7 @@ export type Lang = (typeof LANGS)[number]['code'];
 export type Words = Record<Lang, string>;
 
 /** languages written from right to left; the style sheet lists them too */
-export const RTL = new Set<string>(['ar']);
+export const RTL = new Set<string>(['ar', 'fa', 'ur']);
 
 export const DEFAULT_LANG: Lang = 'ne';
 export const codes = LANGS.map(l => l.code) as Lang[];
