@@ -59,7 +59,7 @@ const FR_STOP = 'le la les l un une des du de d et ou est sont je tu il elle nou
 const DE_STOP = 'der die das den dem des ein eine einer einen einem und oder ist sind war wird ich du er sie es wir ihr mein meine mich mir dich dir sich nicht zu im in an am auf aus bei mit von vom für über was wer wie wo warum so auch doch nur';
 const GU_STOP = 'હું મારું મારા મારી મને તું તમે તારું તારા તે એ આ છે છું છો હતો હતી હોય શું કેમ કેવી કેવું રીતે અને કે પણ ન નહીં ના ની નું નો ને માં થી જે જેમ તેમ એક વિશે માટે કરે કરવું થાય';
 const ML_STOP = 'ഞാൻ എന്റെ എനിക്ക് നീ നിന്റെ ഈ ആ ഇത് അത് എന്ത് എങ്ങനെ എന്തുകൊണ്ട് ഒരു എന്ന് കുറിച്ച് ആണ് ഉണ്ട്';
-const IT_STOP = 'il lo la i gli le l un uno una di del dello della dei degli delle d da dal dalla in nel nella nei su sul sulla con per a al alla ai e ed o è sono sei era io tu egli noi voi loro mi ti si ci vi mio mia tuo tua suo sua non che chi cui come perché cosa questo questa quello quella se ne';
+const IT_STOP = 'dell nell sull dall all quell quest il lo la i gli le l un uno una di del dello della dei degli delle d da dal dalla in nel nella nei su sul sulla con per a al alla ai e ed o è sono sei era io tu egli noi voi loro mi ti si ci vi mio mia tuo tua suo sua non che chi cui come perché cosa questo questa quello quella se ne';
 const stop = new Set([GU_STOP, ML_STOP, IT_STOP, NE_STOP, HI_STOP, TA_STOP, TE_STOP, FR_STOP, DE_STOP, EN_STOP].flatMap(s => s.split(' ')).map(fold));
 
 /** How people usually describe the best-known verses, so those come up first. */
