@@ -63,18 +63,17 @@ ol, ul { padding: 0; list-style: none; }
   gap: clamp(0.9rem, 3vw, 2.2rem);
   padding: 0.7rem var(--edge);
 }
+.brand { display: flex; align-items: center; margin-right: auto; }
 .wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-right: auto;
   color: var(--ink);
   font-size: 1.6rem;
   font-weight: 750;
   line-height: 1.5;
   text-decoration: none;
 }
-.flag { height: 1.45rem; width: auto; margin-top: -0.35rem; }
+/* the padding widens the area to tap, and the margin keeps the header its height */
+.flag-link { display: block; padding: 0.3rem 0.5rem; margin-block: -0.7rem -0.3rem; }
+.flag { display: block; height: 2.2rem; width: auto; }
 .site-header nav { display: flex; gap: clamp(0.8rem, 2.6vw, 1.9rem); }
 .site-header nav a {
   color: var(--ink);
@@ -413,7 +412,7 @@ html[data-lang='en'] .roman { order: -1; }
 @media (max-width: 760px) {
   .site-header { flex-wrap: nowrap; }
   .wordmark { font-size: 1.35rem; }
-  .flag { height: 1.2rem; }
+  .flag { height: 1.85rem; }
   .lang { padding: 0.25rem 0.6rem 0; }
   .river-label { min-width: 0; padding: 0; font-size: 0.78rem; font-stretch: 75%; }
   .river-label > .ne, .river-label > .en { padding: 0; }
@@ -438,6 +437,15 @@ html[data-lang='en'] .roman { order: -1; }
   .key { margin-left: 0.5rem; }
   .verse-num { min-width: 2rem; height: 2rem; line-height: 2.05rem; padding: 0 0.25rem; }
   .key:first-of-type { margin-left: 0; }
+}
+
+/* room for the flag beside the menu on a phone */
+@media (max-width: 480px) {
+  .site-header { gap: 0.4rem; }
+  .site-header nav { gap: 0.55rem; }
+  .site-header nav a, .lang { font-size: 0.88rem; }
+  .lang { padding-inline: 0.5rem; }
+  .flag-link { padding-inline: 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
