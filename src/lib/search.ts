@@ -53,8 +53,10 @@ export function stem(word: string): string {
 export const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{M}\u200c\u200d]+/gu) ?? [];
 const HI_STOP = 'मैं मेरा मेरी मेरे मुझे तुम तुम्हारा आप है हैं हूँ हो था थे थी क्या से में पर के की ने को और या भी ही यह वह ये वे इस उस जो कैसे क्यों कहाँ कब कौन करना करता करते होता होती होते लिए बारे एक नहीं';
 const TE_STOP = 'నేను నా నాకు నీవు నీ నీకు మరియు ఈ ఆ ఇది అది ఏమి ఎలా ఎందుకు ఒక గురించి ఉంది';
+const TA_STOP = 'நான் என் எனக்கு நீ உன் இந்த அந்த இது அது என்ன எப்படி ஏன் ஒரு என்று பற்றி';
+const FR_STOP = 'le la les l un une des du de d et ou est sont je tu il elle nous vous ils mon ma mes ton ta tes son sa ses ne pas se s qui que qu quoi comment pourquoi en dans au aux par pour sur avec ce cet cette ces c fait';
 const DE_STOP = 'der die das den dem des ein eine einer einen einem und oder ist sind war wird ich du er sie es wir ihr mein meine mich mir dich dir sich nicht zu im in an am auf aus bei mit von vom für über was wer wie wo warum so auch doch nur';
-const stop = new Set([NE_STOP, HI_STOP, TE_STOP, DE_STOP, EN_STOP].flatMap(s => s.split(' ')).map(fold));
+const stop = new Set([NE_STOP, HI_STOP, TA_STOP, TE_STOP, FR_STOP, DE_STOP, EN_STOP].flatMap(s => s.split(' ')).map(fold));
 
 /** How people usually describe the best-known verses, so those come up first. */
 const KNOWN: Record<string, string> = {
@@ -62,14 +64,14 @@ const KNOWN: Record<string, string> = {
   '2.9': 'अर्जुन युद्ध लड्दिन refuses fight',
   '2.13': 'शरीर बाल युवा वृद्ध body childhood youth old age',
   '2.20': 'आत्मा मर्दैन जन्मिन्छ अमर नित्य soul never born destroyed eternal',
-  '2.22': 'पुरानो लुगा फेर्नु कपडा पुराने वस्त्र बदलना పాత బట్టలు alte kleider ablegen old worn clothes',
+  '2.22': 'पुरानो लुगा फेर्नु कपडा पुराने वस्त्र बदलना పాత బట్టలు alte kleider ablegen பழைய துணிகள் துணி changer vieux vêtements old worn clothes',
   '2.23': 'आत्मा शस्त्र आगो पानी हावा काट्न soul weapon fire water wind destroyed',
   '2.27': 'जन्म मृत्यु निश्चित certain born dies',
   '2.47': 'कर्म फल आशा अधिकार duty action results fruits detachment expecting',
   '2.48': 'समत्व योग समान सफलता असफलता equanimity success failure',
   '2.62': 'विषय चिन्तन आसक्ति काम क्रोध रिस attachment desire anger',
   '2.63': 'रिस क्रोध मोह स्मृति बुद्धि नाश anger delusion memory ruin',
-  '2.70': 'नदी समुद्र सागर शान्ति इच्छा rivers ocean sea peace',
+  '2.70': 'नदी समुद्र सागर शान्ति इच्छा ஆறுகளும் கடலும் fleuves mer rivers ocean sea peace',
   '3.21': 'ठूला मानिस उदाहरण पछ्याउनु leader example follow',
   '3.35': 'स्वधर्म परधर्म own duty another dharma',
   '4.7': 'धर्म नाश अधर्म अवतार जन्म decline righteousness incarnation',
@@ -93,41 +95,41 @@ const KNOWN: Record<string, string> = {
 
 /** Words people use for the same idea. A search for one also finds the others. */
 const IDEAS = [
-  'डर भय त्रास भयभीत భయం భయము furcht angst fear afraid fearful',
-  'रिस रीस क्रोध क्रोधी गुस्सा కోపం కోపము క్రోధం క్రోధము zorn wut anger angry wrath',
-  'मृत्यु मरण मर्नु मर्छ मरे मर्ने देहान्त मौत मरना मरता చావు మరణం మరణము మృత్యువు tod sterben stirbt death die dying dead',
-  'आत्मा जीवात्मा ఆత్మ seele geist soul self atman',
-  'काम कर्म कर्तव्य कार्य కర్మ పని tat taten werk pflicht action work duty deed',
-  'फल नतिजा परिणाम नतीजा ఫలం ఫలము ఫలితం erfolg lohn frucht result results fruit fruits outcome',
-  'दुःख दुख शोक पीडा कष्ट దుఃఖం దుఃఖము శోకం leid schmerz kummer trauer sorrow grief suffering pain sad',
+  'डर भय त्रास भयभीत భయం భయము அச்சம் பயம் crainte peur furcht angst fear afraid fearful',
+  'रिस रीस क्रोध क्रोधी गुस्सा కోపం కోపము క్రోధం క్రోధము சினம் கோபம் குரோதம் colère zorn wut anger angry wrath',
+  'मृत्यु मरण मर्नु मर्छ मरे मर्ने देहान्त मौत मरना मरता చావు మరణం మరణము మృత్యువు மரணம் சாவு mort mourir meurt tod sterben stirbt death die dying dead',
+  'आत्मा जीवात्मा ఆత్మ ஆத்மா ஆன்மா âme seele geist soul self atman',
+  'काम कर्म कर्तव्य कार्य కర్మ పని கர்மம் தொழில் செய்கை செயல் acte actes action tat taten werk pflicht action work duty deed',
+  'फल नतिजा परिणाम नतीजा ఫలం ఫలము ఫలితం பயன் பலன் fruit fruits résultat erfolg lohn frucht result results fruit fruits outcome',
+  'दुःख दुख शोक पीडा कष्ट దుఃఖం దుఃఖము శోకం துன்பம் துயரம் துயர் douleur chagrin souffrance leid schmerz kummer trauer sorrow grief suffering pain sad',
   'चिन्ता फिक्री शोक చింత sorge worry anxiety grieve',
-  'सुख खुसी आनन्द हर्ष प्रसन्न खुशी సుఖం సుఖము ఆనందం glück freude lust happiness joy bliss happy',
-  'इच्छा चाहना कामना तृष्णा वासना కోరిక కోరికలు కామం begierde wunsch verlangen desire desires longing craving lust',
-  'लोभ लालच లోభం లోభము habsucht gier greed greedy covetousness',
+  'सुख खुसी आनन्द हर्ष प्रसन्न खुशी సుఖం సుఖము ఆనందం இன்பம் மகிழ்ச்சி bonheur joie plaisir glück freude lust happiness joy bliss happy',
+  'इच्छा चाहना कामना तृष्णा वासना కోరిక కోరికలు కామం ஆசை விருப்பம் விருப்பங்கள் désir désirs begierde wunsch verlangen desire desires longing craving lust',
+  'लोभ लालच లోభం లోభము பேராசை அவா avidité convoitise cupidité habsucht gier greed greedy covetousness',
   'मोह माया भ्रम आसक्ति delusion attachment illusion attached',
-  'ध्यान समाधि एकाग्र ధ్యానం ధ్యానము meditation andacht meditate concentration',
-  'भक्ति भक्त प्रेम माया భక్తి ప్రేమ liebe verehrung hingabe devotion devotee love',
-  'ज्ञान विद्या बुद्धि विवेक జ్ఞానం జ్ఞానము wissen weisheit erkenntnis knowledge wisdom wise intellect',
-  'शान्ति शान्त शांति शांत శాంతి ruhe frieden peace calm tranquil',
-  'अशान्त चञ्चल अस्थिर बेचैन చంచలం చంచలమైనది unruhig schwankt ungestüm restless unsteady turbulent',
-  'मन चित्त మనస్సు మనసు sinn mind',
-  'साथी मित्र सखा दोस्त మిత్రుడు స్నేహితుడు freund freunde friend friends',
-  'भगवान ईश्वर परमात्मा प्रभु परमेश्वर దేవుడు భగవంతుడు gott god lord supreme',
-  'खाना भोजन आहार अन्न खाना ఆహారం ఆహారము speise nahrung essen food eat eating',
+  'ध्यान समाधि एकाग्र ధ్యానం ధ్యానము தியானம் méditation contemplation meditation andacht meditate concentration',
+  'भक्ति भक्त प्रेम माया భక్తి ప్రేమ பக்தி அன்பு dévotion amour liebe verehrung hingabe devotion devotee love',
+  'ज्ञान विद्या बुद्धि विवेक జ్ఞానం జ్ఞానము ஞானம் அறிவு connaissance savoir sagesse wissen weisheit erkenntnis knowledge wisdom wise intellect',
+  'शान्ति शान्त शांति शांत శాంతి அமைதி சாந்தி paix calme ruhe frieden peace calm tranquil',
+  'अशान्त चञ्चल अस्थिर बेचैन చంచలం చంచలమైనది சலனம் சலனமுடையது அலைகிறது agité mobile inquiet unruhig schwankt ungestüm restless unsteady turbulent',
+  'मन चित्त మనస్సు మనసు மனம் மனது esprit sinn mind',
+  'साथी मित्र सखा दोस्त మిత్రుడు స్నేహితుడు நண்பன் ami amis freund freunde friend friends',
+  'भगवान ईश्वर परमात्मा प्रभु परमेश्वर దేవుడు భగవంతుడు கடவுள் பகவான் dieu gott god lord supreme',
+  'खाना भोजन आहार अन्न खाना ఆహారం ఆహారము உணவு nourriture manger speise nahrung essen food eat eating',
   'दान चन्दा charity gift giving',
-  'श्रद्धा विश्वास आस्था శ్రద్ధ నమ్మకం glaube faith trust',
-  'शंका सन्देह संशय शक సందేహం సంశయం zweifel doubt doubts doubting',
+  'श्रद्धा विश्वास आस्था శ్రద్ధ నమ్మకం நம்பிக்கை foi glaube faith trust',
+  'शंका सन्देह संशय शक సందేహం సంశయం ஐயம் சந்தேகம் doute zweifel doubt doubts doubting',
   'अवतार जन्मन्छु जन्मिन्छु incarnation manifest',
-  'लुगा कपडा वस्त्र कपड़े कपड़ा బట్టలు వస్త్రాలు వస్త్రములను kleider kleid clothes garments garment',
-  'स्वर्ग స్వర్గం స్వర్గము himmel heaven', 'नरक नर्क నరకం నరక hölle höllentor hell',
-  'युद्ध लडाइँ लड्नु लड़ाई लड़ना యుద్ధం యుద్ధము kampf krieg war battle fight',
-  'मुक्ति मोक्ष మోక్షం మోక్షము ముక్తి erlösung befreiung liberation freedom salvation moksha',
-  'घमण्ड अहंकार अभिमान घमंड అహంకారం అహంకారము stolz hochmut ego pride egoism arrogance',
-  'शत्रु वैरी दुश्मन శత్రువు శత్రువులు feind feinde enemy enemies foe',
+  'लुगा कपडा वस्त्र कपड़े कपड़ा బట్టలు వస్త్రాలు వస్త్రములను துணி துணிகள் துணிகளை vêtement vêtements kleider kleid clothes garments garment',
+  'स्वर्ग స్వర్గం స్వర్గము சுவர்க்கம் வானுலகு ciel himmel heaven', 'नरक नर्क నరకం నరక நரகம் நரகத்தின் enfer hölle höllentor hell',
+  'युद्ध लडाइँ लड्नु लड़ाई लड़ना యుద్ధం యుద్ధము போர் combat guerre kampf krieg war battle fight',
+  'मुक्ति मोक्ष మోక్షం మోక్షము ముక్తి விடுதலை மோக்ஷம் délivrance libération erlösung befreiung liberation freedom salvation moksha',
+  'घमण्ड अहंकार अभिमान घमंड అహంకారం అహంకారము அகங்காரம் செருக்கு orgueil stolz hochmut ego pride egoism arrogance',
+  'शत्रु वैरी दुश्मन శత్రువు శత్రువులు பகைவன் ennemi ennemis feind feinde enemy enemies foe',
   'समान बराबर सम equal same alike',
   'अल्छी आलस्य प्रमाद आलसी సోమరితనం trägheit faulheit laziness lazy sloth indolence',
-  'नदी नदियाँ नदियों नदीहरू నదులు నది flüsse fluss ströme strom river rivers', 'समुद्र सागर సముద్రం సముద్రము సముద్రంలో meer ozean ocean sea',
-  'पाप अधर्म పాపం పాపము sünde sünden sin evil', 'धर्म dharma righteousness',
+  'नदी नदियाँ नदियों नदीहरू నదులు నది ஆறு ஆறுகள் ஆறுகளும் நதி நதிகள் fleuve fleuves rivière flüsse fluss ströme strom river rivers', 'समुद्र सागर సముద్రం సముద్రము సముద్రంలో கடல் கடலும் கடலில் கடலை mer océan meer ozean ocean sea',
+  'पाप अधर्म పాపం పాపము பாவம் péché sünde sünden sin evil', 'धर्म dharma righteousness',
 ].map(line => [...new Set(line.split(' ').map(stem))]);
 
 const ideaOf = new Map<string, string[]>();

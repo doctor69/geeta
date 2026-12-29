@@ -1,6 +1,6 @@
 # Geeta
 
-Search the Bhagavad Gita by meaning, in Nepali, Hindi, Telugu, English or German. Live at https://doctor69.github.io/geeta/
+Search the Bhagavad Gita by meaning, in Nepali, Hindi, Tamil, Telugu, English, French or German. Live at https://doctor69.github.io/geeta/
 
 ```sh
 npm install
@@ -16,11 +16,13 @@ npm run build    # static site in dist/, including a link preview picture for ev
 | `src/data/nepali-poem.json` | Nepali poem by Sabitri Jangam Thapa (*Shreemad Bhagavad Geeta Triveni*, 2065 BS), used with permission, all rights with the author. The book has no stanzas for 15.16 to 15.20. |
 | `src/data/nepali.json` | Plain Nepali meaning, made with AI help for this site; corrections welcome |
 | `src/data/translations/hi.json` | Hindi by Swami Tejomayananda, from the same source as the English. Rights remain with its publisher. |
+| `src/data/translations/ta.json` | Tamil by C. Subramania Bharati (died 1921), public domain, from [Tamil Wikisource](https://ta.wikisource.org) |
 | `src/data/translations/te.json` | Telugu from [Telugu Wikisource](https://te.wikisource.org), CC BY-SA 4.0, with stray commentary removed. This file stays under CC BY-SA 4.0. 1.13, 2.23 and 16.2 were unfinished there and are made with AI help. |
+| `src/data/translations/fr.json` | French by Émile Senart (1922), public domain, from [French Wikisource](https://fr.wikisource.org). 13.1 is not in his edition and is made with AI help. |
 | `src/data/translations/de.json` | German verse by Leopold von Schroeder (1912), public domain. 13.1 is not in his edition and is made with AI help. |
 | `src/data/english-fixes.json` | English for seven verses that the source lacks or has wrong |
 
-`scripts/build-translations.mjs` writes the three files in `translations/`.
+`scripts/build-translations.mjs` writes the five files in `translations/`.
 
 ## Languages
 

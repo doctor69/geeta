@@ -1,6 +1,6 @@
 /**
- * Writes src/data/translations/{hi,te,de}.json, one plain text for each verse.
- * Run by hand after a source changes: node scripts/build-translations.mjs
+ * Writes src/data/translations/{hi,ta,te,fr,de}.json, one plain text for each verse.
+ * Run by hand after a source changes: node scripts/build-translations.mjs [language ...]
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -9,14 +9,26 @@ const SOURCES = {
   hi: 'https://raw.githubusercontent.com/gita/gita/main/data/translation.json',
   // te.wikisource.org, భగవద్గీత - తెలుగు అనువాదము, CC BY-SA 4.0, as collected from its eighteen pages
   te: 'https://raw.githubusercontent.com/nvkudva/Bhagavad-Geeta/68f94c73da9293e29150e391951ed8f3e03cf8df/scripts/data-sources/telugu-wikisource.json',
+  // C. Subramania Bharati (died 1921), public domain, Tamil Wikisource
+  ta: `https://ta.wikisource.org/w/api.php?${new URLSearchParams({
+    format: 'json', formatversion: '2', action: 'query', generator: 'allpages', gaplimit: '40',
+    gapprefix: 'பாரதியாரின் பகவத் கீதை மொழிபெயர்ப்பு/', prop: 'revisions', rvprop: 'content', rvslots: 'main',
+  })}`,
+  // Émile Senart (1922, died 1928), public domain, French Wikisource, one page for each chapter
+  fr: 'https://fr.wikisource.org/wiki/La_Bhagavadg%C3%AEt%C3%A2_(trad._Senart)/',
   // Leopold von Schroeder, Bhagavadgita: Des Erhabenen Sang (1912), public domain, Project Gutenberg 33186
   de: 'https://raw.githubusercontent.com/GITenberg/Bhagavadgita---Des-Erhabenen-SangReligi-se-Stimmen-der-V-lker--Die-Religion-des-alten-Indien-__33186/2c40589afcb35e4fadbf7c3986f6f5669c0af224/33186-8.txt',
 };
 
 const { verses } = JSON.parse(readFileSync(new URL('../src/data/gita.json', import.meta.url), 'utf8'));
 const ids = verses.map(v => v.id);
-const get = async url => {
-  const res = await fetch(url);
+const pause = seconds => new Promise(done => setTimeout(done, seconds * 1000));
+const get = async (url, tries = 4) => {
+  const res = await fetch(url, { headers: { 'User-Agent': 'text-check/1.0' } });
+  if (res.status === 429 && tries > 1) { // the site says how long to wait
+    await pause(Number(res.headers.get('retry-after') ?? 20) + 2);
+    return get(url, tries - 1);
+  }
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res;
 };
@@ -87,7 +99,65 @@ async function german() {
   return { ...Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n')])), ...GERMAN_OWN };
 }
 
-for (const [lang, build] of Object.entries({ hi: hindi, te: telugu, de: german })) {
+const TAMIL_CHAPTERS = 'முதல் இரண்டாம் மூன்றாம் நான்காம் ஐந்தாம் ஆறாம் ஏழாம் எட்டாம் ஒன்பதாம் பத்தாம் பதினொன்றாம் பனிரெண்டாம் பதின்மூன்றாம் பதினான்காம் பதினைந்தாம் பதினாறாம் பதினேழாம் பதினெட்டாம்'.split(' ');
+
+async function tamil() {
+  const { query } = await (await get(SOURCES.ta)).json();
+  const pages = Object.fromEntries(query.pages.map(p => [p.title.split('/')[1], p.revisions[0].slots.main.content]));
+  const out = {};
+  TAMIL_CHAPTERS.forEach((name, i) => {
+    const parts = pages[`${name} அத்தியாயம்`].split(/^[^\p{L}\p{N}]{0,8}(\d+)\s*[.)]\s*/mu);
+    let speaker = '';
+    for (let k = 0; k < parts.length; k += 2) {
+      // who speaks next stands at the end of the verse before, and after the summary that opens a chapter
+      const next = parts[k].match(/([^.;!?:)"\n]*சொல்[^.;!?:)"\n]*:)\s*$/);
+      const words = tidy((next ? parts[k].slice(0, next.index) : parts[k]).replace(/[*^]/g, ''));
+      if (k) out[`${i + 1}.${parts[k - 1]}`] = speaker + words;
+      speaker = next ? `${next[1].trim()}\n` : '';
+    }
+  });
+  out['1.21'] = out['1.21'].replace(/'+$/, '');
+  out['9.10'] = out['9.10'].split(' (சக்தி, இயற்கை')[0]; // a long note on the word
+  out['2.2'] = `ஸ்ரீபகவான் சொல்லுகிறான்:\n${out['2.2']}`;
+  out['2.1'] = out['2.1'].replace(/: ஸ்ரீ பகவான் சொல்லுகிறான்\.$/, ':');
+  out['18.78'] = out['18.78'].replace(' ஸ்ரீமத் பகவத் கீதை நிறைவு பெற்றது.', '');
+  return out;
+}
+
+/** This verse is missing from the edition that Senart translated. */
+const FRENCH_OWN = {
+  '13.1': 'Arjuna dit :\nLa nature et l’esprit, le champ et celui qui connaît le champ, la connaissance et ce qu’il faut connaître, voilà, ô Keshava, ce que je désire apprendre.',
+};
+
+async function french() {
+  const out = {};
+  for (let chapter = 1; chapter <= 18; chapter++) {
+    const page = await (await get(SOURCES.fr + chapter)).text();
+    await pause(2);
+    const text = page.slice(page.indexOf('class="prp-pages-output"')).split(/<ol class="references"|<div class="printfooter"/)[0]
+      .replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<sup[^>]*class="reference[\s\S]*?<\/sup>/g, '')
+      .replace(/<\/p>|<br ?\/?>/g, '\n').replace(/<[^>]+>/g, '')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/֎/g, '');
+    let id = '', speaker = '';
+    for (const line of text.split('\n').map(l => l.trim()).filter(Boolean)) {
+      const verse = line.match(/^(\d ?\d?)\. +(.*)$/);
+      if (verse) {
+        id = `${chapter}.${Number(verse[1].replace(' ', '')) + (chapter === 13 ? 1 : 0)}`;
+        out[id] = speaker + verse[2];
+        speaker = '';
+      } else if (/^\p{Lu}+ dit\s:$/u.test(line)) {
+        speaker = line[0] + line.slice(1).toLowerCase() + '\n';
+      } else if (id) out[id] += (speaker ? `\n${speaker}` : ' ') + line, speaker = '';
+    }
+  }
+  const tidyLines = s => s.split('\n').map(l => l.replace(/\s+/g, ' ').replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').trim()).join('\n');
+  out['12.14'] = out['12.14'].replace('ferme eh ses', 'ferme en ses'); // a slip in the transcription
+  return { ...Object.fromEntries(Object.entries(out).map(([k, v]) => [k, tidyLines(v)])), ...FRENCH_OWN };
+}
+
+const wanted = process.argv.slice(2);
+for (const [lang, build] of Object.entries({ hi: hindi, ta: tamil, te: telugu, fr: french, de: german })) {
+  if (wanted.length && !wanted.includes(lang)) continue;
   const made = await build();
   const missing = ids.filter(id => !made[id]?.trim());
   if (missing.length || Object.keys(made).length !== ids.length) throw new Error(`${lang}: missing ${missing}`);
